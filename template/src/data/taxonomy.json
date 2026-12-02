@@ -1,0 +1,945 @@
+{
+  "@context": {
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "prefLabel": {
+      "@id": "skos:prefLabel",
+      "@container": "@language"
+    },
+    "altLabel": {
+      "@id": "skos:altLabel",
+      "@container": "@language"
+    },
+    "definition": {
+      "@id": "skos:definition",
+      "@container": "@language"
+    },
+    "broader": {
+      "@id": "skos:broader",
+      "@type": "@id"
+    },
+    "narrower": {
+      "@id": "skos:narrower",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "related": {
+      "@id": "skos:related",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "inScheme": {
+      "@id": "skos:inScheme",
+      "@type": "@id"
+    },
+    "topConceptOf": {
+      "@id": "skos:topConceptOf",
+      "@type": "@id"
+    }
+  },
+  "scheme": {
+    "@id": "vytina:scheme",
+    "@type": "skos:ConceptScheme",
+    "prefLabel": {
+      "el": "Θησαυρός Η Παλιά Βυτίνα",
+      "en": "Η Παλιά Βυτίνα vocabulary"
+    },
+    "definition": {
+      "el": "Ελεγχόμενο λεξιλόγιο για μενού, προέλευση, εποχές και κοινό του εστιατορίου. Πηγή αλήθειας για i18n και SEO.",
+      "en": "Controlled vocabulary for the restaurant's menu, provenance, seasons and audience. Single source of truth for i18n and SEO."
+    },
+    "version": "1.0.0",
+    "license": "internal"
+  },
+  "concepts": {
+    "menu.section": {
+      "prefLabel": {
+        "el": "Κατηγορία μενού",
+        "en": "Menu section"
+      },
+      "topConceptOf": "vytina:scheme"
+    },
+    "menu.starters": {
+      "prefLabel": {
+        "el": "Ορεκτικά",
+        "en": "Starters"
+      },
+      "altLabel": {
+        "el": [
+          "Μεζέδες",
+          "Πρώτα"
+        ],
+        "en": [
+          "Appetisers",
+          "Meze"
+        ]
+      },
+      "broader": "menu.section"
+    },
+    "menu.mains": {
+      "prefLabel": {
+        "el": "Κυρίως",
+        "en": "Mains"
+      },
+      "altLabel": {
+        "el": [
+          "Κυρίως πιάτα"
+        ],
+        "en": [
+          "Main courses"
+        ]
+      },
+      "broader": "menu.section"
+    },
+    "menu.fire": {
+      "prefLabel": {
+        "el": "Στη φωτιά",
+        "en": "From the fire"
+      },
+      "altLabel": {
+        "el": [
+          "Σχάρα",
+          "Ψητά"
+        ],
+        "en": [
+          "Grill",
+          "Roasts"
+        ]
+      },
+      "broader": "menu.section",
+      "related": [
+        "era.winter"
+      ]
+    },
+    "menu.sweets": {
+      "prefLabel": {
+        "el": "Γλυκά",
+        "en": "Sweets"
+      },
+      "altLabel": {
+        "el": [
+          "Επιδόρπια"
+        ],
+        "en": [
+          "Desserts"
+        ]
+      },
+      "broader": "menu.section"
+    },
+    "menu.wine": {
+      "prefLabel": {
+        "el": "Κρασί",
+        "en": "Wine"
+      },
+      "altLabel": {
+        "el": [
+          "Κρασάκι",
+          "Οινοποιήσιμα"
+        ],
+        "en": [
+          "Wines",
+          "Cellar"
+        ]
+      },
+      "broader": "menu.section"
+    },
+    "tag.local": {
+      "prefLabel": {
+        "el": "Ντόπιο",
+        "en": "Local"
+      },
+      "altLabel": {
+        "el": [
+          "Τοπικό",
+          "Αρκαδικό"
+        ],
+        "en": [
+          "Regional",
+          "Arcardian"
+        ]
+      },
+      "topConceptOf": "vytina:scheme"
+    },
+    "tag.seasonal": {
+      "prefLabel": {
+        "el": "Εποχιακό",
+        "en": "Seasonal"
+      },
+      "altLabel": {
+        "el": [
+          "Της εποχής"
+        ],
+        "en": [
+          "In season"
+        ]
+      },
+      "topConceptOf": "vytina:scheme"
+    },
+    "tag.vegetarian": {
+      "prefLabel": {
+        "el": "Χωρίς κρέας",
+        "en": "Vegetarian"
+      },
+      "altLabel": {
+        "el": [
+          "Νηστίσιμο",
+          "Χορτοφαγικό"
+        ],
+        "en": [
+          "Veggie",
+          "Meat-free"
+        ]
+      },
+      "topConceptOf": "vytina:scheme"
+    },
+    "tag.slow": {
+      "prefLabel": {
+        "el": "Αργό μαγείρεμα",
+        "en": "Slow-cooked"
+      },
+      "altLabel": {
+        "el": [
+          "Σιγομαγειρεμένο"
+        ],
+        "en": [
+          "Slow-braised"
+        ]
+      },
+      "topConceptOf": "vytina:scheme",
+      "related": [
+        "pillar.room"
+      ]
+    },
+    "ing.dairy": {
+      "prefLabel": {
+        "el": "Γαλακτοκομικά",
+        "en": "Dairy"
+      },
+      "topConceptOf": "vytina:scheme"
+    },
+    "ing.myzithra": {
+      "prefLabel": {
+        "el": "Μυζήθρα",
+        "en": "Myzithra"
+      },
+      "altLabel": {
+        "el": [
+          "Μυτζήθρα",
+          "Μυζηθρούλα"
+        ],
+        "en": [
+          "Myzithra cheese"
+        ]
+      },
+      "broader": "ing.dairy",
+      "related": [
+        "dish.rooster-hilopites"
+      ]
+    },
+    "ing.feta": {
+      "prefLabel": {
+        "el": "Φέτα Βυτίνας",
+        "en": "Vytina feta"
+      },
+      "altLabel": {
+        "el": [
+          "Φέτα"
+        ],
+        "en": [
+          "Feta"
+        ]
+      },
+      "broader": "ing.dairy"
+    },
+    "ing.truffle": {
+      "prefLabel": {
+        "el": "Τρούφα Μαινάλου",
+        "en": "Mainalo truffle"
+      },
+      "altLabel": {
+        "el": [
+          "Τρούφα"
+        ],
+        "en": [
+          "Truffle"
+        ]
+      },
+      "broader": "ing.forest",
+      "related": [
+        "place.mainalo",
+        "tag.local"
+      ]
+    },
+    "ing.forest": {
+      "prefLabel": {
+        "el": "Δάσος & βουνό",
+        "en": "Forest & mountain"
+      },
+      "topConceptOf": "vytina:scheme"
+    },
+    "ing.figs": {
+      "prefLabel": {
+        "el": "Σύκα",
+        "en": "Figs"
+      },
+      "altLabel": {
+        "el": [
+          "Συκόμηλα"
+        ],
+        "en": [
+          "Dried figs"
+        ]
+      },
+      "related": [
+        "dish.wildboar-figs"
+      ]
+    },
+    "ing.greens": {
+      "prefLabel": {
+        "el": "Χόρτα του βουνού",
+        "en": "Mountain greens"
+      },
+      "altLabel": {
+        "el": [
+          "Μυρώνια",
+          "Καυκαλήθρες",
+          "Χόρτα"
+        ],
+        "en": [
+          "Wild greens",
+          "Horta"
+        ]
+      },
+      "broader": "ing.forest",
+      "related": [
+        "era.summer"
+      ]
+    },
+    "ing.hilopites": {
+      "prefLabel": {
+        "el": "Χυλοπίτες",
+        "en": "Hilopites noodles"
+      },
+      "altLabel": {
+        "el": [
+          "Χυλοπιτάκι"
+        ],
+        "en": [
+          "Hilopites",
+          "Hand-cut noodles"
+        ]
+      },
+      "related": [
+        "dish.rooster-hilopites"
+      ]
+    },
+    "ing.trahanas": {
+      "prefLabel": {
+        "el": "Τραχανάς",
+        "en": "Trahanas"
+      },
+      "altLabel": {
+        "el": [
+          "Τραχανάς ξινός"
+        ],
+        "en": [
+          "Sour trahanas"
+        ]
+      },
+      "related": [
+        "tag.local"
+      ]
+    },
+    "ing.wine.moschofilero": {
+      "prefLabel": {
+        "el": "Μοσχοφίλερο",
+        "en": "Moschofilero"
+      },
+      "altLabel": {
+        "el": [
+          "Μαντινεία"
+        ],
+        "en": [
+          "Mantineia wine"
+        ]
+      },
+      "broader": "ing.wine",
+      "related": [
+        "place.mantineia"
+      ]
+    },
+    "ing.wine": {
+      "prefLabel": {
+        "el": "Κρασιά",
+        "en": "Wines"
+      },
+      "topConceptOf": "vytina:scheme"
+    },
+    "ing.tsipouro": {
+      "prefLabel": {
+        "el": "Τσίπουρο",
+        "en": "Tsipouro"
+      },
+      "altLabel": {
+        "el": [
+          "Ρακί",
+          "Ρακόμελο"
+        ],
+        "en": [
+          "Raki",
+          "Rakomelo"
+        ]
+      },
+      "related": [
+        "era.winter"
+      ]
+    },
+    "dish.wildboar-figs": {
+      "prefLabel": {
+        "el": "Αγριογούρουνο με σύκα",
+        "en": "Wild boar with figs"
+      },
+      "altLabel": {
+        "el": [
+          "Αγριογούρουνο"
+        ],
+        "en": [
+          "Wild boar"
+        ]
+      },
+      "broader": "menu.mains",
+      "related": [
+        "ing.figs",
+        "tag.slow"
+      ]
+    },
+    "dish.rooster-hilopites": {
+      "prefLabel": {
+        "el": "Κόκορας με χυλοπίτες",
+        "en": "Rooster with hilopites"
+      },
+      "altLabel": {
+        "el": [
+          "Κοκοράκι",
+          "Κόκορας κοκκινιστός"
+        ],
+        "en": [
+          "Cockerel with noodles"
+        ]
+      },
+      "broader": "menu.mains",
+      "related": [
+        "ing.hilopites",
+        "ing.myzithra",
+        "era.winter"
+      ]
+    },
+    "dish.lamb-liver": {
+      "prefLabel": {
+        "el": "Συκώτι αρνιού λεμονάτο",
+        "en": "Lamb liver lemonato"
+      },
+      "altLabel": {
+        "el": [
+          "Συκωτάκι"
+        ],
+        "en": [
+          "Liver lemonato"
+        ]
+      },
+      "broader": "menu.mains",
+      "related": [
+        "tag.slow"
+      ]
+    },
+    "dish.beef-cheek-pasta": {
+      "prefLabel": {
+        "el": "Μοσχαρίσια μάγουλα με ζυμαρικό",
+        "en": "Beef cheeks with pasta"
+      },
+      "altLabel": {
+        "el": [
+          "Μάγουλα"
+        ],
+        "en": [
+          "Beef cheek"
+        ]
+      },
+      "broader": "menu.mains",
+      "related": [
+        "tag.slow"
+      ]
+    },
+    "dish.sioufikta": {
+      "prefLabel": {
+        "el": "Σιουφίκτα με μυζήθρα",
+        "en": "Sioufikta with myzithra"
+      },
+      "altLabel": {
+        "el": [
+          "Σιουφίκτα"
+        ],
+        "en": [
+          "Sioufikta"
+        ]
+      },
+      "broader": "menu.starters",
+      "related": [
+        "ing.myzithra",
+        "tag.vegetarian"
+      ]
+    },
+    "dish.halanodolmades": {
+      "prefLabel": {
+        "el": "Χαλαντοδολμάδες",
+        "en": "Halanodolmades"
+      },
+      "altLabel": {
+        "el": [
+          "Λαχανοντολμάδες"
+        ],
+        "en": [
+          "Cabbage rolls"
+        ]
+      },
+      "broader": "menu.starters"
+    },
+    "place.vytina": {
+      "prefLabel": {
+        "el": "Βυτίνα",
+        "en": "Vytina"
+      },
+      "altLabel": {
+        "el": [
+          "Βυτίνα Αρκαδίας"
+        ],
+        "en": [
+          "Vytina Arcadia"
+        ]
+      },
+      "topConceptOf": "vytina:scheme"
+    },
+    "place.mainalo": {
+      "prefLabel": {
+        "el": "Μαίναλο",
+        "en": "Mainalo"
+      },
+      "altLabel": {
+        "el": [
+          "Όρος Μαίναλο"
+        ],
+        "en": [
+          "Mount Mainalo"
+        ]
+      },
+      "narrower": [
+        "ing.truffle"
+      ],
+      "related": [
+        "era.winter"
+      ]
+    },
+    "place.arcadia": {
+      "prefLabel": {
+        "el": "Αρκαδία",
+        "en": "Arcadia"
+      },
+      "altLabel": {
+        "el": [
+          "Ορεινή Αρκαδία"
+        ],
+        "en": [
+          "Arcardian highlands"
+        ]
+      },
+      "broader": "place.vytina"
+    },
+    "place.mantineia": {
+      "prefLabel": {
+        "el": "Μαντινεία",
+        "en": "Mantineia"
+      },
+      "related": [
+        "ing.wine.moschofilero"
+      ]
+    },
+    "place.menalon-trail": {
+      "prefLabel": {
+        "el": "Μονοπάτι Μαινάλου",
+        "en": "Menalon Trail"
+      },
+      "altLabel": {
+        "el": [
+          "Μενολόν"
+        ],
+        "en": [
+          "Menalon"
+        ]
+      },
+      "related": [
+        "era.summer",
+        "persona.hiker"
+      ]
+    },
+    "era.winter": {
+      "prefLabel": {
+        "el": "Χειμώνας",
+        "en": "Winter"
+      },
+      "altLabel": {
+        "el": [
+          "Τζάκι",
+          "Χιόνι",
+          "Χειμωνιάτικο"
+        ],
+        "en": [
+          "Fireplace",
+          "Snow",
+          "Cosy"
+        ]
+      },
+      "definition": {
+        "el": "Νοε–Μαρ. Σκούρο era skin, φωτιά, σιγομαγειρεμένα.",
+        "en": "Nov–Mar. Dark era skin, fire, slow-cooked dishes."
+      },
+      "topConceptOf": "vytina:scheme"
+    },
+    "era.summer": {
+      "prefLabel": {
+        "el": "Καλοκαίρι",
+        "en": "Summer"
+      },
+      "altLabel": {
+        "el": [
+          "Δροσιά",
+          "Βεράντα"
+        ],
+        "en": [
+          "Cool air",
+          "Terrace"
+        ]
+      },
+      "definition": {
+        "el": "Απρ–Οκτ. Cream era skin, χόρτα, μετά το μονοπάτι.",
+        "en": "Apr–Oct. Cream era skin, greens, after the trail."
+      },
+      "topConceptOf": "vytina:scheme"
+    },
+    "persona.weekender": {
+      "prefLabel": {
+        "el": "Αθηναίος του weekend",
+        "en": "Athens weekender"
+      },
+      "altLabel": {
+        "el": [
+          "Εκδρομέας",
+          "Ζευγάρι"
+        ],
+        "en": [
+          "Couple",
+          "Day-tripper"
+        ]
+      },
+      "topConceptOf": "vytina:scheme",
+      "related": [
+        "era.winter"
+      ]
+    },
+    "persona.family": {
+      "prefLabel": {
+        "el": "Οικογένεια",
+        "en": "Family"
+      },
+      "altLabel": {
+        "el": [
+          "Με παιδιά"
+        ],
+        "en": [
+          "With children"
+        ]
+      },
+      "topConceptOf": "vytina:scheme"
+    },
+    "persona.hiker": {
+      "prefLabel": {
+        "el": "Πεζοπόρος",
+        "en": "Hiker"
+      },
+      "altLabel": {
+        "el": [
+          "Ορειβάτης",
+          "Μονοπάτι"
+        ],
+        "en": [
+          "Trail walker"
+        ]
+      },
+      "related": [
+        "place.menalon-trail",
+        "era.summer"
+      ]
+    },
+    "persona.tourist": {
+      "prefLabel": {
+        "el": "Ξένος επισκέπτης",
+        "en": "International guest"
+      },
+      "altLabel": {
+        "el": [
+          "Τουρίστας"
+        ],
+        "en": [
+          "Tourist",
+          "Visitor"
+        ]
+      },
+      "related": [
+        "era.summer"
+      ]
+    },
+    "persona.private-event": {
+      "prefLabel": {
+        "el": "Ιδιωτική εκδήλωση",
+        "en": "Private event"
+      },
+      "altLabel": {
+        "el": [
+          "Βαφτίσια",
+          "Γενέθλια",
+          "Εταιρικό"
+        ],
+        "en": [
+          "Christening",
+          "Birthday",
+          "Company dinner"
+        ]
+      },
+      "topConceptOf": "vytina:scheme"
+    },
+    "pillar.room": {
+      "prefLabel": {
+        "el": "Το δωμάτιο της άλλης εποχής",
+        "en": "The room of another era"
+      },
+      "altLabel": {
+        "el": [
+          "Αντίκες",
+          "Παλιό"
+        ],
+        "en": [
+          "Antiques",
+          "Heritage decor"
+        ]
+      },
+      "topConceptOf": "vytina:scheme",
+      "related": [
+        "tag.slow"
+      ]
+    },
+    "pillar.larder": {
+      "prefLabel": {
+        "el": "Η κουζίνα του βουνού",
+        "en": "The mountain larder"
+      },
+      "altLabel": {
+        "el": [
+          "Ντόπια προέλευση"
+        ],
+        "en": [
+          "Provenance"
+        ]
+      },
+      "topConceptOf": "vytina:scheme"
+    },
+    "pillar.tables": {
+      "prefLabel": {
+        "el": "Το τραπέζι για ώρες",
+        "en": "The table for hours"
+      },
+      "altLabel": {
+        "el": [
+          "Αργά",
+          "Χωρίς βιασύνη"
+        ],
+        "en": [
+          "Slow",
+          "Lingering"
+        ]
+      },
+      "topConceptOf": "vytina:scheme"
+    },
+    "pillar.honest-price": {
+      "prefLabel": {
+        "el": "Τιμή, χωρίς κρυφά",
+        "en": "Honest price, stated plainly"
+      },
+      "altLabel": {
+        "el": [
+          "Κουβέρ",
+          "Ψωμί"
+        ],
+        "en": [
+          "Cover charge",
+          "Bread"
+        ]
+      },
+      "topConceptOf": "vytina:scheme"
+    },
+    "dish.milfeu-eggplant": {
+      "prefLabel": {
+        "el": "Μιλφέιγ μελιτζάνας",
+        "en": "Aubergine mille-feuille"
+      },
+      "altLabel": {
+        "el": [
+          "Μιλφέιγ μελιτζάνας"
+        ],
+        "en": [
+          "Eggplant millefeuille"
+        ]
+      },
+      "broader": "menu.starters",
+      "related": [
+        "tag.vegetarian"
+      ]
+    },
+    "dish.lamb-gastra-saffron": {
+      "prefLabel": {
+        "el": "Αρνάκι στη γάστρα με σαφράν",
+        "en": "Lamb in gastra with saffron"
+      },
+      "altLabel": {
+        "el": [
+          "Αρνί γάστρας"
+        ],
+        "en": [
+          "Slow-roast lamb"
+        ]
+      },
+      "broader": "menu.mains",
+      "related": [
+        "tag.local",
+        "tag.slow"
+      ]
+    },
+    "dish.beef-ragout": {
+      "prefLabel": {
+        "el": "Μοσχαράκι ραγού",
+        "en": "Beef ragout"
+      },
+      "broader": "menu.mains",
+      "related": [
+        "tag.slow"
+      ]
+    },
+    "dish.kotsi": {
+      "prefLabel": {
+        "el": "Κότσι",
+        "en": "Pork shank"
+      },
+      "broader": "menu.mains"
+    },
+    "dish.pork-scaloppini": {
+      "prefLabel": {
+        "el": "Χοιρινό σκαλοπίνι",
+        "en": "Pork scaloppini"
+      },
+      "broader": "menu.mains"
+    },
+    "dish.mushroom-risotto": {
+      "prefLabel": {
+        "el": "Ριζότο μανιταριών",
+        "en": "Mushroom risotto"
+      },
+      "broader": "menu.mains",
+      "related": [
+        "tag.vegetarian",
+        "place.mainalo"
+      ]
+    },
+    "dish.legumes": {
+      "prefLabel": {
+        "el": "Όσπρια",
+        "en": "Legumes"
+      },
+      "broader": "menu.mains",
+      "related": [
+        "tag.vegetarian",
+        "tag.local"
+      ]
+    },
+    "dish.cheesecake-petrokeraso": {
+      "prefLabel": {
+        "el": "Cheesecake με πετροκέρασο",
+        "en": "Cheesecake with petrokeraso"
+      },
+      "broader": "menu.sweets"
+    },
+    "dish.banoffee": {
+      "prefLabel": {
+        "el": "Μπανοφί",
+        "en": "Banoffee"
+      },
+      "broader": "menu.sweets"
+    },
+    "dish.mainalo-tart": {
+      "prefLabel": {
+        "el": "Τάρτα Μαινάλου",
+        "en": "Mainalo tart"
+      },
+      "broader": "menu.sweets",
+      "related": [
+        "place.mainalo"
+      ]
+    },
+    "ing.rakomelo": {
+      "prefLabel": {
+        "el": "Ρακόμελο",
+        "en": "Rakomelo"
+      },
+      "broader": "menu.wine",
+      "related": [
+        "era.winter"
+      ]
+    }
+  },
+  "mappings": {
+    "menu.label.local": "tag.local",
+    "menu.label.seasonal": "tag.seasonal",
+    "menu.label.vegetarian": "tag.vegetarian",
+    "menu.filter.starters": "menu.starters",
+    "menu.filter.mains": "menu.mains",
+    "menu.filter.fire": "menu.fire",
+    "menu.filter.sweet": "menu.sweets",
+    "menu.filter.wine": "menu.wine",
+    "era.winter": "era.winter",
+    "era.summer": "era.summer",
+    "private.occasion.christening": "persona.private-event",
+    "private.occasion.birthday": "persona.private-event",
+    "private.occasion.company": "persona.private-event"
+  },
+  "styleTokens": {
+    "note": "SKOS concepts carry colour/typography references so taxonomy and design tokens cannot drift.",
+    "era.winter": {
+      "dataEra": "winter",
+      "bg": "--bg-page-night",
+      "accent": "--accent-strong"
+    },
+    "era.summer": {
+      "dataEra": "summer",
+      "bg": "--bg-page",
+      "accent": "--brand"
+    },
+    "tag.local": {
+      "chip": "--tag-local-bg",
+      "text": "--tag-local-ink"
+    },
+    "tag.seasonal": {
+      "chip": "--tag-seasonal-bg",
+      "text": "--tag-seasonal-ink"
+    },
+    "tag.vegetarian": {
+      "chip": "--tag-veg-bg",
+      "text": "--tag-veg-ink"
+    }
+  }
+}

@@ -1,0 +1,198 @@
+{
+  "version": 1,
+  "note": "2-3 concrete options per gap. The admin picks a letter; nobody writes an essay. Every proposal states its cost and its consequence on the site.",
+  "proposals": {
+    "palette": [
+      {
+        "id": "A",
+        "label_el": "Μέτρηση από τις φωτογραφίες",
+        "label_en": "Measure from the photographs",
+        "who": "operator",
+        "cost": "10 λεπτά, αυτόματο",
+        "effect": "παλέτα από τον πραγματικό χώρο"
+      },
+      {
+        "id": "B",
+        "label_el": "Δείγμα από τη βιτρίνα/κάρτα",
+        "label_en": "Sample from the sign or card",
+        "who": "operator",
+        "cost": "5 λεπτά, θέλει φωτογραφία βιτρίνας",
+        "effect": "πιο κοντά στην ταυτότητα, λιγότερο πλήρες"
+      },
+      {
+        "id": "C",
+        "label_el": "Ο ιδιοκτήτης δίνει 3 χρώματα",
+        "label_en": "Owner supplies three colours",
+        "who": "owner",
+        "cost": "2 λεπτά",
+        "effect": "ακριβές αλλά χωρίς μέτρηση"
+      }
+    ],
+    "menu.sections": [
+      {
+        "id": "A",
+        "label_el": "Φωτογραφία μενού → OCR",
+        "label_en": "Photo of the menu → OCR",
+        "who": "owner",
+        "cost": "1 φωτογραφία",
+        "effect": "πλήρες μενού, χρειάζεται έλεγχος ορθογραφίας"
+      },
+      {
+        "id": "B",
+        "label_el": "Τηλεφωνική λίστα 10 πιάτων",
+        "label_en": "Ten dishes by phone",
+        "who": "owner",
+        "cost": "5 λεπτά",
+        "effect": "αρκετό, όχι πλήρες"
+      },
+      {
+        "id": "C",
+        "label_el": "Μόνο 3 υπογραφής",
+        "label_en": "Three signature dishes only",
+        "who": "owner",
+        "cost": "2 λεπτά",
+        "effect": "μικρότερη σελίδα μενού, καθόλου placeholder"
+      }
+    ],
+    "menu.prices": [
+      {
+        "id": "A",
+        "label_el": "Εύρος ανά άτομο",
+        "label_en": "Per-head range",
+        "who": "owner",
+        "cost": "1 λεπτό",
+        "effect": "δεν παλιώνει, λέει την αλήθεια"
+      },
+      {
+        "id": "B",
+        "label_el": "Τιμές ανά πιάτο",
+        "label_en": "Per-dish prices",
+        "who": "owner",
+        "cost": "20 λεπτά + συντήρηση",
+        "effect": "ακριβές, γίνεται ψέμα αν δεν ενημερώνεται"
+      },
+      {
+        "id": "C",
+        "label_el": "«Ρωτήστε μας»",
+        "label_en": "On request",
+        "who": "owner",
+        "cost": "0",
+        "effect": "καμία τιμή στο site, καμία ψευδής ένδειξη"
+      }
+    ],
+    "photos": [
+      {
+        "id": "A",
+        "label_el": "Guest photos ως προσωρινά",
+        "label_en": "Guest photos, marked temporary",
+        "who": "operator",
+        "cost": "αυτόματο",
+        "effect": "preview μόνο, όχι για launch"
+      },
+      {
+        "id": "B",
+        "label_el": "Φωτογράφιση",
+        "label_en": "Commissioned shoot",
+        "who": "owner",
+        "cost": "1 ημέρα, κόστος",
+        "effect": "πραγματικό site"
+      },
+      {
+        "id": "C",
+        "label_el": "Δικές σας φωτογραφίες",
+        "label_en": "Owner's own photos",
+        "who": "owner",
+        "cost": "0",
+        "effect": "εξαρτάται από την ποιότητα"
+      }
+    ],
+    "signature.dish": [
+      {
+        "id": "A",
+        "label_el": "Το πιο αναφερόμενο στις κριτικές",
+        "label_en": "Most mentioned in reviews",
+        "who": "operator",
+        "cost": "αυτόματο",
+        "effect": "βασίζεται σε πραγματικά δεδομένα"
+      },
+      {
+        "id": "B",
+        "label_el": "Ο ιδιοκτήτης δηλώνει ένα",
+        "label_en": "Owner names one",
+        "who": "owner",
+        "cost": "1 λεπτό",
+        "effect": "αυθεντικό"
+      },
+      {
+        "id": "C",
+        "label_el": "Χωρίς υπογραφή",
+        "label_en": "No signature block",
+        "who": "operator",
+        "cost": "0",
+        "effect": "λείπει η αφορμή, μένει καθαρή αρχική"
+      }
+    ],
+    "identity.era": [
+      {
+        "id": "A",
+        "label_el": "Από τις φωτογραφίες (τι κυριαρχεί)",
+        "label_en": "From the photos (what dominates)",
+        "who": "operator",
+        "cost": "αυτόματο",
+        "effect": "βασίζεται στον χώρο"
+      },
+      {
+        "id": "B",
+        "label_el": "Από τις κριτικές (τι αναφέρεται)",
+        "label_en": "From the reviews (what is mentioned)",
+        "who": "operator",
+        "cost": "αυτόματο",
+        "effect": "βασίζεται σε επισκέπτες"
+      },
+      {
+        "id": "C",
+        "label_el": "Ο ιδιοκτήτης δηλώνει",
+        "label_en": "Owner states it",
+        "who": "owner",
+        "cost": "1 λεπτό",
+        "effect": "αυθεντικό"
+      }
+    ],
+    "generated.phone": [
+      {
+        "id": "A",
+        "label_el": "Χρήση από Google Business",
+        "label_en": "Use the Google Business number",
+        "who": "operator",
+        "cost": "αυτόματο",
+        "effect": "αν είναι λάθος, χάνεται κράτηση"
+      },
+      {
+        "id": "B",
+        "label_el": "Επιβεβαίωση ιδιοκτήτη",
+        "label_en": "Owner confirms",
+        "who": "owner",
+        "cost": "1 λεπτό",
+        "effect": "σίγουρο"
+      }
+    ],
+    "generated.hours": [
+      {
+        "id": "A",
+        "label_el": "Χρήση από Google Business",
+        "label_en": "Use the Google Business hours",
+        "who": "operator",
+        "cost": "αυτόματο",
+        "effect": "συχνά λάθος σε εποχικά μαγαζιά"
+      },
+      {
+        "id": "B",
+        "label_el": "Επιβεβαίωση ιδιοκτήτη",
+        "label_en": "Owner confirms",
+        "who": "owner",
+        "cost": "2 λεπτά",
+        "effect": "σίγουρο"
+      }
+    ]
+  }
+}

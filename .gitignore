@@ -1,0 +1,49 @@
+# === dependencies ===
+node_modules/
+.pnp/
+.pnp.js
+
+# === build artifacts ===
+out/
+dist/
+.astro/
+*.tsbuildinfo
+
+# === environments & secrets ===
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+api_key*.txt
+*_token.txt
+secrets.*
+
+# === logs & caches ===
+*.log
+logs/
+.cache/
+.parcel-cache/
+tmp/
+.vite/
+
+# === OS / editor ===
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.idea/
+.vscode/
+
+# === python ===
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# === never commit venue PII unless explicitly allowed ===
+# venues/*.json contains place_id, phones, emails (customer data).
+# They are repo-tracked only after a manual secrets/PII audit.
+# Uncomment to exclude all venue data from the repo (bad for reproducibility):
+# venues/

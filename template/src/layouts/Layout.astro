@@ -1,0 +1,82 @@
+---
+import '../styles/global.css';
+import { t, dir, type Locale } from '../i18n/config';
+import { eraForDate } from '../data/era';
+import { socials, venue } from '../data/socials';
+
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'Restaurant',
+  name: venue.name,
+  telephone: venue.phone,
+  priceRange: venue.priceRange,
+  servesCuisine: venue.servesCuisine,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: venue.street,
+    addressLocality: venue.locality,
+    addressRegion: venue.region,
+    postalCode: venue.postalCode,
+    addressCountry: venue.country,
+  },
+  geo: { '@type': 'GeoCoordinates', latitude: venue.latitude, longitude: venue.longitude },
+  openingHoursSpecification: [{
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'],
+    opens: '12:00',
+    closes: '23:00',
+  }],
+  sameAs: socials.map((s) => s.url),
+};
+
+interface Props {
+  locale?: Locale;
+  title?: string;
+  description?: string;
+  /** true when an English counterpart of this page exists (drives hreflang) */
+  hasEn?: boolean;
+}
+const { locale = 'el', title, description, hasEn = false } = Astro.props;
+const era = eraForDate();
+const pageTitle = title ? `${title} — ${venue.name}` : `${venue.name} — ${t(locale, 'venue.tagline')}`;
+const metaDescription =
+  description ??
+  `${venue.name}, ${venue.locality}. ${t(locale,'venue.tagline')} ${t(locale,'contact.hours')} · ${venue.phone}.`;
+
+// canonical: Astro.url is absolute because `site` is set in astro.config.mjs
+const pathname = Astro.url.pathname.replace(/\/index\.html$/, '/');
+const basePath = locale === 'en' ? pathname.replace(/^\/en/, '') || '/' : pathname;
+const canonical = new URL(pathname, Astro.site).href;
+const elHref = new URL(basePath, Astro.site).href;
+const enHref = new URL('/en' + (basePath === '/' ? '/' : basePath), Astro.site).href;
+const ogImage = new URL('/img/hero.jpg', Astro.site).href;
+---
+<!doctype html>
+<html lang={locale} dir={dir(locale)} data-era={era}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={metaDescription} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="el" href={elHref} />
+    {hasEn && <link rel="alternate" hreflang="en" href={enHref} />}
+    {hasEn && <link rel="alternate" hreflang="x-default" href={elHref} />}
+    <meta property="og:type" content="restaurant" />
+    <meta property="og:site_name" content={venue.name} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={metaDescription} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content={locale === 'el' ? 'el_GR' : 'en_US'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#1D110E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=GFS+Didot&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

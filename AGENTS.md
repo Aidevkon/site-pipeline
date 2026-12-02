@@ -1,0 +1,109 @@
+# Site Pipeline DOX
+
+## Purpose
+
+- Own the reproducible venue-site pipeline: one target venue in, one deployable Astro site out.
+- Keep the pipeline auditable, gated, and safe to re-run on any venue without leaking identity between venues.
+- This is a **pipeline**, not a website. It produces websites.
+
+## Ownership
+
+- `run.mjs` orchestrates readiness → scaffold → build → audit → preview. Exit code is the contract.
+- `readiness.mjs` decides whether a venue may be scaffolded: blockers, declared answers, taxonomy identity, wireframe gate. Owns the `0 / 3 / 4 / 5` exit contract.
+- `scaffold.mjs` renders `template/` into `out/<slug>/` from `venues/<slug>.json`. Never mutates `template/`.
+- `template/` is the single Astro source. No venue identity may be hardcoded here.
+- `venue.schema.json` is the venue contract. Any new venue field must be declared here first.
+- `intake.json` owns the owner questionnaire (core + optional questions, EL/EN, `onMissing`, `impact`).
+- `proposals.json` owns owner-facing options surfaced in the report card.
+- `scripts/lib/` owns shared helpers: `slug`, `answers`, `artifacts`, `leak-guard`, `palette-derive`.
+- `venues/` is data-only: `<slug>.json`, `<slug>.answers.json`, `<slug>/photos/`, `<slug>/microcopy.md`, `<slug>/taxonomy.skos.json`, `<slug>/design-tokens.md`, `<slug>/brand-direction.md`.
+- `out/` is generated. Never edit by hand.
+
+## Local Contracts
+
+### Exit codes (`run.mjs` / `readiness.mjs`)
+
+| Code | Meaning |
+|---|---|
+| **0** | ready, scaffold + build + audit passed |
+| **3** | blockers — venue data incomplete, emit report card, no build |
+| **4** | declaration missing — owner has not confirmed the readiness table |
+| **5** | wireframe not approved — `venues/<slug>/wireframe-approved.json` missing or stale |
+| **non-zero other** | build or audit failure (surface the log, do not mask) |
+
+`run.mjs` must never mask a failing step with a passing later step. Every exit is checked.
+
+### Venue isolation
+
+- No hardcoded venue identity in `template/`: no phone, no address, no brand name, no dish id, no locality.
+- Any surfaced string must come from `venues/<slug>.json` or the venue's own artifacts.
+- `venues/<slug>/taxonomy.skos.json` must not be a copy of another venue's shape. `readiness.mjs` rejects template-default taxonomy shapes and section ids.
+- Dish counts and photo counts are **venue data**, never template constants (see runbook R-017, R-019, R-020).
+
+### Photo contract
+
+- Photos live in `venues/<slug>/photos/`.
+- Required roles: `hero`, `story`, `private`.
+- Repeated role: `dish` (1..N). The `<Image />` loader globs `dish*.jpg` and slices dishes to `dishPhotos.length`.
+- The scaffold mirrors every photo into `src/assets/` so Astro `<Image />` can emit WebP + srcset.
+- Guest photos must carry `TODO:replace` until a commissioned shoot exists.
+
+### Secrets and PII
+
+- No API keys, tokens, `.env`, or private credentials in `venues/`, `scripts/`, or `template/src/`.
+- `venues/*.json` may contain `place_id`, phone, email, hours — that is business contact data, not user credentials. A manual PII audit precedes any push to a public repository.
+- `scripts/lib/leak-guard.mjs` is the audit-time check that catches identity leaks between venues.
+
+### Wireframe gate
+
+- No build before an approved wireframe: `venues/<slug>/wireframe-approved.json` with `approved_at`, `approved_by`, `wireframe_hash`.
+- A change to the wireframe invalidates a prior approval (hash mismatch → exit 5).
+
+## Work Guidance
+
+### Adding a venue
+
+1. Resolve the venue from Google Business: `node scripts/resolve.mjs "<name>"` → writes `venues/<slug>.json`.
+2. Fill the owner questionnaire (form-server) or edit `<slug>.answers.json` directly.
+3. Research: competitor set + avatar (`research-venue-competitors` skill).
+4. Design: measured palette + tokens + microcopy (`hospitality-site-design` skill).
+5. Scaffold + audit: `node scripts/run.mjs <slug>`. Expect exit 0 before preview.
+6. Preview via tunnel or local port; hand the URL and the report card to the owner.
+
+### Changing the template
+
+- Read `template/scripts/audit.mjs` first; every new page rule must be auditable or it will regress silently.
+- Runbook rules live in `/a0/usr/skills/scaffold-venue-site/references/runbook.md` (R-001…R-020). New failure modes get a new numbered rule, not a comment.
+- Rebuild at least one passing venue after any template change and compare the HTML surface, not just the exit code.
+
+### Changing the schema
+
+- `venue.schema.json` is the upstream contract. Add a field, then wire it through `scaffold.mjs`, then through `template/`, then through `audit.mjs`, in that order.
+- A schema field with no consumer is a latent bug; either wire it or leave it out.
+
+## Verification
+
+Run the pipeline end to end on at least one venue before claiming a change is done:
+
+```bash
+node scripts/run.mjs paradosiaki-taverna-pantelis   # expected exit 0
+node scripts/run.mjs <a-blocked-venue>              # expected exit 3
+```
+
+Additional checks:
+
+- `node template/scripts/check-i18n.mjs` — no missing keys.
+- `node template/scripts/audit.mjs` — 0 fail; the 1 known warn must be named, not silenced.
+- Identity leak: `node scripts/lib/leak-guard.mjs <slug>` — no other venue's phone/name appears in the built HTML.
+- Byte-level verification when a mismatch is suspected between rendered text and source: inspect the built HTML bytes, not the browser extractor (see runbook R-018).
+- Never claim success from a timeout, a partial log, or a still-running command.
+
+## Child DOX Index
+
+No child DOX files. The pipeline is a leaf: it owns no subtree beyond its own scripts, template, schema, and venue data.
+
+Related skills (outside this DOX tree):
+
+- `research-venue-competitors` — avatar + competitor set upstream of any venue.
+- `hospitality-site-design` — palette, typography, layout rules.
+- `scaffold-venue-site` — the pipeline runbook and per-venue scaffolding procedure.

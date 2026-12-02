@@ -1,0 +1,39 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { t } from '../i18n/config';
+import { venue } from '../data/socials';
+const locale = 'el' as const;
+---
+<Layout locale={locale} title={t(locale, 'book.title')}>
+  <Header locale={locale} />
+  <main class="container section narrow">
+    <p class="eyebrow">{t(locale, 'nav.reserve')}</p>
+    <h1>{t(locale, 'book.title')}</h1>
+    <p class="lead">{t(locale, 'book.intro')}</p>
+
+    <div class="call">
+      <a class="btn btn-primary btn-call" href={venue.phoneHref}>
+        {t(locale, 'contact.phone')}: {venue.phone}
+      </a>
+      <p class="muted">{t(locale, 'contact.hours')}</p>
+      <p class="muted">{t(locale, 'book.help.time')}</p>
+    </div>
+
+    <section class="notes">
+      <h2>{t(locale, 'private.h2')}</h2>
+      <p>{t(locale, 'private.p1')}</p>
+      <a href={venue.phoneHref}>{t(locale, 'private.cta')}</a>
+    </section>
+  </main>
+  <Footer locale={locale} />
+</Layout>
+<style>
+.lead{font-size:var(--fs-400); max-inline-size:52ch; color:var(--text-primary)}
+.call{margin-block:var(--sp-6); padding:var(--sp-5); border:1px solid var(--rule); border-inline-start:3px solid var(--c-sign)}
+.btn-call{font-size:var(--fs-400); padding-block:var(--sp-3); padding-inline:var(--sp-5)}
+.muted{color:var(--text-muted); font-size:var(--fs-200); margin-block:var(--sp-2) 0}
+.notes{margin-block-start:var(--sp-7); border-block-start:1px solid var(--rule); padding-block-start:var(--sp-5)}
+.notes h2{font-size:var(--fs-500)}
+</style>

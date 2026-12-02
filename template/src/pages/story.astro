@@ -1,0 +1,19 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { t } from '../i18n/config';
+const locale = 'el' as const;
+---
+<Layout locale={locale} title="Η ιστορία">
+  <Header locale={locale} />
+  <main class="container section narrow">
+    <p class="eyebrow">Βυτίνα · Αρκαδία</p>
+    <h1>{t(locale, 'story.h2')}</h1>
+    <p>{t(locale, 'story.p1')}</p>
+    <img src="/img/story.jpg" alt="Εσωτερικό" loading="lazy" />
+    <p>Η κουζίνα ακολουθεί τον τόπο: μυζήθρα, χυλοπίτες, αγριογούρουνο, τρούφα Μαινάλου.</p>
+  </main>
+  <Footer locale={locale} />
+</Layout>
+<style>img{margin-block:var(--sp-6); border-radius:var(--radius-md)} p{max-inline-size:var(--container-narrow)}</style>

@@ -1,0 +1,139 @@
+{
+  "slug": "ipaliabytina",
+  "domain": "www.ipaliabytina.gr",
+  "name": "Η Παλιά Βυτίνα",
+  "nameEn": "Palia Vitina",
+  "locale": "el",
+  "secondLocale": "en",
+  "location": {
+    "lat": 37.6698644,
+    "lng": 22.1827174,
+    "street": "Επαρχιακή Οδός Βυτίνας",
+    "locality": "Βυτίνα",
+    "region": "Αρκαδία",
+    "postalCode": "220 10",
+    "country": "GR"
+  },
+  "contact": {
+    "phone": "+30 27450 22190",
+    "email": null,
+    "booking": "phone"
+  },
+  "hours": [
+    {
+      "days": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+        "Sunday"
+      ],
+      "opens": "12:00",
+      "closes": "23:00",
+      "note": "Οι ώρες κουζίνας τελειώνουν 22:30."
+    }
+  ],
+  "price": {
+    "range": "€20–35",
+    "perPerson": true,
+    "level": "€€",
+    "publishDishPrices": false
+  },
+  "source": {
+    "googlePlaceId": "ChIJz9K0zqqkoRQRyp_C5pgB4-A",
+    "rating": 4.2,
+    "reviewCount": 1273,
+    "website": null,
+    "resolvedAt": "2026-12-01"
+  },
+  "socials": [
+    {
+      "name": "Instagram",
+      "url": "https://www.instagram.com/paliavitina_panoslary/"
+    },
+    {
+      "name": "Facebook",
+      "url": "https://www.facebook.com/pages/%CE%97-%CE%A0%CE%B1%CE%BB%CE%B9%CE%AC-%CE%92%CF%85%CF%84%CE%AF%CE%BD%CE%B1/574675599281893"
+    }
+  ],
+  "palette": {
+    "ink": "#1D110E",
+    "cream": "#DFD6C2",
+    "accent": "#C89D5A",
+    "signature": "#612F1E",
+    "provenance": "k-means k=10 over 39 venue photos, 457k px, 86% warm"
+  },
+  "menu": [
+    {
+      "section": "Ορεκτικά",
+      "sectionEn": "Starters",
+      "dishes": [
+        "Σιουφίκτα με μυζήθρα",
+        "Χαλαντοδολμάδες",
+        "Μιλφέιγ μελιτζάνας"
+      ]
+    },
+    {
+      "section": "Κυρίως",
+      "sectionEn": "Mains",
+      "dishes": [
+        "Αγριογούρουνο με σύκα",
+        "Κόκορας με χυλοπίτες",
+        "Συκώτι αρνιού λεμονάτο",
+        "Μοσχαρίσια μάγουλα με ζυμαρικό",
+        "Αρνάκι στη γάστρα με σαφράν",
+        "Μοσχαράκι ραγού",
+        "Κότσι",
+        "Χοιρινό σκαλοπίνι",
+        "Ριζότο μανιταριών",
+        "Όσπρια"
+      ]
+    },
+    {
+      "section": "Γλυκά",
+      "sectionEn": "Desserts",
+      "dishes": [
+        "Cheesecake με πετροκέρασο",
+        "Μπανοφί",
+        "Τάρτα Μαινάλου"
+      ]
+    },
+    {
+      "section": "Κρασί",
+      "sectionEn": "Wine",
+      "dishes": [
+        "Ρακόμελο"
+      ]
+    }
+  ],
+  "seasonality": {
+    "enabled": true,
+    "peak": "Καλοκαίρι: βουνό, πεζοπορία, δροσιά",
+    "offSeason": "Χειμώνας: τζάκι, χιονοδρομία Μαινάλου, γιορτές",
+    "winterMonths": [
+      11,
+      12,
+      1,
+      2,
+      3
+    ]
+  },
+  "photos": {
+    "hero": "/img/hero.jpg",
+    "story": "/img/story.jpg",
+    "private": "/img/private.jpg",
+    "dishes": [
+      "/img/dish1.jpg",
+      "/img/dish2.jpg",
+      "/img/dish3.jpg"
+    ],
+    "quality": "guest"
+  },
+  "_go": {
+    "confirmed": true,
+    "confirmedAt": "2026-12-01T21:49:37.634Z",
+    "fingerprint": "85ae8fe5c43fea79"
+  }
+}

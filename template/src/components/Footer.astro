@@ -1,0 +1,36 @@
+---
+import { t, type Locale } from '../i18n/config';
+import { socials, venue } from '../data/socials';
+interface Props { locale?: Locale; }
+const { locale = 'el' } = Astro.props;
+---
+<footer class="site-footer">
+  <div class="signature-rule"></div>
+  <div class="container cols">
+    <div>
+      <p class="label">{venue.name}</p>
+      <p class="muted">{t(locale, 'footer.disambiguation')}</p>
+    </div>
+    <div><p class="label">{t(locale, 'contact.hours_label')}</p><p class="muted">{t(locale, 'contact.hours')}<br />{t(locale, 'book.help.time')}</p></div>
+    <div>
+      <p class="label">{t(locale, 'contact.phone_label')}</p>
+      <p class="muted"><a href={`tel:${venue.phone.replace(/\s/g, '')}`}>{venue.phone}</a></p>
+      <p class="muted socials">
+        <span>{t(locale, 'footer.social')}:</span>
+        {socials.map((s, i) => <a href={s.url} rel="noopener me" target="_blank">{s.name}</a>)}
+      </p>
+    </div>
+  </div>
+  <p class="legal muted">{t(locale, 'footer.legal', { year: new Date().getFullYear() }).replace(/(\S)([“”„])/g, '$1 $2')}</p>
+</footer>
+
+<style>
+.site-footer{border-block-start:1px solid var(--rule); padding-block:var(--sp-7) var(--sp-5); margin-block-start:var(--sp-9)}
+.cols{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:var(--sp-6)}
+.label{font-size:var(--fs-300); font-weight:600; margin:0 0 var(--sp-2)}
+.muted{color:var(--text-muted); font-size:var(--fs-200); margin:0 0 var(--sp-1)}
+a{color:inherit}
+.socials{display:flex; gap:var(--sp-3); flex-wrap:wrap; align-items:center}
+.socials a{border-block-end:1px solid var(--border)}
+.legal{max-inline-size:var(--container); margin-inline:auto; text-align:center; padding-block-start:var(--sp-5)}
+</style>

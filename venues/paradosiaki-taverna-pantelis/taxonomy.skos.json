@@ -1,0 +1,220 @@
+{
+  "@context": {
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "dct": "http://purl.org/dc/terms/"
+  },
+  "venue": "paradosiaki-taverna-pantelis",
+  "language": [
+    "el",
+    "en"
+  ],
+  "version": "2.0",
+  "scheme": "https://www.paradosiaki-taverna-pantelis.gr/taxonomy",
+  "concepts": [
+    {
+      "id": "menu",
+      "prefLabel": {
+        "el": "Μενού",
+        "en": "Menu"
+      },
+      "kind": "section"
+    },
+    {
+      "id": "menu.the.three.of.pantelis",
+      "prefLabel": {
+        "el": "Τα τρία του Παντελή",
+        "en": "The three of Pantelis"
+      },
+      "kind": "section"
+    },
+    {
+      "id": "dish.κόκκορας.με.χυλοπίτες",
+      "prefLabel": {
+        "el": "Κόκκορας με χυλοπίτες",
+        "en": "Κόκκορας με χυλοπίτες"
+      },
+      "broader": "menu.the.three.of.pantelis",
+      "kind": "dish",
+      "note": "proposed from reviews (2 mentions)"
+    },
+    {
+      "id": "dish.γιουβετσάκι.προβατίνας.με.μους.φέτας",
+      "prefLabel": {
+        "el": "Γιουβετσάκι προβατίνας με μους φέτας",
+        "en": "Γιουβετσάκι προβατίνας με μους φέτας"
+      },
+      "broader": "menu.the.three.of.pantelis",
+      "kind": "dish",
+      "note": "proposed from reviews (0 mentions)"
+    },
+    {
+      "id": "dish.χειροποίητα.μπιφτέκια",
+      "prefLabel": {
+        "el": "Χειροποίητα μπιφτέκια",
+        "en": "Χειροποίητα μπιφτέκια"
+      },
+      "broader": "menu.the.three.of.pantelis",
+      "kind": "dish",
+      "note": "proposed from reviews (1 mentions)"
+    },
+    {
+      "id": "menu.ορεκτικά",
+      "prefLabel": {
+        "el": "Ορεκτικά",
+        "en": "Ορεκτικά"
+      },
+      "kind": "section"
+    },
+    {
+      "id": "dish.τηγανητές.πατάτες",
+      "prefLabel": {
+        "el": "Τηγανητές πατάτες",
+        "en": "Τηγανητές πατάτες"
+      },
+      "broader": "menu.ορεκτικά",
+      "kind": "dish"
+    },
+    {
+      "id": "dish.χωριάτικη.σαλάτα",
+      "prefLabel": {
+        "el": "Χωριάτικη σαλάτα",
+        "en": "Χωριάτικη σαλάτα"
+      },
+      "broader": "menu.ορεκτικά",
+      "kind": "dish"
+    },
+    {
+      "id": "dish.φέτα",
+      "prefLabel": {
+        "el": "Φέτα",
+        "en": "Φέτα"
+      },
+      "broader": "menu.ορεκτικά",
+      "kind": "dish"
+    },
+    {
+      "id": "dish.μανιτάρια",
+      "prefLabel": {
+        "el": "Μανιτάρια",
+        "en": "Μανιτάρια"
+      },
+      "broader": "menu.ορεκτικά",
+      "kind": "dish"
+    },
+    {
+      "id": "dish.σκορδόψωμο",
+      "prefLabel": {
+        "el": "Σκορδόψωμο",
+        "en": "Σκορδόψωμο"
+      },
+      "broader": "menu.ορεκτικά",
+      "kind": "dish"
+    },
+    {
+      "id": "dish.λουκάνικο",
+      "prefLabel": {
+        "el": "Λουκάνικο",
+        "en": "Λουκάνικο"
+      },
+      "broader": "menu.ορεκτικά",
+      "kind": "dish"
+    },
+    {
+      "id": "menu.κυρίως",
+      "prefLabel": {
+        "el": "Κυρίως",
+        "en": "Κυρίως"
+      },
+      "kind": "section"
+    },
+    {
+      "id": "dish.αγριογούρουνο",
+      "prefLabel": {
+        "el": "Αγριογούρουνο",
+        "en": "Αγριογούρουνο"
+      },
+      "broader": "menu.κυρίως",
+      "kind": "dish"
+    },
+    {
+      "id": "dish.μοσχάρι",
+      "prefLabel": {
+        "el": "Μοσχάρι",
+        "en": "Μοσχάρι"
+      },
+      "broader": "menu.κυρίως",
+      "kind": "dish"
+    },
+    {
+      "id": "dish.μπριζόλα",
+      "prefLabel": {
+        "el": "Μπριζόλα",
+        "en": "Μπριζόλα"
+      },
+      "broader": "menu.κυρίως",
+      "kind": "dish"
+    },
+    {
+      "id": "dish.αρνί",
+      "prefLabel": {
+        "el": "Αρνί",
+        "en": "Αρνί"
+      },
+      "broader": "menu.κυρίως",
+      "kind": "dish"
+    },
+    {
+      "id": "dish.παπαρδέλες",
+      "prefLabel": {
+        "el": "Παπαρδέλες",
+        "en": "Παπαρδέλες"
+      },
+      "broader": "menu.κυρίως",
+      "kind": "dish"
+    },
+    {
+      "id": "dish.κόκορας.με.χυλοπίτες",
+      "prefLabel": {
+        "el": "Κόκορας με χυλοπίτες",
+        "en": "Κόκορας με χυλοπίτες"
+      },
+      "broader": "menu.κυρίως",
+      "kind": "dish"
+    },
+    {
+      "id": "dish.μελιτζάνα",
+      "prefLabel": {
+        "el": "Μελιτζάνα",
+        "en": "Μελιτζάνα"
+      },
+      "broader": "menu.κυρίως",
+      "kind": "dish"
+    },
+    {
+      "id": "dish.σουτζουκάκι",
+      "prefLabel": {
+        "el": "Σουτζουκάκι",
+        "en": "Σουτζουκάκι"
+      },
+      "broader": "menu.κυρίως",
+      "kind": "dish"
+    },
+    {
+      "id": "menu.γλυκά",
+      "prefLabel": {
+        "el": "Γλυκά",
+        "en": "Γλυκά"
+      },
+      "kind": "section"
+    },
+    {
+      "id": "dish.γλυκό",
+      "prefLabel": {
+        "el": "Γλυκό",
+        "en": "Γλυκό"
+      },
+      "broader": "menu.γλυκά",
+      "kind": "dish"
+    }
+  ]
+}

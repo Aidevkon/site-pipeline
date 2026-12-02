@@ -1,0 +1,23 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { venue } from '../data/socials';
+import { t } from '../i18n/config';
+const locale = 'el' as const;
+---
+<Layout locale={locale} title="Ιδιωτική τραπεζαρία">
+  <Header locale={locale} />
+  <main class="container section narrow signature-box">
+    <p class="eyebrow">Ιδιωτική τραπεζαρία</p>
+    <h1>{t(locale, 'private.h2')}</h1>
+    <p>{t(locale, 'private.intro')}</p>
+    <a class="btn btn-primary" href={venue.phoneHref}>Ρώτησε για διαθεσιμότητα</a>
+    <img src="/img/private.jpg" alt="Ιδιωτικός χώρος" loading="lazy" />
+  </main>
+  <Footer locale={locale} />
+</Layout>
+<style>
+.signature-box{border-inline-start:3px solid var(--c-sign); padding-inline-start:var(--sp-6)}
+img{margin-block-start:var(--sp-6); border-radius:var(--radius-md)}
+</style>

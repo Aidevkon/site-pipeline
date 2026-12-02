@@ -1,0 +1,21 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { t } from '../../i18n/config';
+import { venue } from '../../data/socials';
+const locale = 'en' as const;
+---
+<Layout locale={locale} title="Home" hasEn={true}>
+  <Header locale={locale} />
+  <section class="container section">
+    <p class="eyebrow">{t(locale, 'hero.eyebrow')}</p>
+    <h1>{t(locale, 'hero.h1')}</h1>
+    <p>{t(locale, 'hero.sub')}</p>
+    <div class="cta"><a class="btn btn-primary" href={venue.phoneHref}>{t(locale, 'hero.cta_primary')}</a>
+    <a class="btn btn-ghost" href="/menu">{t(locale, 'hero.cta_secondary')}</a></div>
+    <p class="meta">{t(locale, 'hero.meta_hours')}</p>
+  </section>
+  <Footer locale={locale} />
+</Layout>
+<style>.cta{display:flex;gap:var(--sp-3);margin-block:var(--sp-5)} .meta{color:var(--text-muted);font-size:var(--fs-200)}</style>

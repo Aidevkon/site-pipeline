@@ -1,0 +1,254 @@
+{
+  "slug": "paradosiaki-taverna-pantelis",
+  "domain": "www.paradosiaki-taverna-pantelis.gr",
+  "name": "Παραδοσιακή Ταβέρνα ”Παντελής”",
+  "nameEn": "Παραδοσιακή Ταβέρνα ”Παντελής”",
+  "locale": "el",
+  "secondLocale": "en",
+  "cuisine": "Ελληνικό εστιατόριο",
+  "location": {
+    "lat": 37.6692846,
+    "lng": 22.182335899999998,
+    "street": "",
+    "locality": "Βυτίνα",
+    "region": "",
+    "postalCode": "220 10",
+    "country": "Ελλάδα"
+  },
+  "contact": {
+    "phone": "+30 2795 022683",
+    "email": "tavernapanteli@gmail.com",
+    "booking": "phone"
+  },
+  "hours": [
+    {
+      "days": [
+        "Sunday",
+        "Monday",
+        "Tuesday",
+        "Thursday",
+        "Friday",
+        "Saturday"
+      ],
+      "opens": "13:00",
+      "closes": "23:00"
+    },
+    {
+      "days": [
+        "Wednesday"
+      ],
+      "opens": "12:00",
+      "closes": "23:00"
+    }
+  ],
+  "price": {
+    "range": "€15–25",
+    "perPerson": true,
+    "level": "€€",
+    "publishDishPrices": false,
+    "source": "Google price level (PRICE_LEVEL_MODERATE) + listing price string"
+  },
+  "source": {
+    "googlePlaceId": "ChIJ89-LAnlyYBMRvczOVAdxtKM",
+    "rating": 4.5,
+    "reviewCount": 1919,
+    "website": null,
+    "resolvedAt": "2026-12-01"
+  },
+  "socials": [
+    {
+      "name": "Instagram",
+      "url": "https://www.instagram.com/tavernapantelis"
+    }
+  ],
+  "_status": {
+    "resolved": "ok",
+    "reviews": "ok",
+    "photos": "categories only, image urls not returned by actor"
+  },
+  "_todo": [
+    "palette: extract from the venue photographs (see hospitality-site-design)",
+    "menu: paste the real dishes; nothing invented",
+    "price.range: state the per-head range the owner confirms",
+    "socials: owner-confirmed profiles only",
+    "photos: commissioned or owner-supplied; guest photos are a preview only"
+  ],
+  "_photos": {
+    "count": 39,
+    "dir": "/a0/usr/workdir/pantelis_place",
+    "source": "Google Business photos via Apify imageUrls",
+    "note": "guest photos: TODO replace with a commissioned shoot before launch"
+  },
+  "placeId": "ChIJ89-LAnlyYBMRvczOVAdxtKM",
+  "rating": {
+    "score": 4.5,
+    "count": 1919,
+    "photos": 919,
+    "distribution": {
+      "1": 78,
+      "2": 41,
+      "3": 105,
+      "4": 225,
+      "5": 1470
+    }
+  },
+  "identity": {
+    "differentiator": null
+  },
+  "ownerDescription": "Ζεστή ατμόσφαιρα, με εμπνευσμένα πιάτα στο κέντρο της Βυτίνας",
+  "busyTimes": {
+    "note": "Popular times: Sunday peaks 15:00 at 100%; weekdays stay under 35%",
+    "peak": {
+      "day": "Sunday",
+      "hour": 15,
+      "occupancy": 100
+    }
+  },
+  "claimed": false,
+  "_suggested": {
+    "note": "Derived from the 60 most relevant review texts, 2026-12-02. Confirm or delete each one.",
+    "menu": [
+      {
+        "section": "Τα τρία του Παντελή",
+        "sectionEn": "The three of Pantelis",
+        "dishes": [
+          {
+            "name": "Κόκκορας με χυλοπίτες",
+            "evidence": 2,
+            "proposed": true
+          },
+          {
+            "name": "Γιουβετσάκι προβατίνας με μους φέτας",
+            "evidence": 0,
+            "proposed": true
+          },
+          {
+            "name": "Χειροποίητα μπιφτέκια",
+            "evidence": 1,
+            "proposed": true
+          }
+        ]
+      },
+      {
+        "section": "Ορεκτικά",
+        "dishes": [
+          {
+            "name": "Τηγανητές πατάτες",
+            "evidence": 12
+          },
+          {
+            "name": "Χωριάτικη σαλάτα",
+            "evidence": 10
+          },
+          {
+            "name": "Φέτα",
+            "evidence": 3
+          },
+          {
+            "name": "Μανιτάρια",
+            "evidence": 9
+          },
+          {
+            "name": "Σκορδόψωμο",
+            "evidence": 1
+          },
+          {
+            "name": "Λουκάνικο",
+            "evidence": 1
+          }
+        ]
+      },
+      {
+        "section": "Κυρίως",
+        "dishes": [
+          {
+            "name": "Αγριογούρουνο",
+            "evidence": 8
+          },
+          {
+            "name": "Μοσχάρι",
+            "evidence": 9
+          },
+          {
+            "name": "Μπριζόλα",
+            "evidence": 7
+          },
+          {
+            "name": "Αρνί",
+            "evidence": 6
+          },
+          {
+            "name": "Παπαρδέλες",
+            "evidence": 6
+          },
+          {
+            "name": "Κόκορας με χυλοπίτες",
+            "evidence": 2
+          },
+          {
+            "name": "Μελιτζάνα",
+            "evidence": 2
+          },
+          {
+            "name": "Σουτζουκάκι",
+            "evidence": 1
+          }
+        ]
+      },
+      {
+        "section": "Γλυκά",
+        "dishes": [
+          {
+            "name": "Γλυκό",
+            "evidence": 6
+          }
+        ]
+      }
+    ],
+    "hints": [
+      "Το «τζάκι» αναφέρεται 6 φορές — είναι στοιχείο του χώρου, όχι πιάτο",
+      "Υπάρχει κατηγορία φωτογραφιών «Μενού» στο Google Business: ο κατάλογος πιθανώς είναι φωτογραφημένος",
+      "2 από τα 60 reviews λένε «τσιμπημένες τιμές», τα 5★ λένε «πολύ λογικές» — διχασμός αντίληψης"
+    ]
+  },
+  "palette": {
+    "ink": "#342920",
+    "cream": "#DDC7A9",
+    "accent": "#B4926A",
+    "signature": "#713B24",
+    "provenance": "PIL MEDIANCUT over a 39-photo contact sheet, 54.7% warm; white 31% is plate china, not a surface colour"
+  },
+  "igPhotos": 21,
+  "heroDishes": [
+    {
+      "name": "Κόκκορας με χυλοπίτες",
+      "evidence": 2,
+      "photo": "ig_09",
+      "note": "IG post: “Μαγειρευτό, όπως το αγαπάμε”"
+    },
+    {
+      "name": "Γιουβετσάκι προβατίνας με μους φέτας",
+      "evidence": 0,
+      "photo": "ig_13",
+      "note": "IG named dish"
+    },
+    {
+      "name": "Χειροποίητα μπιφτέκια",
+      "evidence": 1,
+      "photo": "ig_08",
+      "note": "IG post: “Κρέας της ώρας”"
+    }
+  ],
+  "menuNote": {
+    "el": "Το μενού μας ακολουθεί την παράδοση και τις εποχές της Αρκαδίας. Ρωτήστε μας στο τραπέζι για τα σημερινά πιάτα.",
+    "en": "Our menu follows the traditions and seasons of Arcadia. Ask us at the table for today’s dishes."
+  },
+  "photos": {
+    "quality": "guest_preview",
+    "sources": [
+      "google_maps",
+      "instagram_tavernapantelis"
+    ],
+    "note": "Preview only — 21 professional IG photos are the venue's own; Google photos are guest-submitted and need a commissioned shoot before launch."
+  }
+}

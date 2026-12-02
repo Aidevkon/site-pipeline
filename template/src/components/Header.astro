@@ -1,0 +1,36 @@
+---
+import { t, type Locale } from '../i18n/config';
+import { venue } from '../data/socials';
+interface Props { locale?: Locale; }
+const { locale = 'el' } = Astro.props;
+const links = [
+  { href: '/menu', key: 'nav.menu' },
+  { href: '/story', key: 'nav.story' },
+  { href: '/private', key: 'nav.private' },
+  { href: '/contact', key: 'nav.contact' },
+];
+---
+<header class="site-header">
+  <div class="container bar">
+    <a class="brand" href="/">{venue.name}</a>
+    <nav aria-label="main">
+      {links.map(l => <a href={l.href}>{t(locale, l.key)}</a>)}
+    </nav>
+    <div class="actions">
+      <a class="lang" href={locale === 'el' ? '/en/' : '/'}>{t(locale, 'nav.lang')}</a>
+      <a class="btn btn-primary" href={venue.phoneHref}>{t(locale, 'nav.reserve')}</a>
+    </div>
+  </div>
+</header>
+
+<style>
+.site-header{ padding-block:var(--sp-4); border-block-end:1px solid var(--rule); position:sticky; inset-block-start:0; z-index:20;
+  background:color-mix(in srgb, var(--bg-page) 92%, transparent); backdrop-filter:blur(8px); }
+.bar{display:flex; align-items:center; gap:var(--sp-5); justify-content:space-between; flex-wrap:wrap}
+.brand{font-family:var(--font-display); font-size:var(--fs-500); text-decoration:none; letter-spacing:-.01em}
+nav{display:flex; gap:var(--sp-4); font-size:var(--fs-200)}
+nav a{text-decoration:none; color:var(--text-muted)}
+nav a:hover{color:var(--text-primary)}
+.actions{display:flex; align-items:center; gap:var(--sp-4)}
+.lang{font-size:var(--fs-100); letter-spacing:var(--ls-eyebrow); text-decoration:none; color:var(--text-muted)}
+</style>
