@@ -15,7 +15,8 @@ Source of truth for where the pipeline work stands. Update at every milestone.
 | 2 | Pipeline — 2 venues passing 36 pass / 0 fail / 1 warn |
 | 2b | Repo bootstrap — AGENTS.md, .gitignore, git init, private baseline `4536603` (68 files, 3.0 MB) |
 | 3 | **Wireframe gate live** — `exit 5` in `readiness.mjs` + SHA-256 fingerprint; editing the wireframe invalidates the approval (proven: approve→0, edit→5, re-approve→0). `flow.md` (Mermaid sitemap + booking path) written for both venues. `wireframes.md` written for Pantelis (full 9-section spec). |
-| 4 | **GitHub push live** — private repo at `https://github.com/Aidevkon/site-pipeline`, branch `master`, commits `4536603`, `a78d8e1`, `eea4453`. Auth via `gh` device flow. |
+| 4 | **GitHub push live** — private repo at `https://github.com/Aidevkon/site-pipeline`, branch `master`, commits `4536603`, `a78d8e1`, `eea4453`. Auth via `gh` device flow (plus `gh auth setup-git` to wire git credential helper — not automatic). |
+| 4b | **Template import-order fix** (`4d3ebb2`) — Astro/esbuild rejects imports that appear after code; the R-020 dish-glob block had pushed `import Layout/Header/Footer` below `const` statements. Fixed by moving all imports above the glob. Pantelis rebuild passes 37/0/1. |",
 
 ## Next (in order)
 
