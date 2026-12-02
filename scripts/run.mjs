@@ -6,7 +6,7 @@
  * chain with the step's own exit code, so a green run means all four passed
  * rather than "the last command printed something".
  *
- *   1. readiness   is the venue declared and confirmed?      exit 3 / 4
+ *   1. readiness   declared + confirmed + wireframe approved? exit 3 / 4 / 5
  *   2. scaffold    venue.json -> a buildable Astro site      exit 2 / 3
  *   3. build       astro build (i18n prebuild runs first)    exit 1
  *   4. audit       the quality gate                          exit 1
@@ -101,6 +101,8 @@ if (status === 3 || status === 4) {
     fail('readiness', 3, `blocking gaps — read the card: ${card}`);
   fail('readiness', 4, `declaration not confirmed — read the card: ${card}, then: node scripts/readiness.mjs ${venueArg} --confirm`);
 }
+if (status === 5)
+  fail('readiness', 5, `wireframe not approved — write venues/${slug}/wireframes.md, review it, then: node scripts/readiness.mjs ${venueArg} --approve-wireframe`);
 if (status !== 0) fail('readiness', status, 'unexpected readiness failure');
 
 /* ---- 2. artifacts: brand, tokens, microcopy, taxonomy ---- */

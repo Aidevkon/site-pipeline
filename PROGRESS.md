@@ -4,7 +4,7 @@ Source of truth for where the pipeline work stands. Update at every milestone.
 
 ## Current phase
 
-**Phase 3 — wireframe gate + flow.md.** Not started.
+**Phase 4 — GitHub push.** Needs a PAT decision.
 
 ## Done
 
@@ -13,14 +13,14 @@ Source of truth for where the pipeline work stands. Update at every milestone.
 | 0 | Research — Vytina + Pantelis avatars, competitor sets, seasonality split |
 | 1 | Design — measured palettes, tokens, bilingual microcopy (53 keys each) |
 | 2 | Pipeline — 2 venues passing 36 pass / 0 fail / 1 warn |
-| 2b | Repo bootstrap — AGENTS.md (109 lines), .gitignore (49 lines), git init, private baseline commit `4536603` (68 files, 3.0 MB) |
+| 2b | Repo bootstrap — AGENTS.md, .gitignore, git init, private baseline `4536603` (68 files, 3.0 MB) |
+| 3 | **Wireframe gate live** — `exit 5` in `readiness.mjs` + SHA-256 fingerprint; editing the wireframe invalidates the approval (proven: approve→0, edit→5, re-approve→0). `flow.md` (Mermaid sitemap + booking path) written for both venues. `wireframes.md` written for Pantelis (full 9-section spec). |
 
 ## Next (in order)
 
-1. **Wireframe gate:** `venues/<slug>/wireframe-approved.json` + `exit 5` in `readiness.mjs`. No build before a wireframe is approved.
-2. **flow.md per venue:** Mermaid sitemap + booking flow (~20 lines), rendered in markdown.
-3. **GitHub push:** private repo now; public only after a manual PII audit + split of `venues/*.json` if needed.
-4. **Cloudflare Pages deploy:** replaces the 403-prone quick tunnel with a permanent URL.
+1. **GitHub push:** private repo now; public only after a manual PII audit + split of `venues/*.json` if needed.
+2. **Cloudflare Pages deploy:** replaces the 403-prone quick tunnel with a permanent URL.
+3. **Vytina wireframe approval:** the Vytina venue has a wireframe but no `wireframe-approved.json` yet. Needs `--approve-wireframe` before its next build.
 
 ## Open questions
 

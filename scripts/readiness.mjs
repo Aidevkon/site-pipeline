@@ -21,7 +21,7 @@
  */
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-import { join, dirname, resolve as rp } from 'node:path';
+import { join, dirname, resolve as rp, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readAnswers, applyAnswers, answersPathFor, countDishes } from './lib/answers.mjs';
 import { parseTaxonomy } from './lib/artifacts.mjs';
@@ -224,6 +224,66 @@ if (confirm) {
   process.exit(0);
 }
 
+/* ---------- wireframe gate ---------- */
+// A build requires an approved wireframe. The approval is fingerprinted to the
+// current wireframes file, so editing the wireframe invalidates the approval.
+function wireframeGate(vp) {
+  const slug = venue.slug ?? basename(vp, '.json');
+  const dir = join(dirname(vp), slug);
+  const candidates = ['wireframes.md', 'wireframe-ascii.md'];
+  const src = candidates.map((f) => join(dir, f)).find((p) => existsSync(p));
+  if (!src) {
+    return { ok: false, reason: `no wireframe — write ${dir}/wireframes.md then approve` };
+  }
+  const hash = createHash('sha256').update(readFileSync(src)).digest('hex').slice(0, 16);
+  const ap = join(dir, 'wireframe-approved.json');
+  if (!existsSync(ap)) {
+    return { ok: false, reason: `no approval — run: node scripts/readiness.mjs ${vp} --approve-wireframe`, hash, source: basename(src) };
+  }
+  let a;
+  try { a = JSON.parse(readFileSync(ap, 'utf8')); } catch {
+    return { ok: false, reason: `approval file is not valid JSON: ${ap}`, hash, source: basename(src) };
+  }
+  if (a.wireframe_hash !== hash) {
+    return { ok: false, reason: `wireframe changed since approval (was ${a.wireframe_hash}, now ${hash})`, hash, source: basename(src) };
+  }
+  return { ok: true, approvedAt: a.approved_at, approvedBy: a.approved_by, hash, source: basename(src) };
+}
+
+const wireframe = wireframeGate(venuePath);
+report.wireframe = wireframe;
+
+if (args.includes('--approve-wireframe')) {
+  const slug = venue.slug ?? basename(venuePath, '.json');
+  const dir = join(dirname(venuePath), slug);
+  const candidates = ['wireframes.md', 'wireframe-ascii.md'];
+  const src = candidates.map((f) => join(dir, f)).find((p) => existsSync(p));
+  if (!src) {
+    console.error(`cannot approve: no wireframe in ${dir}/`);
+    process.exit(3);
+  }
+  const hash = createHash('sha256').update(readFileSync(src)).digest('hex').slice(0, 16);
+  const ap = join(dir, 'wireframe-approved.json');
+  writeFileSync(ap, JSON.stringify({
+    approved_at: new Date().toISOString(),
+    approved_by: process.env.APPROVER ?? 'local-operator',
+    source: basename(src),
+    wireframe_hash: hash,
+  }, null, 2) + '\n');
+  console.log(`wireframe approved ${hash} (${basename(src)})`);
+  process.exit(0);
+}
+
+if (!asJson) {
+  if (wireframe.ok) {
+    console.log(`✓ WIREFRAME ΕΓΚΕΚΡΙΜΕΝΟ  (${wireframe.approvedAt})  fp=${wireframe.hash}  [${wireframe.source}]`);
+  } else {
+    console.log(`✗ WIREFRAME: ${wireframe.reason}`);
+  }
+  console.log('');
+}
+
 if (blocking.length) process.exit(3);
 if (!confirmationValid) process.exit(4);
+if (!wireframe.ok) process.exit(5);
 process.exit(0);
