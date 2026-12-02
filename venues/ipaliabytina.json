@@ -135,5 +135,35 @@
     "confirmed": true,
     "confirmedAt": "2026-12-01T21:49:37.634Z",
     "fingerprint": "85ae8fe5c43fea79"
+  },
+  "prefecture": "arkadia",
+  "prefectureLabel": "Αρκαδία",
+  "destination": "vytina",
+  "destinationLabel": "Βυτίνα",
+  "category": "food",
+  "verified": false,
+  "reviews": {
+    "aggregate": {
+      "rating": 4.2,
+      "total": 1273,
+      "source": "Google",
+      "source_url": "https://www.google.com/maps/place/?q=place_id:ChIJz9K0zqqkoRQRyp_C5pgB4-A",
+      "fetched_at": "2026-12-01",
+      "write_review_url": "https://g.page/r/ChIJz9K0zqqkoRQRyp_C5pgB4-A/review"
+    },
+    "quotes": []
+  },
+  "refresh_policy": {
+    "policy": "manual",
+    "last_scraped_at": "2026-12-01",
+    "next_refresh_at": null,
+    "max_age_days": 180
+  },
+  "directory": {
+    "claim_url": "mailto:hello@example.com?subject=Claim%20Palia%20Vitina",
+    "next_place": {
+      "slug": "paradosiaki-taverna-pantelis",
+      "name": "Παραδοσιακή Ταβέρνα ”Παντελής”"
+    }
   }
 }

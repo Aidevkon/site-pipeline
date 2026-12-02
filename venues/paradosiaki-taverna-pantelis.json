@@ -250,5 +250,35 @@
       "instagram_tavernapantelis"
     ],
     "note": "Preview only — 21 professional IG photos are the venue's own; Google photos are guest-submitted and need a commissioned shoot before launch."
+  },
+  "prefecture": "arkadia",
+  "prefectureLabel": "Αρκαδία",
+  "destination": "vytina",
+  "destinationLabel": "Βυτίνα",
+  "category": "food",
+  "verified": false,
+  "reviews": {
+    "aggregate": {
+      "rating": 4.5,
+      "total": 1919,
+      "source": "Google",
+      "source_url": "https://www.google.com/maps/place/?q=place_id:ChIJ5S9kxVVXoRQRTOJvHNJmQMQ",
+      "fetched_at": "2026-12-01",
+      "write_review_url": "https://g.page/r/ChIJ5S9kxVVXoRQRTOJvHNJmQMQ/review"
+    },
+    "quotes": []
+  },
+  "refresh_policy": {
+    "policy": "manual",
+    "last_scraped_at": "2026-12-01",
+    "next_refresh_at": null,
+    "max_age_days": 180
+  },
+  "directory": {
+    "claim_url": "mailto:hello@example.com?subject=Claim%20Taverna%20Pantelis",
+    "next_place": {
+      "slug": "ipaliabytina",
+      "name": "Η Παλιά Βυτίνα"
+    }
   }
 }

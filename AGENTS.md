@@ -87,6 +87,105 @@ Rules for any new venue:
 - No build before an approved wireframe: `venues/<slug>/wireframe-approved.json` with `approved_at`, `approved_by`, `wireframe_hash`.
 - A change to the wireframe invalidates a prior approval (hash mismatch → exit 5).
 
+## Business & Directory Rules
+
+The pipeline is no longer a single-site generator. It produces entries in a **nationwide experience directory** (food, yachting, activities). Every rule below is a contract that `scaffold.mjs`, `template/`, and `audit.mjs` must implement together.
+
+### URL hierarchy
+
+Every venue lives at three path segments:
+
+```
+/<prefecture>/<destination>/<venue-slug>/
+```
+
+| Segment | Source field | Example | Rule |
+|---|---|---|---|
+| prefecture | `prefecture` | `arkadia` | lowercase ASCII slug |
+| destination | `destination` | `vytina` | lowercase ASCII slug |
+| venue | `slug` | `taverna-pantelis` | lowercase ASCII slug |
+
+Old flat URLs (e.g. `/pantelis/*`) are 301-redirected through Cloudflare Pages `_redirects`. A new venue must not introduce a flat URL.
+
+### Category is data, never a URL segment
+
+`category` (`food | yachting | activities`) selects the hero/details block. It **never** appears in the path. A venue can change category without a redirect; a venue can never gain a new last path segment because of a category.
+
+### Verified badge — two states
+
+Every venue runs in exactly one of two states, driven by `verified: boolean`.
+
+**State A — `verified: false` (default, unclaimed directory listing).**
+
+- Internal nav (menu, story, contact) is hidden.
+- Only the global directory breadcrumb (`← Επιστροφή στον οδηγό {prefectureLabel}`) stays.
+- Menu shows overview `price.range` and up to 5 signature dishes **without prices**.
+- A sticky bottom-right CTA `Επόμενη στάση: {next_place.name} →` is rendered, pointing to another `verified: true` venue in the same prefecture when one exists; otherwise another `verified: false` venue.
+- A subtle footer link `«Είστε ο ιδιοκτήτης; Επιβεβαιώστε την καταχώρηση»` links to `directory.claim_url`.
+- Zero automatic re-scrape. The listing is a snapshot at `refresh_policy.last_scraped_at`. Refresh is manual only.
+
+**State B — `verified: true` (subscriber / official partner).**
+
+- A discreet badge next to the title: `✓ Επιβεβαιωμένο από τον ιδιοκτήτη`, styled with `--c-sign` and `--radius-sm`. Never a social-media blue checkmark.
+- Full internal navigation is enabled (menu, philosophy, contact).
+- The `Επόμενη στάση →` CTA is **removed** so the URL can be safely used in Instagram bio / Google Business without leaking traffic to competitors.
+- Full menu with dish prices when `price.publishDishPrices === true`.
+- `refresh_policy.policy` may be `auto_monthly` or `auto_quarterly`. A `verified: false` venue may never set a non-manual policy.
+- `verified_meta` is required: `verified_at`, `method`, `verified_by`, `evidence`.
+
+### Claim flow (manual, no backend)
+
+Until a real authentication backend exists, claiming is manual:
+
+1. Owner clicks `directory.claim_url` (mailto: or contact form).
+2. We call them (or are called), and confirm ownership against the phone number on their Google Business profile.
+3. A commit flips `verified: true` and fills `verified_meta` with method `phone_callback` and evidence (who, when, what was checked).
+
+No Workers, no D1, no email/SMS automation yet. When that changes, a new subsection is added here, not a hidden workaround in `scaffold.mjs`.
+
+### Reviews and GDPR
+
+- **Aggregate** (rating, count, source, `write_review_url`) is always shown. `fetched_at` is mandatory; the audit's staleness threshold is **180 days** (W-002), aligned with the winter/summer era switch, not the 30-day marketing default.
+- **Quotes** render only when `quotes[].consent === true`. Attribution is `"Google review"` or `"Ένας επισκέπτης"` — **never** a person's name or initials. Max 120 characters. Rule A-033 fails the build otherwise.
+- When no quote has `consent: true`, fall back gracefully to the Aggregate bar alone. The demo Pantelis listing ships with `quotes: []`.
+- Photos shown alongside a quote must carry their own licence; a quote and a guest photo are two separate consent objects.
+
+### Refresh lifecycle
+
+A venue's scrape cost is bounded by its state:
+
+| State | `refresh_policy.policy` | Automatic refresh |
+|---|---|---|
+| `verified: false` | `manual` | **Never** — the listing is a static snapshot. Zero maintenance cost. |
+| `verified: true` | `auto_monthly` \| `auto_quarterly` | Yes, within `next_refresh_at` |
+
+This is a business rule, not a performance optimization. Unclaimed venues are snapshots; the owner pays for freshness by claiming.
+
+### Editorial guides
+
+- Guides are **cross-destination, per prefecture**: `/arkadia/guides/<slug>`.
+- Guides are written by us only. No owner-edited guides.
+- `guide.schema.json` (future) owns `featured_venues[]` — an array of venue slugs — so the guide↔venue link is bidirectional at build time, never hand-maintained.
+- Guide content and venue content do not share a schema. A guide references venues; a venue does not embed guide prose.
+
+### Directory index pages
+
+Three static index levels, all generated by `template/`:
+
+| Path | Content |
+|---|---|
+| `/` | Prefecture list |
+| `/[prefecture]/` | All destinations + venues in the prefecture |
+| `/[prefecture]/[destination]/` | All venues in the destination |
+
+An index page is never a hand-written page. It is generated from the same `venues/` data that scaffolds the per-venue sites; otherwise it drifts.
+
+### What this section does **not** authorize
+
+- It does not authorize a CMS, a database, or a Workers backend. Those are Phase F work.
+- It does not authorize changing `template/` before a venue's `verified` state and `reviews` block are exercised in a build.
+- It does not authorize a schema field without a consumer in `scaffold.mjs`, `template/`, or `audit.mjs`.
+
 ## Work Guidance
 
 ### Adding a venue

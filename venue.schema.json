@@ -1,20 +1,39 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "title": "Venue input contract",
-  "description": "Single source of truth for one scaffolding run. Stage 1 fills it from Google Business + photos; later stages only read it.",
+  "description": "Single source of truth for one scaffolding run. Fills from Google Business + photos + owner confirmation; later stages only read it.",
   "type": "object",
-  "required": ["slug", "name", "locale", "location", "contact"],
+  "required": ["slug", "name", "locale", "location", "contact", "prefecture", "destination", "category", "verified"],
   "properties": {
     "slug": {
       "type": "string",
       "pattern": "^[a-z0-9-]+$",
-      "description": "URL and folder safe id, e.g. ipaliabytina"
+      "description": "Folder-safe ASCII id, e.g. taverna-pantelis. Also used in the URL path."
     },
     "domain": { "type": "string", "description": "target domain without scheme, e.g. www.ipaliabytina.gr" },
     "name": { "type": "string", "description": "display name as the owner writes it" },
     "nameEn": { "type": "string" },
     "locale": { "type": "string", "enum": ["el", "en", "it", "fr", "de", "es"] },
     "secondLocale": { "type": ["string", "null"] },
+
+    "prefecture": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$",
+      "description": "ASCII slug of the Greek prefecture, e.g. arkadia. First URL segment."
+    },
+    "prefectureLabel": { "type": "string", "description": "Display label, e.g. Αρκαδία" },
+    "destination": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$",
+      "description": "ASCII slug of the destination/village, e.g. vytina. Second URL segment."
+    },
+    "destinationLabel": { "type": "string", "description": "Display label, e.g. Βυτίνα" },
+    "category": {
+      "type": "string",
+      "enum": ["food", "yachting", "activities"],
+      "description": "Data only — NEVER part of the URL. Drives hero/details block selection."
+    },
+
     "location": {
       "type": "object",
       "required": ["lat", "lng", "locality"],
@@ -28,6 +47,7 @@
         "country": { "type": "string" }
       }
     },
+
     "contact": {
       "type": "object",
       "required": ["phone"],
@@ -42,6 +62,7 @@
         }
       }
     },
+
     "hours": {
       "type": "array",
       "items": {
@@ -54,6 +75,7 @@
         }
       }
     },
+
     "price": {
       "type": "object",
       "properties": {
@@ -63,6 +85,7 @@
         "publishDishPrices": { "type": "boolean", "default": false }
       }
     },
+
     "source": {
       "type": "object",
       "description": "provenance for every field that came from outside",
@@ -74,6 +97,7 @@
         "resolvedAt": { "type": "string" }
       }
     },
+
     "socials": {
       "type": "array",
       "description": "ONLY owner-confirmed profiles; empty is correct when unverified",
@@ -82,6 +106,7 @@
         "properties": { "name": { "type": "string" }, "url": { "type": "string" } }
       }
     },
+
     "palette": {
       "type": "object",
       "description": "stage 2 output: measured from the venue's own photographs",
@@ -93,9 +118,10 @@
         "provenance": { "type": "string", "description": "e.g. k-means over 39 photos, 457k px" }
       }
     },
+
     "menu": {
       "type": "array",
-      "description": "stage 3 output: sections and dishes, no prices unless publishDishPrices",
+      "description": "stage 3 output: sections and dishes, no prices unless publishDishPrices && verified",
       "items": {
         "type": "object",
         "required": ["section", "dishes"],
@@ -106,6 +132,7 @@
         }
       }
     },
+
     "seasonality": {
       "type": "object",
       "properties": {
@@ -115,6 +142,7 @@
         "winterMonths": { "type": "array", "items": { "type": "integer" } }
       }
     },
+
     "photos": {
       "type": "object",
       "description": "stage 2 output; paths inside the template's public/img",
@@ -124,6 +152,101 @@
         "private": { "type": "string" },
         "dishes": { "type": "array", "items": { "type": "string" } },
         "quality": { "type": "string", "enum": ["owner", "guest", "stock"], "default": "guest" }
+      }
+    },
+
+    "verified": {
+      "type": "boolean",
+      "default": false,
+      "description": "false = unclaimed directory listing (static, no refresh, no internal nav, Next Place CTA shown). true = official partner (full nav, no CTA, refresh policy active, verified badge)."
+    },
+
+    "verified_meta": {
+      "type": "object",
+      "description": "Proof of the manual claim — required when verified=true.",
+      "properties": {
+        "verified_at": { "type": "string", "description": "ISO 8601, e.g. 2026-12-15" },
+        "method": {
+          "type": "string",
+          "enum": ["phone_callback", "email_domain", "in_person", "sms"],
+          "description": "How we confirmed the owner. manual start = phone_callback."
+        },
+        "verified_by": { "type": "string", "description": "who performed it (agent name or initials)" },
+        "evidence": { "type": "string", "description": "free text: what was checked, e.g. 'called +30 2795 022683, spoke with Pantelis'" }
+      }
+    },
+
+    "reviews": {
+      "type": "object",
+      "description": "Aggregate always shown; quotes rendered only when consent=true (enforced by audit A-033).",
+      "properties": {
+        "aggregate": {
+          "type": "object",
+          "required": ["rating", "total", "source", "fetched_at"],
+          "properties": {
+            "rating": { "type": "number", "minimum": 0, "maximum": 5 },
+            "total": { "type": "integer", "minimum": 0 },
+            "source": { "type": "string", "enum": ["Google", "TripAdvisor", "Facebook"] },
+            "source_url": { "type": "string" },
+            "fetched_at": { "type": "string", "description": "ISO 8601. Staleness threshold = 180 days (W-002)." },
+            "write_review_url": { "type": "string", "description": "Direct link to Google 'write a review' URL." }
+          }
+        },
+        "quotes": {
+          "type": "array",
+          "maxItems": 5,
+          "items": {
+            "type": "object",
+            "required": ["text", "attribution", "consent"],
+            "properties": {
+              "text": { "type": "string", "maxLength": 120 },
+              "attribution": {
+                "type": "string",
+                "enum": ["Google review", "Ένας επισκέπτης"],
+                "description": "NEVER a person's name or initials."
+              },
+              "date": { "type": "string", "description": "month + year, e.g. 2025-11" },
+              "verified": { "type": "boolean", "default": false },
+              "consent": { "type": "boolean", "description": "true = reviewer gave written permission to quote. false = never rendered." }
+            }
+          }
+        }
+      }
+    },
+
+    "refresh_policy": {
+      "type": "object",
+      "description": "Scrape lifecycle. Default = manual, no auto-refresh. auto_* only allowed when verified=true.",
+      "properties": {
+        "policy": {
+          "type": "string",
+          "enum": ["manual", "auto_monthly", "auto_quarterly"],
+          "default": "manual"
+        },
+        "last_scraped_at": { "type": "string", "description": "ISO 8601" },
+        "next_refresh_at": { "type": ["string", "null"] },
+        "max_age_days": { "type": "integer", "default": 180, "description": "Do not refresh a static listing older than this." }
+      }
+    },
+
+    "directory": {
+      "type": "object",
+      "description": "Directory-only placement and cross-linking.",
+      "properties": {
+        "claim_url": { "type": "string", "description": "mailto: or contact form for 'Είστε ο ιδιοκτήτης;' — manual claim flow, no backend." },
+        "next_place": {
+          "type": "object",
+          "description": "Only shown when verified=false. Slug of the next place to visit in the same prefecture.",
+          "properties": {
+            "slug": { "type": "string" },
+            "name": { "type": "string" }
+          }
+        },
+        "prefecture_guide_slugs": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Optional editorial guides referencing this venue."
+        }
       }
     }
   }

@@ -145,6 +145,25 @@ export const venue = {
   domain: ${q(venue.domain ?? '')},
 } as const;
 
+export const directory = {
+  prefecture: ${q(venue.prefecture ?? '')},
+  prefectureLabel: ${q(venue.prefectureLabel ?? '')},
+  destination: ${q(venue.destination ?? '')},
+  destinationLabel: ${q(venue.destinationLabel ?? '')},
+  category: ${q(venue.category ?? 'food')},
+  verified: ${q(Boolean(venue.verified))},
+  verifiedMeta: ${JSON.stringify(venue.verified_meta ?? null)},
+  nextPlace: ${JSON.stringify(venue.directory?.next_place ?? null)},
+  claimUrl: ${q(venue.directory?.claim_url ?? '')},
+} as const;
+
+export const reviews = ${JSON.stringify({
+  aggregate: venue.reviews?.aggregate ?? null,
+  quotes: (venue.reviews?.quotes ?? []).filter((qq) => qq && qq.consent === true),
+}, null, 2)} as const;
+
+export const refreshPolicy = ${JSON.stringify(venue.refresh_policy ?? { policy: 'manual' }, null, 2)} as const;
+
 export const openingHours = ${JSON.stringify(venue.hours ?? [], null, 2)} as const;
 
 export const socials = ${JSON.stringify(venue.socials ?? [], null, 2)} as const;
@@ -158,6 +177,28 @@ const heroDishes = (venue.menu ?? [])
   .filter(Boolean);
 venueTs = venueTs.replace(/\n\};?\s*$/, `\n  heroDishes: ${JSON.stringify(heroDishes)},\n};\n`);
 writeFileSync(join(out, 'src/data/venue.ts'), venueTs);
+
+/* ---------- src/data/venue.meta.json (audit-only) ---------- */
+writeFileSync(
+  join(out, 'src/data/venue.meta.json'),
+  JSON.stringify({
+    slug: venue.slug,
+    prefecture: venue.prefecture ?? '',
+    destination: venue.destination ?? '',
+    category: venue.category ?? 'food',
+    verified: Boolean(venue.verified),
+    verified_meta: venue.verified_meta ?? null,
+    reviews: {
+      aggregate: venue.reviews?.aggregate ?? null,
+      quotes: venue.reviews?.quotes ?? [],
+    },
+    refresh_policy: venue.refresh_policy ?? { policy: 'manual' },
+    directory: {
+      next_place: venue.directory?.next_place ?? null,
+      claim_url: venue.directory?.claim_url ?? '',
+    },
+  }, null, 2) + '\n'
+);
 
 /* ---------- styles/tokens.css — derived, contrast-checked ---------- */
 const tokensPath = join(out, 'src/styles/tokens.css');

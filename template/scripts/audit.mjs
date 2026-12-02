@@ -126,6 +126,72 @@ const soon = pages.filter((p) => soonRe.test(p.html));
 add('content.no-coming-soon', soon.length ? 'FAIL' : 'PASS',
   soon.length ? soon.map((p) => p.rel).join(', ') + ' — remove the section instead of announcing it' : 'no unfinished sections in rendered text');
 
+/* ---------- 4d. directory rules (schema + AGENTS.md Business & Directory Rules) ---------- */
+// venue.meta.json is written by scaffold.mjs. It is the audit's window into
+// directory state (verified, reviews, refresh lifecycle) without coupling the
+// template to the raw venue file. Missing meta => warn, never a hard pass.
+let meta = null;
+try {
+  meta = JSON.parse(readFileSync(join(ROOT, 'src/data/venue.meta.json'), 'utf8'));
+} catch {
+  add('dir.meta-present', 'WARN', 'src/data/venue.meta.json missing — directory rules cannot run');
+}
+
+if (meta) {
+  // A-033: quotes may render only when consent === true. If the meta has any
+  // non-consented quote while the HTML carries the quote marker, fail hard.
+  const quoteSectionRe = /data-reviews-quotes="([0-9]+)"/;
+  const quoteAttr = pages.map((p) => p.html.match(quoteSectionRe)?.[1]).find(Boolean);
+  const renderedQuotes = quoteAttr ? Number(quoteAttr) : 0;
+  const consentedQuotes = (meta.reviews?.quotes ?? []).filter((qq) => qq?.consent === true).length;
+  const nonConsented = (meta.reviews?.quotes ?? []).filter((qq) => qq?.consent !== true).length;
+  if (nonConsented > 0 && renderedQuotes > consentedQuotes) {
+    add('care.quotes-consent', 'FAIL', `${renderedQuotes} quotes rendered but only ${consentedQuotes} consented (${nonConsented} blocked)`);
+  } else {
+    add('care.quotes-consent', 'PASS', `${renderedQuotes} quotes rendered, ${consentedQuotes} consented, ${nonConsented} blocked by consent flag`);
+  }
+
+  // W-002: aggregate is a snapshot. Warn past 180 days (winter/summer era switch),
+  // not the 30-day marketing default. A stale review bar erodes trust silently.
+  const fetchedAt = meta.reviews?.aggregate?.fetched_at;
+  if (!fetchedAt) {
+    add('care.reviews-freshness', 'WARN', 'reviews.aggregate.fetched_at missing — cannot compute staleness');
+  } else {
+    const age = (Date.now() - new Date(fetchedAt + 'T00:00:00Z').getTime()) / 86400000;
+    add('care.reviews-freshness', age <= 180 ? 'PASS' : 'WARN',
+      `aggregate fetched ${age.toFixed(0)}d ago (threshold 180d)`);
+  }
+
+  // A-034: verified=true requires verified_meta with phone_callback evidence.
+  if (meta.verified === true) {
+    const vm = meta.verified_meta ?? {};
+    const ok = vm.verified_at && vm.method && vm.verified_by && vm.evidence;
+    add('care.verified-meta', ok ? 'PASS' : 'FAIL',
+      ok ? `verified via ${vm.method} on ${vm.verified_at}` : 'verified=true but verified_meta incomplete (need verified_at, method, verified_by, evidence)');
+  } else {
+    add('care.verified-meta', 'PASS', 'unverified listing — verified_meta not required');
+  }
+
+  // W-003: state A hides internal nav; state B shows it. In Phase A the template
+  // has not toggled yet — record as warn until Phase C wires the toggle.
+  const hasInternalNav = pages.some((p) => /href="\/(menu|story|contact)/.test(p.html) || /href="(\/en\/)?menu\/?"/.test(p.html));
+  if (meta.verified === false && hasInternalNav) {
+    add('dir.state-a-nav', 'WARN', 'unverified listing still exposes internal nav (Phase C will flip this to FAIL)');
+  } else {
+    add('dir.state-a-nav', 'PASS', meta.verified ? 'verified: internal nav allowed' : 'unverified: no internal nav found');
+  }
+
+  // A-035: canonical URL path must match /<prefecture>/<destination>/<slug>/.
+  // In Phase A the template still builds flat routes; warn until Phase B moves pages.
+  const expectedSegs = [meta.prefecture, meta.destination, meta.slug].filter(Boolean);
+  if (expectedSegs.length === 3) {
+    const hasCanonical = pages.some((p) => p.html.includes(`/${expectedSegs[0]}/${expectedSegs[1]}/${expectedSegs[2]}/`) || p.rel.startsWith(`${expectedSegs[0]}/${expectedSegs[1]}/${expectedSegs[2]}/`));
+    add('dir.url-hierarchy', hasCanonical ? 'PASS' : 'WARN', hasCanonical ? `canonical /${expectedSegs.join('/')}/ found` : `expected /${expectedSegs.join('/')}/ — template still flat (Phase B will flip this to FAIL)`);
+  } else {
+    add('dir.url-hierarchy', 'WARN', 'meta missing prefecture/destination/slug — cannot verify URL');
+  }
+}
+
 /* ---------- 5. JS payload ---------- */
 let js = 0;
 for (const e of readdirSync(join(DIST, '_astro')) ) {
