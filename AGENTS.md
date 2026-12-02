@@ -54,6 +54,17 @@
 - `venues/*.json` may contain `place_id`, phone, email, hours — that is business contact data, not user credentials. A manual PII audit precedes any push to a public repository.
 - `scripts/lib/leak-guard.mjs` is the audit-time check that catches identity leaks between venues.
 
+### Repo visibility
+
+The repo is **private** while the pipeline is under construction.
+
+Going public is a deliberate gate, not a `git push --visibility public`. Before flipping visibility, all of the following must hold:
+
+1. PII audit of every `venues/*.json` — phone, email, `place_id`, coordinates, hours.
+2. Decision recorded in `PROGRESS.md`: split venue data into a private submodule, scrub business contacts, or publish with owner consent.
+3. Owner of every venue in `venues/` has approved publication of their business contact data under a named licence.
+4. Photos in `venues/<slug>/photos/` have documented provenance — guest photos and Instagram reposts cannot be published without a licence.
+
 ### Wireframe gate
 
 - No build before an approved wireframe: `venues/<slug>/wireframe-approved.json` with `approved_at`, `approved_by`, `wireframe_hash`.
