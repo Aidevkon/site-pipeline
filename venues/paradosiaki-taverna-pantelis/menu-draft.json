@@ -1,0 +1,60 @@
+{
+  "venue": "Παραδοσιακή Ταβέρνα Ο Παντελής",
+  "location": "Βυτίνα, Αρκαδία",
+  "source": "Restaurant Guru user-uploaded menu photos (12), OCR via tesseract ell",
+  "ocr_confidence": "partial — prices and some dish names read; some dish names incomplete",
+  "sections": [
+    {
+      "name": "Ορεκτικά",
+      "dishes": [
+        {"name": "Κολοκυθοκεφτέδες", "description": "αρωματισμένοι με δυόσμο, φέτα και άνηθο", "price": null},
+        {"name": "Μελιτζάνες φουρνιστί", "description": "με κόκκινη σάλτσα και φέτα", "price": null},
+        {"name": "Τηγανιά χοιρινή", "description": "κρασάτη με λεμόνι και ρίγανη", "price": null},
+        {"name": "Σπετσοφάι", "description": "με κόκκινη σάλτσα", "price": null},
+        {"name": "Λαδορίγανη", "description": null, "price": null}
+      ]
+    },
+    {
+      "name": "Σαλάτες",
+      "dishes": [
+        {"name": "Σαλάτα του Ποιμένα", "description": "ρόκα, καπνιστό παστό, ντοματίνια, τριμμένη γραβιέρα Βυτίνας με βινεγκρέτ μέλι-μουστάρδα", "price": 11.00},
+        {"name": "Ντάκος", "description": "ντακάκια χαρουπιού, φιλοκομμένη ντομάτα, κάπαρη, ροδέλα ελιές, δυόσμος και φέτα", "price": 6.00},
+        {"name": "Ρομάνα", "description": "μαρούλι, καρύδια, ...", "price": null}
+      ]
+    },
+    {
+      "name": "Ζυμαρικά / Ριζότο",
+      "dishes": [
+        {"name": "Παπαρδέλες", "description": "με ποικιλία μανιταριών, μουστάρδα σινάπι, κρέμα γάλακτος και παρμεζάνα", "price": 14.00},
+        {"name": "Κριθαρότο", "description": "με βασιλομανίταρα, πορτομπέλο, πλευρώτους, κρέμα γάλακτος", "price": null},
+        {"name": "Κριθαρότο με κατσικάκι", "description": "με κατσικάκι, σάλτσα ντομάτας και μους φέτας", "price": null},
+        {"name": "Πάστα τρούφας", "description": null, "price": null}
+      ]
+    },
+    {
+      "name": "Κρέατα",
+      "dishes": [
+        {"name": "Χοιρινή μπριζόλα", "description": "Μερίδα και πατάτες", "price": 11.00},
+        {"name": "Συκώτι μοσχαρίσιο", "description": "Μερίδα και πατάτες", "price": 12.00},
+        {"name": "Πανσέτα", "description": null, "price": null},
+        {"name": "Μπιφτέκι Καλαμάτας", "description": "Μεσσηνίας", "price": null}
+      ]
+    },
+    {
+      "name": "Ποτά / Κρασί",
+      "dishes": [
+        {"name": "Τσιλιλής τσίπουρο", "description": "χωρίς γλυκάνισο", "price": 4.50, "price_large": 6.50},
+        {"name": "Λευκό κρασί (χύμα)", "description": null, "price": 3.50},
+        {"name": "Ροζέ κρασί (χύμα)", "description": null, "price": 8.00},
+        {"name": "Κόκκινο κρασί (χύμα)", "description": null, "price": 8.00},
+        {"name": "Ημίγλυκο κρασί", "description": null, "price": 11.00}
+      ]
+    }
+  ],
+  "notes": [
+    "Prices for some dishes not readable from photos — mark for owner confirmation",
+    "Dish names and prices read via tesseract ell OCR from 12 Restaurant Guru user-uploaded photos",
+    "Photos are guest-uploaded — copyright belongs to uploaders; DO NOT use on website",
+    "Owner must confirm exact dish names, descriptions and prices before publication"
+  ]
+}

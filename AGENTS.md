@@ -65,6 +65,23 @@ Going public is a deliberate gate, not a `git push --visibility public`. Before 
 3. Owner of every venue in `venues/` has approved publication of their business contact data under a named licence.
 4. Photos in `venues/<slug>/photos/` have documented provenance — guest photos and Instagram reposts cannot be published without a licence.
 
+### Research and archive (sibling to this repo)
+
+This pipeline lives inside a larger workdir. Two sibling folders are **never part of the repo, never part of a build**, and must be respected by every future venue run:
+
+| Folder | Purpose | Rule |
+|---|---|---|
+| `../_research/` | Scraped photos (Google Maps, Instagram, Restaurant Guru), OCR drafts, palette JSON, raw venue data | **Read-only reference.** Nothing here is imported by `scaffold.mjs` or `template/`. Venue-scoped data belongs in `venues/<slug>/` only after review |
+| `../_archive/` | Legacy hand-built sites kept for documentary reference (e.g. the first Vytina build) | **Never built, never deployed.** Not imported, not symlinked, not copied into `template/` |
+
+Rules for any new venue:
+
+1. **Fresh scrapes → `_research/<venue-slug>-*/`**, never into `site-pipeline/` and never into the repo.
+2. **OCR drafts, palette candidates, contact sheets → `_research/`** until a human confirms them. Only confirmed numbers carry into `venues/<slug>.json` or `venues/<slug>/taxonomy.skos.json`.
+3. **Old site versions go to `_archive/`**, not next to the pipeline. `_archive/` may contain its own `dist/`, `node_modules/`, or stale `package-lock.json` — none of it is built by `run.mjs`.
+4. **Copy, do not import.** If a value from `_research/` is needed at build time, it must be materialised into `venues/<slug>/` and reviewed, because `_research/` is gitignored and will not exist in a fresh clone or on Cloudflare Pages.
+5. **Repo boundary is `site-pipeline/` only.** `.gitignore` above excludes `_research/` and `_archive/` even though they are siblings — that is defensive in case a root repo is ever created.
+
 ### Wireframe gate
 
 - No build before an approved wireframe: `venues/<slug>/wireframe-approved.json` with `approved_at`, `approved_by`, `wireframe_hash`.

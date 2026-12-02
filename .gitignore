@@ -42,6 +42,12 @@ venv/
 __pycache__/
 *.pyc
 
+# === research & archive (outside this repo, kept for documentary purpose) ===
+# The workdir above contains _research/ and _archive/ sibling to site-pipeline/.
+# These are never part of the repo. If a root repo is ever created, keep them out.
+_research/
+_archive/
+
 # === never commit venue PII unless explicitly allowed ===
 # venues/*.json contains place_id, phones, emails (customer data).
 # They are repo-tracked only after a manual secrets/PII audit.
