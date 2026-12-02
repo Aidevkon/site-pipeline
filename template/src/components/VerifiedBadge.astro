@@ -1,0 +1,29 @@
+---
+import { t, type Locale } from '../i18n/config';
+import { directory } from '../data/socials';
+
+interface Props { locale?: Locale; }
+const { locale = 'el' } = Astro.props;
+---
+{directory.verified && (
+  <span class="verified-badge" aria-label={t(locale, 'verified.aria')}>
+    <span aria-hidden="true">✓</span> {t(locale, 'verified.badge')}
+  </span>
+)}
+
+<style>
+.verified-badge{
+  display:inline-flex; align-items:center; gap:.35em;
+  margin-inline-start:var(--sp-3);
+  padding-block:.15em; padding-inline:.55em;
+  font-family:var(--font-body);
+  font-size:var(--fs-100); font-weight:500;
+  letter-spacing:.01em;
+  color:var(--c-sign);
+  background:transparent;
+  border:1px solid var(--c-sign);
+  border-radius:var(--radius-sm);
+  vertical-align:middle;
+}
+.verified-badge span[aria-hidden]{ font-size:.95em; line-height:1 }
+</style>

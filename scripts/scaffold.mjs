@@ -58,6 +58,16 @@ const force = flags.includes('--force');
 // nobody can mistake the result for an approved deliverable.
 const acceptSuggested = true; // kept for compatibility; _suggested is auto-accepted
 const venue = JSON.parse(readFileSync(resolve(venuePath), 'utf8'));
+// Lifecycle gate (AGENTS.md §Refresh lifecycle): an unverified listing is a
+// snapshot. A non-manual refresh policy on it would silently burn API credits
+// on a venue nobody pays for. Reject at scaffold time, not audit time.
+if (venue.verified !== true && venue.refresh_policy?.policy && venue.refresh_policy.policy !== 'manual') {
+  console.error(
+    `ERROR: refresh_policy.policy = "${venue.refresh_policy.policy}" but verified is not true.\n` +
+    `Only "manual" is allowed for unverified venues — see AGENTS.md §Refresh lifecycle.`
+  );
+  process.exit(3);
+}
 const venueDir = join(PIPE, 'venues', venue.slug ?? basename(resolve(venuePath), '.json'));
 const artifacts = { microcopy: parseMicrocopy(venueDir), taxonomy: parseTaxonomy(venueDir) };
 // _suggested is the ONLY menu source when the venue file has none; it is

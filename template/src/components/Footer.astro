@@ -1,8 +1,9 @@
 ---
 import { t, type Locale } from '../i18n/config';
-import { socials, venue } from '../data/socials';
+import { socials, venue, directory } from '../data/socials';
 interface Props { locale?: Locale; }
 const { locale = 'el' } = Astro.props;
+const showClaim = !directory.verified && directory.claimUrl;
 ---
 <footer class="site-footer">
   <div class="signature-rule"></div>
@@ -21,6 +22,11 @@ const { locale = 'el' } = Astro.props;
       </p>
     </div>
   </div>
+  {showClaim && (
+    <p class="claim muted">
+      <a href={directory.claimUrl} aria-label={t(locale, 'claim.aria')}>{t(locale, 'claim.link')}</a>
+    </p>
+  )}
   <p class="legal muted">{t(locale, 'footer.legal', { year: new Date().getFullYear() }).replace(/(\S)([“”„])/g, '$1 $2')}</p>
 </footer>
 

@@ -1,21 +1,40 @@
 ---
 import { t, type Locale } from '../i18n/config';
-import { venue } from '../data/socials';
+import { venue, directory } from '../data/socials';
+import VerifiedBadge from './VerifiedBadge.astro';
+
 interface Props { locale?: Locale; }
 const { locale = 'el' } = Astro.props;
+// State A (unverified) hides internal nav and exposes only the guide breadcrumb.
+// State B (verified) shows the full nav and removes the cross-link. AGENTS.md §Verified badge.
+const showInternalNav = directory.verified === true;
 const links = [
   { href: '/menu', key: 'nav.menu' },
   { href: '/story', key: 'nav.story' },
   { href: '/private', key: 'nav.private' },
   { href: '/contact', key: 'nav.contact' },
 ];
+const homeHref = showInternalNav
+  ? '/'
+  : `/${directory.prefecture}/${directory.destination}/`;
+const breadcrumbLabel = showInternalNav
+  ? null
+  : `${t(locale, 'breadcrumb.back')} ${directory.prefectureLabel || directory.prefecture}`;
 ---
 <header class="site-header">
   <div class="container bar">
-    <a class="brand" href="/">{venue.name}</a>
-    <nav aria-label="main">
-      {links.map(l => <a href={l.href}>{t(locale, l.key)}</a>)}
-    </nav>
+    {showInternalNav ? (
+      <a class="brand" href={homeHref}>{venue.name}<VerifiedBadge locale={locale} /></a>
+    ) : (
+      <a class="brand guide-back" href={homeHref} aria-label={t(locale, 'breadcrumb.aria')}>
+        <span class="arrow" aria-hidden="true">←</span>{breadcrumbLabel}
+      </a>
+    )}
+    {showInternalNav && (
+      <nav aria-label="main">
+        {links.map(l => <a href={l.href}>{t(locale, l.key)}</a>)}
+      </nav>
+    )}
     <div class="actions">
       <a class="lang" href={locale === 'el' ? '/en/' : '/'}>{t(locale, 'nav.lang')}</a>
       <a class="btn btn-primary" href={venue.phoneHref}>{t(locale, 'nav.reserve')}</a>

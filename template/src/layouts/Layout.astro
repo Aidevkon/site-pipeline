@@ -2,7 +2,8 @@
 import '../styles/global.css';
 import { t, dir, type Locale } from '../i18n/config';
 import { eraForDate } from '../data/era';
-import { socials, venue } from '../data/socials';
+import { socials, venue, directory } from '../data/socials';
+import NextPlaceCta from '../components/NextPlaceCta.astro';
 
 const ld = {
   '@context': 'https://schema.org',
@@ -78,5 +79,6 @@ const ogImage = new URL('/img/hero.jpg', Astro.site).href;
   </head>
   <body>
     <slot />
+    <NextPlaceCta locale={locale} />
   </body>
 </html>

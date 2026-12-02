@@ -1,0 +1,249 @@
+{
+  "@context": {
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "dct": "http://purl.org/dc/terms/"
+  },
+  "venue": "ipaliabytina",
+  "language": [
+    "el",
+    "en"
+  ],
+  "version": "2.0",
+  "scheme": "https://www.ipaliabytina.gr/taxonomy",
+  "concepts": [
+    {
+      "id": "menu",
+      "kind": "root",
+      "prefLabel": {
+        "el": "Κατηγορία μενού",
+        "en": "Menu section"
+      }
+    },
+    {
+      "id": "menu.starters",
+      "kind": "section",
+      "prefLabel": {
+        "el": "Ορεκτικά",
+        "en": "Starters"
+      }
+    },
+    {
+      "id": "menu.mains",
+      "kind": "section",
+      "prefLabel": {
+        "el": "Κυρίως",
+        "en": "Mains"
+      }
+    },
+    {
+      "id": "menu.fire",
+      "kind": "section",
+      "prefLabel": {
+        "el": "Στη φωτιά",
+        "en": "From the fire"
+      }
+    },
+    {
+      "id": "menu.sweets",
+      "kind": "section",
+      "prefLabel": {
+        "el": "Γλυκά",
+        "en": "Sweets"
+      }
+    },
+    {
+      "id": "menu.wine",
+      "kind": "section",
+      "prefLabel": {
+        "el": "Κρασί",
+        "en": "Wine"
+      }
+    },
+    {
+      "id": "dish.wildboar-figs",
+      "kind": "dish",
+      "broader": "menu.mains",
+      "prefLabel": {
+        "el": "Αγριογούρουνο με σύκα",
+        "en": "Wild boar with figs"
+      }
+    },
+    {
+      "id": "dish.rooster-hilopites",
+      "kind": "dish",
+      "broader": "menu.mains",
+      "prefLabel": {
+        "el": "Κόκορας με χυλοπίτες",
+        "en": "Rooster with hilopites"
+      }
+    },
+    {
+      "id": "dish.lamb-liver",
+      "kind": "dish",
+      "broader": "menu.mains",
+      "prefLabel": {
+        "el": "Συκώτι αρνιού λεμονάτο",
+        "en": "Lamb liver lemonato"
+      }
+    },
+    {
+      "id": "dish.beef-cheek-pasta",
+      "kind": "dish",
+      "broader": "menu.mains",
+      "prefLabel": {
+        "el": "Μοσχαρίσια μάγουλα με ζυμαρικό",
+        "en": "Beef cheeks with pasta"
+      }
+    },
+    {
+      "id": "dish.sioufikta",
+      "kind": "dish",
+      "broader": "menu.starters",
+      "prefLabel": {
+        "el": "Σιουφίκτα με μυζήθρα",
+        "en": "Sioufikta with myzithra"
+      }
+    },
+    {
+      "id": "dish.halanodolmades",
+      "kind": "dish",
+      "broader": "menu.starters",
+      "prefLabel": {
+        "el": "Χαλαντοδολμάδες",
+        "en": "Halanodolmades"
+      }
+    },
+    {
+      "id": "dish.milfeu-eggplant",
+      "kind": "dish",
+      "broader": "menu.starters",
+      "prefLabel": {
+        "el": "Μιλφέιγ μελιτζάνας",
+        "en": "Aubergine mille-feuille"
+      }
+    },
+    {
+      "id": "dish.lamb-gastra-saffron",
+      "kind": "dish",
+      "broader": "menu.mains",
+      "prefLabel": {
+        "el": "Αρνάκι στη γάστρα με σαφράν",
+        "en": "Lamb in gastra with saffron"
+      }
+    },
+    {
+      "id": "dish.beef-ragout",
+      "kind": "dish",
+      "broader": "menu.mains",
+      "prefLabel": {
+        "el": "Μοσχαράκι ραγού",
+        "en": "Beef ragout"
+      }
+    },
+    {
+      "id": "dish.kotsi",
+      "kind": "dish",
+      "broader": "menu.mains",
+      "prefLabel": {
+        "el": "Κότσι",
+        "en": "Pork shank"
+      }
+    },
+    {
+      "id": "dish.pork-scaloppini",
+      "kind": "dish",
+      "broader": "menu.mains",
+      "prefLabel": {
+        "el": "Χοιρινό σκαλοπίνι",
+        "en": "Pork scaloppini"
+      }
+    },
+    {
+      "id": "dish.mushroom-risotto",
+      "kind": "dish",
+      "broader": "menu.mains",
+      "prefLabel": {
+        "el": "Ριζότο μανιταριών",
+        "en": "Mushroom risotto"
+      }
+    },
+    {
+      "id": "dish.legumes",
+      "kind": "dish",
+      "broader": "menu.mains",
+      "prefLabel": {
+        "el": "Όσπρια",
+        "en": "Legumes"
+      }
+    },
+    {
+      "id": "dish.cheesecake-petrokeraso",
+      "kind": "dish",
+      "broader": "menu.sweets",
+      "prefLabel": {
+        "el": "Cheesecake με πετροκέρασο",
+        "en": "Cheesecake with petrokeraso"
+      }
+    },
+    {
+      "id": "dish.banoffee",
+      "kind": "dish",
+      "broader": "menu.sweets",
+      "prefLabel": {
+        "el": "Μπανοφί",
+        "en": "Banoffee"
+      }
+    },
+    {
+      "id": "dish.mainalo-tart",
+      "kind": "dish",
+      "broader": "menu.sweets",
+      "prefLabel": {
+        "el": "Τάρτα Μαινάλου",
+        "en": "Mainalo tart"
+      }
+    }
+  ],
+  "_legacy": {
+    "mappings": {
+      "menu.label.local": "tag.local",
+      "menu.label.seasonal": "tag.seasonal",
+      "menu.label.vegetarian": "tag.vegetarian",
+      "menu.filter.starters": "menu.starters",
+      "menu.filter.mains": "menu.mains",
+      "menu.filter.fire": "menu.fire",
+      "menu.filter.sweet": "menu.sweets",
+      "menu.filter.wine": "menu.wine",
+      "era.winter": "era.winter",
+      "era.summer": "era.summer",
+      "private.occasion.christening": "persona.private-event",
+      "private.occasion.birthday": "persona.private-event",
+      "private.occasion.company": "persona.private-event"
+    },
+    "styleTokens": {
+      "note": "SKOS concepts carry colour/typography references so taxonomy and design tokens cannot drift.",
+      "era.winter": {
+        "dataEra": "winter",
+        "bg": "--bg-page-night",
+        "accent": "--accent-strong"
+      },
+      "era.summer": {
+        "dataEra": "summer",
+        "bg": "--bg-page",
+        "accent": "--brand"
+      },
+      "tag.local": {
+        "chip": "--tag-local-bg",
+        "text": "--tag-local-ink"
+      },
+      "tag.seasonal": {
+        "chip": "--tag-seasonal-bg",
+        "text": "--tag-seasonal-ink"
+      },
+      "tag.vegetarian": {
+        "chip": "--tag-veg-bg",
+        "text": "--tag-veg-ink"
+      }
+    }
+  }
+}

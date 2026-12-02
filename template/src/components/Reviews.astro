@@ -1,0 +1,85 @@
+---
+import { t, type Locale } from '../i18n/config';
+import { reviews } from '../data/venue';
+
+interface Props { locale?: Locale; }
+const { locale = 'el' } = Astro.props;
+const agg = reviews?.aggregate;
+const quotes = reviews?.quotes ?? [];
+const fmt = new Intl.NumberFormat(locale === 'el' ? 'el-GR' : 'en-US');
+
+function stars(rating: number): string {
+  const full = Math.floor(rating);
+  const half = rating - full >= 0.25 && rating - full < 0.75;
+  const fullStars = half ? full : Math.round(rating);
+  const halfStar = half ? 1 : 0;
+  const emptyStars = 5 - fullStars - halfStar;
+  return '★'.repeat(fullStars) + (halfStar ? '½' : '') + '☆'.repeat(emptyStars);
+}
+---
+{agg && (
+  <section class="reviews container" aria-labelledby="reviews-title">
+    <p class="eyebrow">{t(locale, 'reviews.title')}</p>
+    <h2 id="reviews-title" class="visually-hidden">{t(locale, 'reviews.title')}</h2>
+
+    <div class="aggregate" data-reviews-aggregate>
+      <span class="stars" aria-label={`${agg.rating} — 5`}>{stars(agg.rating)}</span>
+      <span class="rating">{fmt.format(agg.rating)} {t(locale, 'reviews.on_source')} {agg.source}</span>
+      <span class="count">· {fmt.format(agg.total)} {t(locale, 'reviews.count')}</span>
+    </div>
+
+    {quotes.length > 0 && (
+      <ul class="quotes" data-reviews-quotes={quotes.length}>
+        {quotes.map((q) => (
+          <li>
+            <blockquote>{q.text}</blockquote>
+            <cite>{q.attribution}{q.date ? ' · ' + q.date : ''}</cite>
+          </li>
+        ))}
+      </ul>
+    )}
+
+    {agg.write_review_url && (
+      <p class="cta-wrap">
+        <span class="question">{t(locale, 'reviews.cta_question')}</span>
+        <a class="btn btn-ghost" href={agg.write_review_url} rel="noopener" target="_blank">
+          {t(locale, 'reviews.cta')} ↗
+        </a>
+      </p>
+    )}
+  </section>
+)}
+
+<style>
+.reviews{ padding-block:var(--sp-7); border-block-start:1px solid var(--rule); }
+.aggregate{
+  display:flex; flex-wrap:wrap; align-items:baseline; gap:.35em;
+  font-family:var(--font-display); font-size:var(--fs-400);
+  color:var(--text-primary); margin-block-end:var(--sp-5);
+}
+.stars{ color:var(--c-sign); letter-spacing:.05em; font-size:var(--fs-400); }
+.rating{ font-family:var(--font-body); font-size:var(--fs-200); color:var(--text-primary); }
+.count{ font-family:var(--font-body); font-size:var(--fs-200); color:var(--text-muted); }
+
+.quotes{ list-style:none; padding:0; margin:0 0 var(--sp-5); display:grid; gap:var(--sp-5); }
+.quotes li{
+  border-inline-start:2px solid var(--c-sign);
+  padding-inline-start:var(--sp-4);
+}
+.quotes blockquote{
+  margin:0; font-family:var(--font-display); font-size:var(--fs-300);
+  color:var(--text-primary); font-style:italic; line-height:1.5;
+}
+.quotes cite{
+  display:block; font-family:var(--font-body); font-style:normal;
+  font-size:var(--fs-100); color:var(--text-muted); margin-block-start:var(--sp-2);
+}
+
+.cta-wrap{
+  display:flex; flex-wrap:wrap; align-items:center; gap:var(--sp-3);
+  margin:0; padding-block-start:var(--sp-4); border-block-start:1px solid var(--rule);
+}
+.question{ font-family:var(--font-body); font-size:var(--fs-200); color:var(--text-muted); }
+
+.visually-hidden{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+</style>

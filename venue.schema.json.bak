@@ -1,0 +1,130 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Venue input contract",
+  "description": "Single source of truth for one scaffolding run. Stage 1 fills it from Google Business + photos; later stages only read it.",
+  "type": "object",
+  "required": ["slug", "name", "locale", "location", "contact"],
+  "properties": {
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$",
+      "description": "URL and folder safe id, e.g. ipaliabytina"
+    },
+    "domain": { "type": "string", "description": "target domain without scheme, e.g. www.ipaliabytina.gr" },
+    "name": { "type": "string", "description": "display name as the owner writes it" },
+    "nameEn": { "type": "string" },
+    "locale": { "type": "string", "enum": ["el", "en", "it", "fr", "de", "es"] },
+    "secondLocale": { "type": ["string", "null"] },
+    "location": {
+      "type": "object",
+      "required": ["lat", "lng", "locality"],
+      "properties": {
+        "lat": { "type": "number" },
+        "lng": { "type": "number" },
+        "street": { "type": "string" },
+        "locality": { "type": "string" },
+        "region": { "type": "string" },
+        "postalCode": { "type": "string" },
+        "country": { "type": "string" }
+      }
+    },
+    "contact": {
+      "type": "object",
+      "required": ["phone"],
+      "properties": {
+        "phone": { "type": "string" },
+        "email": { "type": ["string", "null"] },
+        "booking": {
+          "type": "string",
+          "enum": ["phone", "form", "external"],
+          "default": "phone",
+          "description": "phone = tel: CTA only; form requires an endpoint; external = link out"
+        }
+      }
+    },
+    "hours": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "days": { "type": "array", "items": { "type": "string" } },
+          "opens": { "type": "string" },
+          "closes": { "type": "string" },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "price": {
+      "type": "object",
+      "properties": {
+        "range": { "type": "string", "description": "e.g. €20–35" },
+        "perPerson": { "type": "boolean" },
+        "level": { "type": "string", "enum": ["€", "€€", "€€€", "€€€€"] },
+        "publishDishPrices": { "type": "boolean", "default": false }
+      }
+    },
+    "source": {
+      "type": "object",
+      "description": "provenance for every field that came from outside",
+      "properties": {
+        "googlePlaceId": { "type": "string" },
+        "rating": { "type": "number" },
+        "reviewCount": { "type": "integer" },
+        "website": { "type": ["string", "null"] },
+        "resolvedAt": { "type": "string" }
+      }
+    },
+    "socials": {
+      "type": "array",
+      "description": "ONLY owner-confirmed profiles; empty is correct when unverified",
+      "items": {
+        "type": "object",
+        "properties": { "name": { "type": "string" }, "url": { "type": "string" } }
+      }
+    },
+    "palette": {
+      "type": "object",
+      "description": "stage 2 output: measured from the venue's own photographs",
+      "properties": {
+        "ink": { "type": "string" },
+        "cream": { "type": "string" },
+        "accent": { "type": "string" },
+        "signature": { "type": "string" },
+        "provenance": { "type": "string", "description": "e.g. k-means over 39 photos, 457k px" }
+      }
+    },
+    "menu": {
+      "type": "array",
+      "description": "stage 3 output: sections and dishes, no prices unless publishDishPrices",
+      "items": {
+        "type": "object",
+        "required": ["section", "dishes"],
+        "properties": {
+          "section": { "type": "string" },
+          "sectionEn": { "type": "string" },
+          "dishes": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "seasonality": {
+      "type": "object",
+      "properties": {
+        "enabled": { "type": "boolean", "default": false },
+        "peak": { "type": "string" },
+        "offSeason": { "type": "string" },
+        "winterMonths": { "type": "array", "items": { "type": "integer" } }
+      }
+    },
+    "photos": {
+      "type": "object",
+      "description": "stage 2 output; paths inside the template's public/img",
+      "properties": {
+        "hero": { "type": "string" },
+        "story": { "type": "string" },
+        "private": { "type": "string" },
+        "dishes": { "type": "array", "items": { "type": "string" } },
+        "quality": { "type": "string", "enum": ["owner", "guest", "stock"], "default": "guest" }
+      }
+    }
+  }
+}

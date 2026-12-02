@@ -172,13 +172,34 @@ if (meta) {
     add('care.verified-meta', 'PASS', 'unverified listing — verified_meta not required');
   }
 
-  // W-003: state A hides internal nav; state B shows it. In Phase A the template
-  // has not toggled yet — record as warn until Phase C wires the toggle.
-  const hasInternalNav = pages.some((p) => /href="\/(menu|story|contact)/.test(p.html) || /href="(\/en\/)?menu\/?"/.test(p.html));
+  // W-003 (now hard): state A must hide the internal nav. State B may show it.
+  const hasInternalNav = pages.some((p) =>
+    /class="site-header"[\s\S]*?<nav\b/.test(p.html)
+  );
   if (meta.verified === false && hasInternalNav) {
-    add('dir.state-a-nav', 'WARN', 'unverified listing still exposes internal nav (Phase C will flip this to FAIL)');
+    add('dir.state-a-nav', 'FAIL', 'unverified listing exposes internal nav — Header must hide <nav> when directory.verified is false (AGENTS.md §Verified badge)');
   } else {
-    add('dir.state-a-nav', 'PASS', meta.verified ? 'verified: internal nav allowed' : 'unverified: no internal nav found');
+    add('dir.state-a-nav', 'PASS', meta.verified ? 'verified: internal nav allowed' : 'unverified: internal nav correctly hidden');
+  }
+
+  // A-036: state A must expose the Next Place cross-link; state B must not.
+  const hasNextPlace = pages.some((p) => /class="next-place"/.test(p.html));
+  if (meta.verified === false && !hasNextPlace) {
+    add('dir.state-a-crosslink', 'FAIL', 'unverified listing missing NextPlaceCta (traffic must not leave the directory)');
+  } else if (meta.verified === true && hasNextPlace) {
+    add('dir.state-a-crosslink', 'FAIL', 'verified listing renders NextPlaceCta (leaks paid traffic to competitors)');
+  } else {
+    add('dir.state-a-crosslink', 'PASS', meta.verified ? 'verified: no cross-link (correct)' : 'unverified: cross-link present (correct)');
+  }
+
+  // A-037: state B must show the verified badge, state A must not.
+  const hasBadge = pages.some((p) => /class="verified-badge"/.test(p.html));
+  if (meta.verified === true && !hasBadge) {
+    add('dir.verified-badge', 'FAIL', 'verified: true but no VerifiedBadge rendered');
+  } else if (meta.verified === false && hasBadge) {
+    add('dir.verified-badge', 'FAIL', 'unverified listing shows the VerifiedBadge — it must be earned');
+  } else {
+    add('dir.verified-badge', 'PASS', meta.verified ? 'verified: badge present' : 'unverified: badge absent (correct)');
   }
 
   // A-035: canonical URL path must match /<prefecture>/<destination>/<slug>/.

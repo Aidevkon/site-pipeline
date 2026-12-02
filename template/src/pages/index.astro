@@ -6,6 +6,9 @@ import privatePhoto from '../assets/private.jpg';
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import Reviews from '../components/Reviews.astro';
+import NextPlaceCta from '../components/NextPlaceCta.astro';
+import VerifiedBadge from '../components/VerifiedBadge.astro';
 import { t } from '../i18n/config';
 import { label, children, concepts } from '../data/taxonomy';
 import { venue } from '../data/socials';
@@ -77,6 +80,8 @@ const dishes = [
     <img src="/img/quote-band.jpg" alt="" aria-hidden="true" loading="lazy" onerror="this.remove()" />
     <blockquote class="container">{t(locale, 'home.quote')}</blockquote>
   </section>
+
+  <Reviews locale={locale} />
 
   <section class="section container split reverse signature">
     <div class="narrow">
