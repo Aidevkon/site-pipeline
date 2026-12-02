@@ -33,6 +33,7 @@
 /* ERA: winter (default) — dark, warm, fire glow */
 [data-era="winter"]{
   --bg-page:var(--c-ink); --bg-surface:#241711; --bg-sand:var(--c-wood);
+  --c-surface-2:#2A1B14; --c-surface-3:#3F2A20;
   --text-primary:var(--c-cream); --text-muted:var(--c-stone);
   --brand:var(--c-oxblood); --accent:var(--c-amber); --accent-strong:var(--c-brass-light);
   --border:var(--c-graphite); --focus-ring:var(--c-brass-light);
@@ -41,6 +42,7 @@
 /* ERA: summer — cream, stone, oxblood accents */
 [data-era="summer"]{
   --bg-page:var(--c-cream); --bg-surface:var(--c-sand); --bg-sand:#CFC4AC;
+  --c-surface-2:#D3C7AE; --c-surface-3:#AFA186;
   --text-primary:var(--c-ink);
   /* derived from --c-stone-dark (#6C5E4D): darkened to reach 4.5:1 on --bg-sand.
      measured 4.66 on #BBAE97 · 5.89 on #CFC4AC · 7.05 on cream. audit.mjs enforces. */

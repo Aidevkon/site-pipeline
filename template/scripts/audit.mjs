@@ -202,14 +202,32 @@ if (meta) {
     add('dir.verified-badge', 'PASS', meta.verified ? 'verified: badge present' : 'unverified: badge absent (correct)');
   }
 
-  // A-035: canonical URL path must match /<prefecture>/<destination>/<slug>/.
-  // In Phase A the template still builds flat routes; warn until Phase B moves pages.
+  // A-035 (Phase B, now FAIL): the built site must live at
+  // /<prefecture>/<destination>/<slug>/ under the central directory host and
+  // ship a _redirects file for the legacy flat URL.
   const expectedSegs = [meta.prefecture, meta.destination, meta.slug].filter(Boolean);
+  const CENTRAL_HOST = 'tinekanes-guide.pages.dev';
   if (expectedSegs.length === 3) {
-    const hasCanonical = pages.some((p) => p.html.includes(`/${expectedSegs[0]}/${expectedSegs[1]}/${expectedSegs[2]}/`) || p.rel.startsWith(`${expectedSegs[0]}/${expectedSegs[1]}/${expectedSegs[2]}/`));
-    add('dir.url-hierarchy', hasCanonical ? 'PASS' : 'WARN', hasCanonical ? `canonical /${expectedSegs.join('/')}/ found` : `expected /${expectedSegs.join('/')}/ — template still flat (Phase B will flip this to FAIL)`);
+    const expectedBase = `/${expectedSegs.join('/')}/`;
+    const cfgPath = join(ROOT, 'astro.config.mjs');
+    const cfg = existsSync(cfgPath) ? readFileSync(cfgPath, 'utf8') : '';
+    const hasBase = cfg.includes(`base: '${expectedBase}'`);
+    const hasCentral = cfg.includes(CENTRAL_HOST);
+    const redirectsPath = join(ROOT, 'public/_redirects');
+    const redirects = existsSync(redirectsPath) ? readFileSync(redirectsPath, 'utf8') : '';
+    const hasLegacyRedirect = redirects.includes(expectedBase) && /301/.test(redirects) && redirects.includes(`/${meta.slug}`);
+
+    if (!hasCentral) {
+      add('dir.url-hierarchy', 'FAIL', `astro.config.mjs site is not the central directory host (${CENTRAL_HOST}) — Phase B requires one shared domain`);
+    } else if (!hasBase) {
+      add('dir.url-hierarchy', 'FAIL', `astro.config.mjs missing base: '${expectedBase}' — internal links would resolve outside the directory`);
+    } else if (!hasLegacyRedirect) {
+      add('dir.url-hierarchy', 'FAIL', `public/_redirects missing 301 from /${meta.slug}/* to ${expectedBase} — old links would 404`);
+    } else {
+      add('dir.url-hierarchy', 'PASS', `base ${expectedBase} · site ${CENTRAL_HOST} · legacy 301 present`);
+    }
   } else {
-    add('dir.url-hierarchy', 'WARN', 'meta missing prefecture/destination/slug — cannot verify URL');
+    add('dir.url-hierarchy', 'FAIL', 'meta missing prefecture/destination/slug — cannot verify URL hierarchy');
   }
 }
 

@@ -145,6 +145,10 @@ if (status !== 0)
 status = step('audit', 'npm', ['run', 'audit'], { cwd: siteDir });
 if (status !== 0) fail('audit', status, 'the site built but does not meet the quality rules — see the failed checks');
 
+/* ---- 5b. assemble: place build output in the shared directory tree ---- */
+status = step('assemble', process.execPath, ['scripts/assemble.mjs', venuePath]);
+if (status !== 0) fail('assemble', status, 'could not place the build under dist-all/<prefecture>/<destination>/<slug>/');
+
 /* ---- 6. preview (optional) ---- */
 let previewUrl = null;
 if (wantPreview) {

@@ -231,17 +231,59 @@ if (venue.palette) {
   writeFileSync(tokensPath, tokens);
 }
 
-/* ---------- astro.config.mjs site ---------- */
+/* ---------- astro.config.mjs: central site + hierarchical base ---------- */
+// Central directory domain (Phase B). Every venue builds under one site with
+// a per-venue base path so its internal links resolve under
+// /<prefecture>/<destination>/<slug>/... on the shared directory deploy.
+const CENTRAL_SITE = 'https://tinekanes-guide.pages.dev';
+const urlSegments = [venue.prefecture, venue.destination, venue.slug].filter(Boolean);
+const basePath = urlSegments.length === 3 ? `/${urlSegments.join('/')}/` : '/';
+
 const cfgPath = join(out, 'astro.config.mjs');
 let cfg = readFileSync(cfgPath, 'utf8');
-if (venue.domain) cfg = cfg.replace(/site: '[^']*'/, `site: 'https://${venue.domain}'`);
+cfg = cfg.replace(/site: '[^']*'/, `site: '${CENTRAL_SITE}'`);
+// Set site + base without regex: split into lines and replace/insert as needed.
+const cfgLines = cfg.split('\n');
+let siteDone = false;
+let baseDone = false;
+for (let i = 0; i < cfgLines.length; i++) {
+  const t = cfgLines[i].trim();
+  if (t.startsWith("site:")) {
+    cfgLines[i] = `  site: '${CENTRAL_SITE}',`;
+    siteDone = true;
+  } else if (t.startsWith("base:")) {
+    cfgLines[i] = `  base: '${basePath}',`;
+    baseDone = true;
+  }
+}
+if (!siteDone) {
+  const idx = cfgLines.findIndex((l) => l.trim().startsWith('export default defineConfig('));
+  if (idx !== -1) cfgLines.splice(idx + 1, 0, `  site: '${CENTRAL_SITE}',`);
+}
+if (!baseDone) {
+  const idx = cfgLines.findIndex((l) => l.trim().startsWith("site:"));
+  if (idx !== -1) cfgLines.splice(idx + 1, 0, `  base: '${basePath}',`);
+}
+cfg = cfgLines.join('\n');
 writeFileSync(cfgPath, cfg);
+console.log(`  astro base: ${basePath}`);
 
-/* ---------- public/robots.txt ---------- */
+/* ---------- public/robots.txt (central host + base) ---------- */
 writeFileSync(
   join(out, 'public/robots.txt'),
-  `User-agent: *\nAllow: /\n\nSitemap: https://${venue.domain}/sitemap.xml\n`
+  `User-agent: *\nAllow: /\n\nSitemap: ${CENTRAL_SITE}${basePath}sitemap-index.xml\n`
 );
+
+/* ---------- public/_redirects (Phase B, Cloudflare Pages) ---------- */
+// Flat legacy URLs (from the pre-directory era) 301 to the new hierarchical
+// URL. Cloudflare Pages reads this file from the build output root.
+const redirectLines = [
+  '# Legacy flat URLs → hierarchical directory URL (Phase B)',
+  `/${venue.slug}/*  ${basePath}:splat  301`,
+  `/${venue.slug}    ${basePath}  301`,
+];
+writeFileSync(join(out, 'public/_redirects'), redirectLines.join('\n') + '\n');
+console.log(`  _redirects: /${venue.slug}/* → ${basePath}`);
 
 /* ---------- data/taxonomy.json ---------- */
 // Authored taxonomy.skos.json wins over venue.menu: it carries the evidence

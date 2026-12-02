@@ -53,3 +53,6 @@ _archive/
 # They are repo-tracked only after a manual secrets/PII audit.
 # Uncomment to exclude all venue data from the repo (bad for reproducibility):
 # venues/venue.schema.json.bak
+
+# Phase B: assembled directory deploy output
+dist-all/

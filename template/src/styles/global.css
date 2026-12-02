@@ -23,3 +23,40 @@ h1{font-size:var(--fs-800)} h2{font-size:var(--fs-700)} h3{font-size:var(--fs-50
 .section{padding-block:var(--sp-9)}
 :focus-visible{outline:2px solid var(--focus-ring); outline-offset:2px}
 @media (prefers-reduced-motion: reduce){*{animation:none!important; transition:none!important}}
+
+
+/* ── Floating blocks & scroll-reveal FX (zero-JS) ────────────────── */
+.float-block{
+  background:var(--c-surface-2);
+  border:1px solid var(--c-surface-3);
+  border-radius:4px;
+  padding-block:var(--sp-5);
+  padding-inline:var(--sp-5);
+  /* no drop shadows — depth comes from surface + border */
+}
+
+/* Scroll-reveal: content fades+rises as it enters the viewport. */
+@keyframes scroll-reveal-up{
+  from{opacity:0; transform:translateY(14px); }
+  to  {opacity:1; transform:none;}
+}
+
+@supports (animation-timeline: view()){
+  @media (prefers-reduced-motion: no-preference){
+    .scroll-reveal{
+      animation:scroll-reveal-up linear both;
+      animation-timeline:view();
+      animation-range:entry 0% cover 32%;
+      will-change:opacity, transform;
+    }
+  }
+}
+
+/* Fallback for browsers without animation-timeline: show immediately. */
+@supports not (animation-timeline: view()){
+  .scroll-reveal{ opacity:1; transform:none; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  .scroll-reveal{ animation:none !important; opacity:1 !important; transform:none !important; }
+}
