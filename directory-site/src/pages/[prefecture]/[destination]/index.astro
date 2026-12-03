@@ -1,11 +1,11 @@
 ---
 import ShellLayout from '../../../layouts/ShellLayout.astro';
-import MagazineCover from '../../../components/MagazineCover.astro';
-import CardCarousel from '../../../components/CardCarousel.astro';
+import HeroFeatureCard from '../../../components/HeroFeatureCard.astro';
+import NumberedList from '../../../components/NumberedList.astro';
 import data from '../../../data/directory.json';
 
 export async function getStaticPaths() {
-  const paths: { params: { prefecture: string; destination: string }; props: any }[] = [];
+  const paths: any[] = [];
   for (const p of (data as any).prefectures) {
     for (const d of p.destinations) {
       const venues = p.venues.filter((v: any) => v.destination === d.slug);
@@ -20,11 +20,11 @@ export async function getStaticPaths() {
 
 const { prefecture, destination, venues } = Astro.props as any;
 
-const venueCards = venues.map((v: any) => ({
+const venueItems = venues.map((v: any) => ({
+  href: v.url,
   kicker: v.categoryLabel,
   title: v.name,
-  desc: v.rating ? `${v.rating}★ · ${v.reviewCount} κριτικές` : v.shortDescription,
-  href: v.url,
+  meta: v.rating ? `${v.rating}★ · ${v.reviewCount} κριτικές` : v.shortDescription || '',
 }));
 ---
 <ShellLayout
@@ -36,17 +36,20 @@ const venueCards = venues.map((v: any) => ({
   ]}
   canonicalPath={`/${prefecture.slug}/${destination.slug}/`}
 >
-  <MagazineCover
-    issue={`${prefecture.label}`}
-    title={destination.label}
-    deck={`Οι στάσεις που ξεχωρίσαμε στη ${destination.label}.`}
-    meta={`${venues.length} ${venues.length === 1 ? 'στάση' : 'στάσεις'}`}
-  />
+  <div class="container">
+    <section class="cover">
+      <div class="cover__eyebrow">{prefecture.label.normalize('NFD').replace(/\p{M}/gu, '').toUpperCase()}</div>
+      <h1 class="cover__title">{destination.label.toUpperCase()}</h1>
+      <p class="cover__deck">Οι στάσεις που ξεχωρίσαμε στη {destination.label}.</p>
+    </section>
 
-  <div class="tk-container" style="padding-block: var(--tk-sp-6);">
-    <CardCarousel
-      title="Στάσεις"
-      cards={venueCards}
-    />
+    {venueItems.length > 0 && (
+      <>
+        <div class="section-head">
+          <h2 class="section-head__title">Στάσεις</h2>
+        </div>
+        <NumberedList items={venueItems} startAt={1} />
+      </>
+    )}
   </div>
 </ShellLayout>

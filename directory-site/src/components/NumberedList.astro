@@ -1,0 +1,37 @@
+---
+interface Item {
+  href: string;
+  kicker?: string;
+  title: string;
+  meta?: string;
+  thumbSrc?: string;
+  thumbAlt?: string;
+}
+interface Props {
+  items: Item[];
+  startAt?: number;
+}
+const { items, startAt = 2 } = Astro.props;
+---
+<ol class="numbered-list">
+  {items.map((item, i) => {
+    const num = String(startAt + i).padStart(2, '0');
+    return (
+      <li>
+        <a href={item.href} class="numbered-item">
+          <span class="numbered-item__num">{num}</span>
+          {item.thumbSrc ? (
+            <img src={item.thumbSrc} alt={item.thumbAlt ?? ''} class="numbered-item__thumb" loading="lazy" />
+          ) : (
+            <div class="numbered-item__thumb" aria-hidden="true" />
+          )}
+          <div class="numbered-item__body">
+            {item.kicker && <div class="numbered-item__kicker">{item.kicker}</div>}
+            <h3 class="numbered-item__title">{item.title}</h3>
+            {item.meta && <div class="numbered-item__meta">{item.meta}</div>}
+          </div>
+        </a>
+      </li>
+    );
+  })}
+</ol>

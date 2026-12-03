@@ -1,113 +1,107 @@
 ---
 import ShellLayout from '../layouts/ShellLayout.astro';
-import MagazineCover from '../components/MagazineCover.astro';
-import CategoryPills from '../components/CategoryPills.astro';
-import PrefecturePicker from '../components/PrefecturePicker.astro';
-import CardCarousel from '../components/CardCarousel.astro';
+import FilterTabs from '../components/FilterTabs.astro';
+import HeroFeatureCard from '../components/HeroFeatureCard.astro';
+import NumberedList from '../components/NumberedList.astro';
 import data from '../data/directory.json';
 
 const { venues, guides, prefectures } = data;
 
-// Group by category
-const categories = new Map<string, { label: string; count: number }>();
+// Categories from data
+const catMap = new Map<string, { label: string; count: number }>();
 for (const v of venues) {
-  const cur = categories.get(v.category) ?? { label: v.categoryLabel, count: 0 };
+  const cur = catMap.get(v.category) ?? { label: v.categoryLabel, count: 0 };
   cur.count++;
-  categories.set(v.category, cur);
+  catMap.set(v.category, cur);
 }
-const categoryPills = [...categories.entries()].map(([id, info]) => ({
-  id,
-  label: `${info.label} (${info.count})`,
-  href: `/?category=${id}`,
+const categories = [...catMap.entries()].map(([slug, info]) => ({
+  slug,
+  label: info.label,
+  count: info.count,
 }));
 
-// Pick cover based on n=1 vs n>1
-const isSingleIssue = venues.length <= 2 && prefectures.length === 1;
-const singlePref = isSingleIssue ? prefectures[0] : null;
+// Prefecture/destination
+const singlePref = prefectures.length === 1 ? prefectures[0] : null;
 const singleDest = singlePref?.destinations.length === 1 ? singlePref.destinations[0] : null;
 
-const issueTitle = isSingleIssue && singleDest
-  ? `Τεύχος #01: ${singleDest.label}`
-  : 'Ο οδηγός για την ελληνική ύπαιθρο';
+// Hero: use destination if only one, else first prefecture
+const heroHref = singleDest && singlePref
+  ? `/${singlePref.slug}/${singleDest.slug}/`
+  : singlePref
+    ? `/${singlePref.slug}/`
+    : '/';
+const heroKicker = singleDest && singlePref
+  ? singlePref.label
+  : '';
+const heroTitle = singleDest ? singleDest.label : singlePref?.label ?? 'Ο οδηγός';
+const heroDeck = singleDest
+  ? `Πού να φας, πού να μείνεις, πώς να περπατήσεις.`
+  : 'Στάσεις από την ελληνική ύπαιθρο.';
 
-const issueDeck = isSingleIssue && singleDest
-  ? `Πού θα φας καλά στη ${singleDest.label} — χωρίς να ρωτήσεις.`
-  : 'Τόποι, στάσεις, γεύσεις — από τον Nastazio.';
+// Eyebrow: ΤΕΥΧΟΣ 01 · ΑΡΚΑΔΙΑ
+const stripTonos = (s) => s.normalize('NFD').replace(/\p{M}/gu, '');
+const eyebrowText = singlePref ? `ΤΕΥΧΟΣ 01 · ${stripTonos(singlePref.label).toUpperCase()}` : 'ΤΕΥΧΟΣ 01';
 
-const issueMeta = isSingleIssue
-  ? `${venues.length} ${venues.length === 1 ? 'στάση' : 'στάσεις'} · Δεκέμβριος 2026`
-  : `${venues.length} στάσεις · ${guides.length} οδηγοί`;
-
-// Carousels
-const venueCards = venues.map((v) => ({
+// Venues as numbered list
+const venueItems = venues.map((v) => ({
+  href: v.url,
   kicker: `${v.destinationLabel} · ${v.categoryLabel}`,
   title: v.name,
-  desc: v.rating ? `${v.rating}★ · ${v.reviewCount} κριτικές` : v.shortDescription,
-  href: v.url,
+  meta: v.rating ? `${v.rating}★ · ${v.reviewCount} κριτικές` : v.shortDescription || '',
+  thumbSrc: undefined,
+  thumbAlt: v.name,
 }));
 
-const guideCards = guides.map((g) => ({
+// Guides appended after venues
+const guideItems = guides.map((g) => ({
+  href: g.url,
   kicker: g.destinationLabels.join(' · '),
   title: g.title,
-  desc: g.description,
-  href: g.url,
+  meta: g.description,
+  thumbSrc: undefined,
+  thumbAlt: g.title,
 }));
-
-const destinationCards = prefectures.flatMap((p) =>
-  p.destinations.map((d) => ({
-    kicker: p.label,
-    title: d.label,
-    desc: `${d.venueCount} ${d.venueCount === 1 ? 'στάση' : 'στάσεις'}`,
-    href: `/${p.slug}/${d.slug}/`,
-  }))
-);
 ---
 <ShellLayout
-  title={`Tinekanes Guide — ${isSingleIssue && singleDest ? singleDest.label : 'Οδηγός'}`}
+  title={`Tinekanes Guide — ${singleDest?.label ?? 'Οδηγός'}`}
   description="Ο οδηγός για όσα αξίζει να δεις, να φας, να θυμάσαι στην ελληνική ύπαιθρο."
   canonicalPath="/"
 >
-  <MagazineCover
-    issue={issueTitle}
-    title={singleDest ? singleDest.label : 'Tinekanes Guide'}
-    deck={issueDeck}
-    meta={issueMeta}
-  />
+  <div class="container">
+    <section class="cover">
+      <div class="cover__eyebrow">{eyebrowText}</div>
+      <h1 class="cover__title">ΠΟΥ ΠΑΜΕ ΜΕΤΑ;</h1>
+      <p class="cover__deck">{heroDeck}</p>
+    </section>
 
-  <div class="tk-container" style="padding-block: var(--tk-sp-6);">
-    {categoryPills.length > 1 && (
-      <CategoryPills categories={categoryPills} />
-    )}
-    {categoryPills.length === 1 && (
-      <div style="font-size: var(--tk-fs-200); color: var(--tk-stone);">
-        {categoryPills[0].label.replace(/ \(\d+\)$/, '')}
-      </div>
-    )}
+    <FilterTabs categories={categories} activeSlug="all" totalCount={venues.length} />
 
-    <PrefecturePicker prefectures={prefectures.map(p => ({ slug: p.slug, label: p.label, venues: p.venueCount }))} />
-
-    {destinationCards.length > 0 && (
-      <CardCarousel
-        title="Τόποι που αξίζει να πας"
-        moreHref="/places/"
-        cards={destinationCards}
+    {heroTitle && (
+      <HeroFeatureCard
+        badge="ΝΟ. 01"
+        href={heroHref}
+        kicker={heroKicker}
+        title={heroTitle}
+        deck={heroDeck}
       />
     )}
 
-    {venueCards.length > 0 && (
-      <CardCarousel
-        title="Στάσεις που ξεχωρίσαμε"
-        moreHref={singlePref ? `/${singlePref.slug}/` : '/places/'}
-        cards={venueCards}
-      />
+    {venueItems.length > 0 && (
+      <>
+        <div class="section-head">
+          <h2 class="section-head__title">Στάσεις</h2>
+        </div>
+        <NumberedList items={venueItems} startAt={2} />
+      </>
     )}
 
-    {guideCards.length > 0 && (
-      <CardCarousel
-        title="Οι οδηγοί μας"
-        moreHref="/guides/"
-        cards={guideCards}
-      />
+    {guideItems.length > 0 && (
+      <>
+        <div class="section-head">
+          <h2 class="section-head__title">Οδηγοί</h2>
+        </div>
+        <NumberedList items={guideItems} startAt={2 + venueItems.length} />
+      </>
     )}
   </div>
 </ShellLayout>

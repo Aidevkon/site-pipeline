@@ -4,27 +4,21 @@ interface Props {
 }
 const { breadcrumb = [] } = Astro.props;
 ---
-<footer class="tk-shell-footer">
-  <div class="tk-container tk-shell-footer__inner">
-    <div>
-      {breadcrumb.length > 0 && (
-        <nav class="tk-shell-footer__breadcrumb" aria-label="Breadcrumb">
-          <a href="/">Αρχική</a>
-          {breadcrumb.map((c, i) => (
-            <span>
-              {' / '}
-              {c.href ? <a href={c.href}>{c.label}</a> : <span>{c.label}</span>}
-            </span>
-          ))}
-        </nav>
-      )}
-      <p style="margin-top: var(--tk-sp-2); font-family: var(--tk-font-display); font-style: italic; color: var(--tk-ink);">
-        Ο οδηγός για όσα αξίζει να δεις, να φας, να θυμάσαι.
-      </p>
-    </div>
-    <div class="tk-shell-footer__meta">
-      <span>Tinekanes Guide</span>
-      <span>© 2026</span>
-    </div>
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    {breadcrumb.length > 0 && (
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Αρχική</a>
+        {breadcrumb.map((c) => (
+          <>
+            <span class="breadcrumb__sep">/</span>
+            {c.href ? <a href={c.href}>{c.label}</a> : <span>{c.label}</span>}
+          </>
+        ))}
+      </nav>
+    )}
+    <p class="site-footer__brand">Tinekanes Guide</p>
+    <p class="site-footer__tagline">Ο οδηγός για όσα αξίζει να δεις, να φας, να θυμάσαι στην ελληνική ύπαιθρο.</p>
+    <p class="site-footer__legal">© 2026 · Nastazio · Editorial shell — venue pages retain their own palette</p>
   </div>
 </footer>

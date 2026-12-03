@@ -1,5 +1,7 @@
 ---
 import ShellLayout from '../../layouts/ShellLayout.astro';
+import HeroFeatureCard from '../../components/HeroFeatureCard.astro';
+import NumberedList from '../../components/NumberedList.astro';
 import data from '../../data/directory.json';
 
 export async function getStaticPaths() {
@@ -11,6 +13,16 @@ export async function getStaticPaths() {
 
 const { prefecture } = Astro.props as any;
 const venues = prefecture.venues;
+const singleDest = prefecture.destinations.length === 1 ? prefecture.destinations[0] : null;
+const heroHref = singleDest ? `/${prefecture.slug}/${singleDest.slug}/` : `/${prefecture.slug}/`;
+const heroTitle = singleDest ? singleDest.label : prefecture.label;
+
+const venueItems = venues.map((v: any) => ({
+  href: v.url,
+  kicker: `${v.destinationLabel} · ${v.categoryLabel}`,
+  title: v.name,
+  meta: v.rating ? `${v.rating}★ · ${v.reviewCount} κριτικές` : v.shortDescription || '',
+}));
 ---
 <ShellLayout
   title={`${prefecture.label} — Tinekanes Guide`}
@@ -18,42 +30,32 @@ const venues = prefecture.venues;
   breadcrumb={[{ label: prefecture.label }]}
   canonicalPath={`/${prefecture.slug}/`}
 >
-  <section class="tk-cover">
-    <div class="tk-container">
-      <div class="tk-cover__kicker">Νομός</div>
-      <h1 class="tk-cover__title">{prefecture.label}</h1>
-      <div class="tk-cover__meta">
+  <div class="container">
+    <section class="cover">
+      <div class="cover__eyebrow">{prefecture.label.normalize('NFD').replace(/\p{M}/gu, '').toUpperCase()}</div>
+      <h1 class="cover__title">{prefecture.label.normalize('NFD').replace(/\p{M}/gu, '').toUpperCase()}</h1>
+      <p class="cover__deck">
         {prefecture.venueCount} {prefecture.venueCount === 1 ? 'στάση' : 'στάσεις'} · {prefecture.destinationCount} {prefecture.destinationCount === 1 ? 'τόπος' : 'τόποι'}
-      </div>
-    </div>
-  </section>
+      </p>
+    </section>
 
-  <div class="tk-container" style="padding-block: var(--tk-sp-6);">
-    <h2>Προορισμοί</h2>
-    <ul class="tk-list">
-      {prefecture.destinations.map((d: any) => (
-        <li>
-          <a href={`/${prefecture.slug}/${d.slug}/`}>
-            {d.label}
-            <span class="tk-list__meta">{d.venueCount} {d.venueCount === 1 ? 'στάση' : 'στάσεις'}</span>
-          </a>
-        </li>
-      ))}
-    </ul>
+    {singleDest && (
+      <HeroFeatureCard
+        badge="ΝΟ. 01"
+        href={heroHref}
+        kicker={prefecture.label}
+        title={heroTitle}
+        deck={`Οι στάσεις που ξεχωρίσαμε στη ${heroTitle}.`}
+      />
+    )}
 
-    <h2 style="margin-top: var(--tk-sp-7);">Όλες οι στάσεις</h2>
-    <ul class="tk-list">
-      {venues.map((v: any) => (
-        <li>
-          <a href={v.url}>
-            {v.name}
-            <span class="tk-list__meta">
-              {v.destinationLabel} · {v.categoryLabel}
-              {v.rating ? ` · ${v.rating}★` : ''}
-            </span>
-          </a>
-        </li>
-      ))}
-    </ul>
+    {venueItems.length > 0 && (
+      <>
+        <div class="section-head">
+          <h2 class="section-head__title">Στάσεις</h2>
+        </div>
+        <NumberedList items={venueItems} startAt={singleDest ? 2 : 1} />
+      </>
+    )}
   </div>
 </ShellLayout>

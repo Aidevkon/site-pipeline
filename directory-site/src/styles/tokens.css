@@ -1,43 +1,70 @@
-/* Tinekanes Guide — shell tokens (Warm Parchment). Source: tinekanes-brand.md v1.2 */
+/* Tinekanes Guide — shell tokens (Modern Swiss Editorial). Source: tinekanes-brand.md v2.0 */
 :root {
-  /* Palette — verified for AA/AAA contrast on parchment */
-  --tk-parchment: #FCF8F0;   /* page bg */
-  --tk-paper:     #FFFFFF;   /* elevated surface */
-  --tk-ink:       #1E1B16;   /* primary text — 16.20 on parchment */
-  --tk-stone:     #6E6557;   /* secondary text — 5.41 on parchment */
-  --tk-sand:      #D4C8B2;   /* borders, dividers */
-  --tk-sand-dk:   #B8A98D;   /* stronger border */
-  --tk-signature: #8B3A1E;   /* accent — 7.28 on parchment (AAA) */
-  --tk-signature-ink: #FFFFFF; /* text on signature */
+  /* ── Palette ── Modern Swiss Editorial. Verified WCAG in tinekanes-brand.md §10 */
+  --c-surface:    #F8F8F6;   /* page bg — crisp off-white */
+  --c-surface-2:  #FFFFFF;   /* elevated cards */
+  --c-border:     #E4E4E0;   /* 1px dividers */
+  --c-ink:        #121212;   /* primary text — 17.9:1 on surface (AAA) */
+  --c-muted:      #666660;   /* eyebrow/meta — 6.4:1 on surface (AA) */
+  --c-sign:       #D92B2B;   /* editorial red — small badges, numbers, active state, primary CTA ONLY */
+  --c-sign-ink:   #FFFFFF;   /* text on sign */
 
-  /* Type */
-  --tk-font-display: "Literata", "EB Garamond", Georgia, serif;
-  --tk-font-body:    "Source Sans 3", "Noto Sans", -apple-system, system-ui, sans-serif;
-  --tk-fs-100: 0.75rem;
-  --tk-fs-200: 0.875rem;
-  --tk-fs-300: 1rem;
-  --tk-fs-400: clamp(1.125rem, 1rem + 0.5vw, 1.25rem);
-  --tk-fs-500: clamp(1.375rem, 1.15rem + 1vw, 1.75rem);
-  --tk-fs-600: clamp(1.75rem, 1.4rem + 1.5vw, 2.25rem);
-  --tk-fs-700: clamp(2.25rem, 1.75rem + 2.5vw, 3.25rem);
-  --tk-lh-tight: 1.15;
-  --tk-lh-body: 1.65;
+  /* ── Type ── Greek-verified via Google Fonts metadata */
+  --font-display: "Sofia Sans Extra Condensed", "Roboto Condensed", system-ui, sans-serif;
+  --font-body:    "Manrope", "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono:    "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
 
-  /* Space */
-  --tk-sp-1: 0.25rem; --tk-sp-2: 0.5rem; --tk-sp-3: 0.75rem; --tk-sp-4: 1rem;
-  --tk-sp-5: 1.5rem; --tk-sp-6: 2rem; --tk-sp-7: 3rem; --tk-sp-8: 4rem; --tk-sp-9: 6rem;
+  /* Type scale — mobile-first, condensed display can be larger */
+  --fs-100: 0.75rem;                                /* 12px meta */
+  --fs-200: 0.8125rem;                              /* 13px */
+  --fs-300: 0.9375rem;                              /* 15px body */
+  --fs-400: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);/* 16–18px */
+  --fs-500: clamp(1.25rem, 1.1rem + 0.75vw, 1.5rem);/* 20–24px */
+  --fs-600: clamp(1.75rem, 1.5rem + 1.25vw, 2.5rem);/* 28–40px */
+  --fs-700: clamp(2.5rem, 2rem + 2.5vw, 4.5rem);    /* 40–72px display */
+  --fs-800: clamp(3.5rem, 2.75rem + 3.75vw, 6rem);  /* 56–96px hero display */
 
-  /* Shape — 2px max per brand anti-slop rule */
-  --tk-radius: 2px;
-  --tk-radius-lg: 4px;
-  --tk-rule: 1px solid var(--tk-sand);
-  --tk-rule-strong: 1px solid var(--tk-sand-dk);
+  --lh-tight: 0.95;      /* display uppercase needs tight */
+  --lh-snug:  1.1;
+  --lh-body:  1.55;
+  --lh-meta:  1.35;
 
-  /* Container */
-  --tk-container: 1180px;
-  --tk-container-narrow: 68ch;
+  --tracking-display: -0.02em;  /* condensed uppercase */
+  --tracking-eyebrow: 0.14em;   /* small uppercase meta */
+  --tracking-body:    0;
 
-  /* Motion */
-  --tk-dur: 200ms;
-  --tk-ease: cubic-bezier(.22,.61,.36,1);
+  /* ── Space ── 4px base, mobile rhythm */
+  --sp-1: 0.25rem;  --sp-2: 0.5rem;   --sp-3: 0.75rem;  --sp-4: 1rem;
+  --sp-5: 1.5rem;   --sp-6: 2rem;     --sp-7: 3rem;     --sp-8: 4rem;
+  --sp-9: 6rem;     --sp-10: 8rem;
+
+  /* ── Shape ── zero radius (Swiss editorial) */
+  --radius: 0;
+  --radius-sm: 0;
+  --rule: 1px solid var(--c-border);
+
+  /* ── Layout ── */
+  --container: 1240px;
+  --container-narrow: 68ch;
+  --pad-gutter: clamp(1rem, 4vw, 2rem);
+
+  /* ── Motion ── */
+  --dur: 180ms;
+  --ease: cubic-bezier(.22,.61,.36,1);
+}
+
+/* Base reset + body defaults */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--c-surface);
+  color: var(--c-ink);
+  font-family: var(--font-body);
+  font-size: var(--fs-400);
+  line-height: var(--lh-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }

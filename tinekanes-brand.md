@@ -20,66 +20,73 @@
 
 ---
 
-## 2. Colour — Warm Parchment
+## 2. Colour — Modern Swiss Editorial
 
-Measured palette, WCAG-verified. Signature accent is reserved; everything else is paper.
+High-contrast, light, crisp. The signature colour is **editorial red** — reserved for numbers, small badges, active filters, primary CTA. Never as a page surface.
 
-| Token | Hex | Role | Contrast | Notes |
+| Token | Hex | Role | Contrast measured | Notes |
 |---|---|---|---|---|
-| `--tk-parchment` | `#FCF8F0` | Page base | — | Χαρτί οδηγού, όχι λευκό |
-| `--tk-ink` | `#1E1B16` | Body text, night surfaces | 16.20 on parchment (AAA) | Ζεστό μαύρο, όχι #000 |
-| `--tk-signature` | `#8B3A1E` | Links, active states, one card border, one underline | 7.28 on parchment (AAA) | Bordeaux, όχι terracotta AI |
-| `--tk-sand` | `#D4C8B2` | Dividers, muted surfaces, disabled | — | Άμμος, όχι γκρι |
-| `--tk-stone` | `#6E6557` | Secondary text, meta, timestamps | 5.41 on parchment (AA) | Χαμηλότερο contrast, μόνο δευτερεύον |
-| `--tk-paper` | `#F5EEE2` | Elevated surface (cards on parchment) | 14.88 vs ink (AAA) | Ελαφρώς πιο σκούρο από parchment |
+| `--c-surface` | `#F8F8F6` | Page base | — | Καθαρό, φωτεινό off-white |
+| `--c-surface-2` | `#FFFFFF` | Elevated cards | — | Καθαρό λευκό, όχι «σχεδόν» |
+| `--c-border` | `#E4E4E0` | 1px dividers | — | Δομικό, όχι prominence |
+| `--c-ink` | `#121212` | Body, headings | **17.62** on surface (AAA) | Βαθύ μαύρο, μέγιστη ευκρίνεια |
+| `--c-muted` | `#666660` | Eyebrow, meta | **5.43** on surface (AA) | Μόνο για meta, ποτέ μόνο |
+| `--c-sign` | `#D92B2B` | `ΝΟ. 01` badge, `01/02/03` numbers, active filter, CTA | **4.56** on surface (AA) | Κοφτό editorial κόκκινο |
+| `--c-sign-ink` | `#FFFFFF` | Text on red | **4.85** on sign (AA) | Μόνο filled surfaces |
 
 **Rules**
-- Signature (`#8B3A1E`) appears **at most once per viewport section**. One underline, one active link, one card border. Never as a background fill for large areas.
-- Text on signature = parchment (`#FCF8F0`), contrast 7.28 — AA/AAA.
-- Text on sand = ink (`#1E1B16`), contrast 10.38 — AAA.
-- Stone is **never** the only carrier of information; always paired with a label.
+- `#D92B2B` appears **only** in: `ΝΟ. 01` badge, list numbers, active filter underline, primary CTA. **Nowhere else.**
+- Text on sign = white (`#FFFFFF`), contrast 4.85 — AA.
+- Muted is never the only carrier of information.
+- Border is structure, not prominence.
 
-**Structural whitespace first, rules second.** Ο οδηγός χωρίζει ενότητες με χώρο, όχι με γραμμές. Χρησιμοποίησε 1px `--tk-sand` μόνο όπου υπάρχει πραγματική διάκριση (π.χ. table rows).
+**Whitespace first, dividers second.** Ο οδηγός χωρίζει ενότητες με χώρο. 1px `--c-border` μόνο όπου υπάρχει πραγματική διάκριση.
 
 ---
 
-## 3. Typography
+## 3. Typography — Greek-verified stack
 
-**Decision (changed from user's brief):** Ο χρήστης ζήτησε **Literata + Instrument Sans** ή fallback **Literata + Plus Jakarta Sans**. Και τα δύο sans **δεν έχουν Greek subset** (επαληθεύτηκε στο Google Fonts CSS2 API με browser UA: `greek=0`). Για τον ελληνικό οδηγό χρειαζόμαστε sans με πλήρη ελληνικά.
+**Locked stack:** three fonts, all verified via Google Fonts metadata API for Greek coverage.
 
-**Chosen pair: Literata + Source Sans 3** — humanist sans, distinctive, ζεστό «βιβλίο», όχι SaaS-Inter.
-
-| Role | Family | Weight scale | Fallback | Greek |
+| Role | Family | Weights | Greek | Rationale |
 |---|---|---|---|---|
-| **Display** | **Literata** | 400, 600, 700 | Georgia, serif | ✅ 3 blocks |
-| **Body / UI** | **Source Sans 3** | 400, 600 | -apple-system, Segoe UI, sans-serif | ✅ 3 blocks |
-| **Data** (ημερομηνίες, νούμερα, counts) | **Source Sans 3** `font-variant-numeric: tabular-nums` | 400 | — | ✅ |
+| **Display** | **Sofia Sans Extra Condensed** | 700, 800 | ✅ | Bold condensed uppercase για editorial τίτλους όπως `ΠΟΥ ΠΑΜΕ ΜΕΤΑ;` / `ΒΥΤΙΝΑ` |
+| **Body / UI** | **Manrope** | 400, 500, 600, 700 | ✅ | Clean, σύγχρονο, humanist mobile reading |
+| **Mono / Data** | **JetBrains Mono** | 500, 600 | ✅ | Tabular numbers για badges, counts, timestamps, hours |
 
-**Never**
-- Playfair Display, Cormorant Garamond, Spectral, Manrope, Inter for display (Inter has Greek but is the SaaS tell — use only as a last resort fallback).
-- Instrument Sans, Plus Jakarta Sans (no Greek).
+**Rejected for Greek reasons:**
+- **Oswald**, **Plus Jakarta Sans**, **Playfair Display**, **Cormorant Garamond**, **Spectral** — κανένα δεν έχει Greek subset
+- **Literal Serif** — ασφαλές αλλά όχι τώρα Swiss
 
-**Type scale** (modular, base 16px = 1rem, ratio 1.25 for UI, 1.333 for editorial):
+**Type scale — mobile-first with fluid clamps (`clamp(min, preferred, max)`):**
 
-| Token | Size | Line-height | Usage |
-|---|---|---|---|
-| `--tk-text-xs` | 0.75rem / 12px | 1.5 | Meta, labels (rare) |
-| `--tk-text-sm` | 0.875rem / 14px | 1.55 | Secondary, captions |
-| `--tk-text-base` | 1rem / 16px | 1.65 | Body |
-| `--tk-text-lg` | 1.125rem / 18px | 1.6 | Lede |
-| `--tk-text-xl` | 1.5rem / 24px | 1.3 | H3 |
-| `--tk-text-2xl` | 2rem / 32px | 1.2 | H2 |
-| `--tk-text-3xl` | 2.6rem / 42px | 1.15 | Page H1 (guide) |
-| `--tk-text-4xl` | 3.5rem / 56px | 1.05 | Homepage headline |
+| Token | Size | Usage |
+|---|---|---|
+| `--fs-100` | 0.75rem / 12px | Eyebrows, badges (mono) |
+| `--fs-200` | 0.8125rem / 13px | Meta, tabs, secondary |
+| `--fs-300` | 0.9375rem / 15px | Body small |
+| `--fs-400` | clamp(1rem, 1.125rem) | Body |
+| `--fs-500` | clamp(1.25rem, 1.5rem) | Section heads, list titles |
+| `--fs-600` | clamp(1.75rem, 2.5rem) | Hero card title |
+| `--fs-700` | clamp(2.5rem, 4.5rem) | Medium display |
+| `--fs-800` | clamp(3.5rem, 6rem) | Homepage `ΠΟΥ ΠΑΜΕ ΜΕΤΑ;` |
 
-**Measure:** body ≤ 68ch · lede ≤ 60ch · display headline ≤ 22ch.
+**Tracking:**
+- `--tracking-display: -0.02em` (condensed uppercase needs tight)
+- `--tracking-eyebrow: 0.14em` (small uppercase meta)
+
+**Line-height:**
+- `--lh-tight: 0.95` (display uppercase)
+- `--lh-snug: 1.1` (headings)
+- `--lh-body: 1.55` (reading)
 
 **Rules**
-- No all-caps labels. Sentence case everywhere.
-- No accent on one word inside a headline (a frontend-design anti-slop rule — we cite it).
-- No eyebrow labels above headings.
-- Display = Literata. Never Literata for body. Never Source Sans for display > 32px.
-- Greek text uses the same tokens as Latin; if a new font is proposed, it must show ≥ 1 `greek` unicode-range block via Google Fonts CSS2 API before merge.
+- **Uppercase**: ONLY display fonts (`Sofia Sans Extra Condensed`), and ONLY for hero/section numerics/eyebrows. Never uppercase for Greek body text (loses accents).
+- **Sentence case** για body, list titles, paragraphs.
+- **No uppercase Greek** with tonos: χρησιμοποιούμε `normalize('NFD').replace(/\p{M}/gu, '')` πριν το `toUpperCase()` για όλα τα eyebrows.
+- **Every font must prove Greek** before it enters the token file. Validation: fetch `https://fonts.googleapis.com/css2?family=<name>&display=swap` with a real browser User-Agent and count `greek` blocks. Zero = reject.
+- **Display** = `font-family: var(--font-display); text-transform: uppercase; letter-spacing: -0.02em; line-height: 0.95`.
+- **Data / counts / timestamps** = `font-family: var(--font-mono); font-variant-numeric: tabular-nums`.
 
 ---
 
@@ -112,57 +119,62 @@ Measured palette, WCAG-verified. Signature accent is reserved; everything else i
 
 ---
 
-## 5. Layout — the 4-level mobile homepage
+## 5. Layout — Modern Swiss numbered mobile homepage
 
-Derived from the mobile UX pattern the user selected (SKYSCANNER-shaped hierarchy, Warm Parchment dress). Desktop expands the same order; it never re-orders.
+Ο **Phase D** χτίζει πλέον numbered Swiss editorial — όχι carousels, όχι pills. **Zero empty states.**
 
-### Mobile `/` (top to bottom)
+**Mobile homepage — δομή (top-to-bottom):**
 
 ```
-┌─────────────────────────────────────────┐
-│  TINEKANES GUIDE            [menu icon]  │  ← 1. Wordmark left, nav icon right
-├─────────────────────────────────────────┤
-│                                          │
-│  ┌────────┐ ┌────────┐ ┌────────┐       │  ← 2. Three category tiles
-│  │ Φαγητό │ │Yachting│ │Δραστηρ.│       │     (icon + label, equal size)
-│  └────────┘ └────────┘ └────────┘       │
-│                                          │
-│  ┌───────────────┐ ┌───────────────┐    │  ← 3. Two action cards
-│  │ Όλοι οι νομοί │ │ Οι οδηγοί μας │    │     (single line + arrow)
-│  └───────────────┘ └───────────────┘    │
-│                                          │
-│  ┌───────────────────────────────────┐  │  ← 4. Picker bar
-│  │ Επίλεξε νομό ή τόπο            ›  │  │     (opens destination picker)
-│  └───────────────────────────────────┘  │
-│                                          │
-│  Τόποι που αξίζει να πας            →   │  ← 5. Snap-scroll carousel
-│  ┌──────┐ ┌──────┐ ┌──────┐              │     (destination cards,
-│  │  card│ │ card │ │ card │   →          │      horizontal swipe)
-│  └──────┘ └──────┘ └──────┘              │
-│                                          │
-│  Στάσεις που ξεχωρίσαμε             →   │  ← 6. Second carousel
-│  ┌──────┐ ┌──────┐ ┌──────┐              │     (venue cards)
-│  │  card│ │ card │ │ card │   →          │
-│  └──────┘ └──────┘ └──────┘              │
-│                                          │
-│  Τελευταίοι οδηγοί                  →   │  ← 7. Guide carousel
-│  ┌──────────────────┐                    │     (larger editorial cards)
-│  │  guide article   │                    │
-│  └──────────────────┘                    │
-│                                          │
-│ ─────────────────────────────────────── │
-│  © 2026 Tinekanes Guide                 │
-└─────────────────────────────────────────┘
+┌──────────────────────────────────────┐
+│ TINEKANES GUIDE           [menu]     │ ← sticky 56px, 1px border-bottom
+├──────────────────────────────────────┤
+│ ΤΕΥΧΟΣ 01 · ΑΡΚΑΔΙΑ                  │ ← eyebrow (mono, uppercase)
+│ ┌──────────────────────────────────┐ │
+│ │ ΠΟΥ ΠΑΜΕ ΜΕΤΑ;                   │ │ ← display 800, 56-96px, uppercase
+│ └──────────────────────────────────┘ │
+│ Πού να φας, πού να μείνεις,          │ ← deck (body, 36ch max)
+│ πώς να περπατήσεις.                  │
+├──────────────────────────────────────┤
+│ Όλα 1 │ Φαγητό 1                   │ ← filter tabs, active = red underline
+├──────────────────────────────────────┤
+│ [ΦΩΤΟ: Βυτίνα 16:9 ή 4:3]  [ΝΟ. 01] │ ← hero-feature card
+│ Αρκαδία                              │ ← kicker (mono)
+│ ΒΥΤΙΝΑ                               │ ← display 28-40px uppercase
+│ Πού να φας, πού να μείνεις...        │ ← deck (muted)
+├──────────────────────────────────────┤
+│ Στάσεις                                │ ← section-head (display 500)
+├──────────────────────────────────────┤
+│ 02 [thumb] Βυτίνα · Φαγητό           │ ← numbered-item
+│           Η ΠΑΛΙΑ ΒΥΤΙΝΑ             │   display 20-24px
+│           4.2★ · 1273 κριτικές       │   body 13px
+├──────────────────────────────────────┤
+│ Οδηγοί                                 │
+├──────────────────────────────────────┤
+│ 03 [thumb] Βυτίνα · Elati · Δημητσάνα│
+│           ΒΥΤΙΝΑ, ΑΡΚΑΔΙΑ: ΟΔΗΓΟΣ... │
+├──────────────────────────────────────┤
+│ Tinekanes Guide                      │ ← footer
+│ Ο οδηγός για όσα αξίζει...           │
+│ © 2026 · Nastazio                    │
+└──────────────────────────────────────┘
 ```
 
-**Desktop ≥ 1024px:** same vertical order. Categories become a single inline row (Φαγητό · Yachting · Δραστηριότητες) under the wordmark. Action cards become inline buttons. Pickers stay full-width but max 640px, centered. Carousels become 4-column grids, no horizontal scroll — arrows become links to a full index page.
+**Zero empty states — Pilot-First:**
+- **Category pills/tabs**: εμφανίζονται ΜΟΝΟ αν ≥ 1 venue ανά κατηγορία. 1 κατηγορία → 1 tab «Όλα 1» + label. 2+ → tabs με counts.
+- **Prefecture picker**: floor to plain label όταν 1 prefecture.
+- **Hero**: χρησιμοποιεί destination αν 1 destination, αλλιώς prefecture, αλλιώς «Ο οδηγός».
+- **Numbered list**: **ΠΑΝΤΑ rendered** όταν venues.length ≥ 1, **ΠΟΤΕ** «coming soon».
 
-**Rules**
-- No hero image on `/`. The homepage is a *navigator*, not a landing page.
-- Cards: 1px `--tk-sand` border, no shadow. Radius 2px (not 8, not rounded-card). No hover lift.
-- Carousels: native CSS `scroll-snap-type: x mandatory`, each card `scroll-snap-align: start`. **No JS.**
-- Arrow `→` on carousel headings is a **link to the full list page**, not decoration.
-- Every card is one tap target. No nested CTAs.
+**Desktop ≥1024px:**
+- Hero-feature: 16:9 πλήρους πλάτους
+- Cover title: `clamp(4.5rem, 6vw, 8rem)`
+- Numbered list thumb: 96×96
+
+**Components (directory-site/src/components/):**
+- `FilterTabs.astro` — dynamic tabs
+- `HeroFeatureCard.astro` — big lead card με `ΝΟ. 01` badge + 4:3 image
+- `NumberedList.astro` — `02, 03, ...` numbered items με thumbnail
 
 ---
 
@@ -241,22 +253,42 @@ Fully **shell**. Photos inside a guide are editorial (licensed stock or commissi
 
 ---
 
-## 10. Contrast verification (measured)
+## 10. Contrast verification — measured, Modern Swiss
 
-Re-run any time a token changes. Numbers below are `relative luminance` ratios computed for this exact palette.
+Όλα τα ratios υπολογίστηκαν με WCAG 2.1 relative luminance (script: `python3 -c` στο repo).
 
-| Pair | Ratio | AA | AAA |
+| Pair | Ratio | AA (4.5) | AAA (7.0) |
 |---|---|---|---|
-| ink on parchment | 16.20 | ✅ | ✅ |
-| signature on parchment | 7.28 | ✅ | ✅ |
-| parchment on ink | 16.20 | ✅ | ✅ |
-| parchment on signature (CTA fill) | 7.28 | ✅ | ✅ |
-| stone on parchment (secondary) | 5.41 | ✅ | ✗ |
-| ink on paper | 14.88 | ✅ | ✅ |
-| ink on sand | 10.38 | ✅ | ✅ |
-| signature on sand | 4.67 | ✅ | ✗ |
+| **ink `#121212` on surface `#F8F8F6`** | **17.62** | ✅ | ✅ |
+| ink on surface-2 `#FFFFFF` | 18.73 | ✅ | ✅ |
+| **sign `#D92B2B` on surface** | **4.56** | ✅ | — |
+| **sign-ink `#FFFFFF` on sign** | **4.85** | ✅ | — |
+| **muted `#666660` on surface** | **5.43** | ✅ | — |
+| muted on surface-2 | 5.78 | ✅ | — |
+| border on surface | 1.20 | — | — |
 
-Stone and signature-on-sand are AA only. Use them for secondary text and non-critical decoration, never as the only signal.
+**Allowed / forbidden**
+- **Muted** (`5.43`) is AA for **normal text** — but never the sole carrier of information. Always paired with a label.
+- **Sign as text on surface** (`4.56`) is AA by a hair — works for `ΝΟ. 01` badges and small list numbers. **Not** used as a body text colour for paragraphs.
+- **Sign as fill** (`4.85` with white text) is AA for CTA buttons and badges — OK.
+- **Border** (`1.20`) is decorative only; no text on it.
+
+**Verification command:**
+```bash
+python3 - <<'PY'
+def lum(h):
+    h = h.lstrip('#'); r,g,b = [int(h[i:i+2],16)/255 for i in (0,2,4)]
+    ch = lambda v: v/12.92 if v<=0.03928 else ((v+0.055)/1.055)**2.4
+    r,g,b = ch(r),ch(g),ch(b)
+    return 0.2126*r + 0.7152*g + 0.0722*b
+def cr(c1,c2):
+    l1,l2 = lum(c1), lum(c2)
+    if l1<l2: l1,l2 = l2,l1
+    return (l1+0.05)/(l2+0.05)
+for name,a,b in [('ink/surface','#121212','#F8F8F6'),('sign/surface','#D92B2B','#F8F8F6'),('white/sign','#FFFFFF','#D92B2B'),('muted/surface','#666660','#F8F8F6')]:
+    print(f'{name:20s} {cr(a,b):5.2f}')
+PY
+```
 
 ---
 
@@ -389,18 +421,16 @@ A destination page with zero venues does not exist as a file.
 
 ---
 
-## 14. Palette cross-check — Dribbble reference
+## 14. Palette cross-check — historical note
 
-A Dribbble screenshot the user selected was measured by histogram (top colour 31.66% cream):
+**Superseded (v2.0).** Η παλέτα της v1.2 (Warm Parchment) απορρίφθηκε μετά την απόφαση Modern Swiss Editorial. Το `#FCF8F0` parchment αντικαταστάθηκε από `#F8F8F6` surface.
 
-| Reference | Hex | Match in our palette |
-|---|---|---|
-| Background | `#F0F0E8` | vs `--tk-parchment` `#FCF8F0` — same family, ours is warmer |
-| Ink | `#101010` | vs `--tk-ink` `#1E1B16` — ours is warmer and keeps AA |
-| Neutral divider | `#E0E0D8` | vs `--tk-sand` `#D4C8B2` — ours is warmer, on purpose |
-| Signature | none | We add `#8B3A1E` because a guide needs one accent |
+Η ουσία της απόφασης: το Warm Parchment ήταν** «ζεστό βιβλίο του 2026»**, το Modern Swiss είναι **«περιοδικό του μέλλοντος»** — light, crisp, high-contrast. Και τα δύο είναι editorial, αλλά μόνο το δεύτερο ταιριάζει με numbered Swiss lists.
 
-**Δεν αλλάζουμε το Warm Parchment.** Το Dribbble reference επιβεβαιώνει ότι η κατεύθυνση (cream + near-black + no gradient) είναι σωστή. Η δική μας παλέτα είναι η ίδια ιδέα, ζεστότερη — ταιριάζει στην ελληνική ύπαιθρο. Το `#F0F0E8` είναι ουδέτερο· το `#FCF8F0` είναι χαρτί που θυμάται ήλιο.
+**Τι κρατάμε από το Dribbble reference (`#F0F0E8`, `#101010`, `#303030`):**
+- High-contrast, editorial restraint: ✅ κρατήθηκε
+- No gradients, no glass, no bento: ✅ κρατήθηκε
+- **Αλλαγή:** η signature έγινε `#D92B2B` (editorial red) αντί χωρίς signature. Το Warm Parchment δεν είχε signature στο Dribbble.
 
 ---
 

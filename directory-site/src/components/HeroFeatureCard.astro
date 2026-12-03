@@ -1,0 +1,26 @@
+---
+interface Props {
+  badge?: string;
+  href: string;
+  imgSrc?: string;
+  imgAlt?: string;
+  kicker?: string;
+  title: string;
+  deck?: string;
+}
+const { badge = 'ΝΟ. 01', href, imgSrc, imgAlt, kicker, title, deck } = Astro.props;
+---
+<a href={href} class="hero-feature">
+  {imgSrc && (
+    <div class="hero-feature__img-wrap">
+      <img src={imgSrc} alt={imgAlt ?? ''} class="hero-feature__img" loading="eager" />
+      <span class="hero-feature__badge">{badge}</span>
+    </div>
+  )}
+  <div class="hero-feature__body">
+    {!imgSrc && <span class="hero-feature__badge" style="position: static; margin-bottom: var(--sp-3);">{badge}</span>}
+    {kicker && <div class="hero-feature__kicker">{kicker}</div>}
+    <h2 class="hero-feature__title">{title}</h2>
+    {deck && <p class="hero-feature__deck">{deck}</p>}
+  </div>
+</a>

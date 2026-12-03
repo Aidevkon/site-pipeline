@@ -67,8 +67,19 @@ if (isMagazineCase) {
   const home = pages.find((p) => p.rel === 'index.html');
   if (!home) add('dir.homepage.magazine-fallback', 'FAIL', 'index.html missing');
   else {
-    const hasIssue = /tk-cover__kicker"[^>]*>Τεύχος #\d+/.test(home.html);
-    add('dir.homepage.magazine-fallback', hasIssue ? 'PASS' : 'FAIL', hasIssue ? 'homepage uses magazine-cover layout' : 'fallback not triggered at n<2');
+    // Swiss Editorial: the homepage hero must render as the big 'ΠΟΥ ΠΑΜΕ ΜΕΤΑ;'
+    // cover plus a 'ΝΟ. 01' hero feature card when the dataset is tiny.
+    const hasCover = /cover__title">[^<]*ΠΟΥ ΠΑΜΕ ΜΕΤΑ/.test(home.html);
+    const hasHero01 = /hero-feature__badge[^>]*>\s*ΝΟ\.\s*01/.test(home.html);
+    const hasNumbered = /numbered-item__num">0[2-9]/.test(home.html);
+    const triggered = hasCover && hasHero01 && hasNumbered;
+    add(
+      'dir.homepage.magazine-fallback',
+      triggered ? 'PASS' : 'FAIL',
+      triggered
+        ? 'homepage uses Swiss Editorial cover + NO. 01 hero + numbered list'
+        : `missing: ${[!hasCover && 'cover', !hasHero01 && 'NO.01', !hasNumbered && 'numbered'].filter(Boolean).join(', ')}`
+    );
   }
 } else {
   add('dir.homepage.magazine-fallback', 'PASS', `skipped (n=${data.totalVenues}, prefectures=${data.prefectures.length})`);
