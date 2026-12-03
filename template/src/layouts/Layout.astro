@@ -1,9 +1,13 @@
 ---
 import '../styles/global.css';
+import '../tinekanes/tokens.css';
+import '../tinekanes/shell.css';
 import { t, dir, type Locale } from '../i18n/config';
 import { eraForDate } from '../data/era';
 import { socials, venue, directory } from '../data/socials';
-import NextPlaceCta from '../components/NextPlaceCta.astro';
+import ShellTopBar from '../tinekanes/ShellTopBar.astro';
+import ShellFooter from '../tinekanes/ShellFooter.astro';
+import VenueFrame from '../tinekanes/VenueFrame.astro';
 
 const ld = {
   '@context': 'https://schema.org',
@@ -51,6 +55,29 @@ const canonical = new URL(pathname, Astro.site).href;
 const elHref = new URL(basePath, Astro.site).href;
 const enHref = new URL('/en' + (basePath === '/' ? '/' : basePath), Astro.site).href;
 const ogImage = new URL('/img/hero.jpg', Astro.site).href;
+
+// Shell wiring (Phase 1 — Frame + Skin). The shell provides the thin
+// TINEKANES GUIDE top bar and footer; the VenueFrame exposes the branded skin
+// wrapper and handles the verified/unverified CTA swap.
+const homeHref = locale === 'en' ? '/en/' : '/';
+const langHref = locale === 'el' ? enHref : elHref;
+const langLabel = locale === 'el' ? 'EN' : 'ΕΛ';
+
+// Breadcrumb parts (locale-aware). Always points back to the destination index.
+const breadcrumb = [
+  { label: directory.prefectureLabel || directory.prefecture, href: `/${directory.prefecture}/` },
+  { label: directory.destinationLabel || directory.destination, href: `/${directory.prefecture}/${directory.destination}/` },
+  { label: venue.name, href: null },
+];
+
+// Next-place CTA data passed to VenueFrame (only shown when unverified).
+const next = directory.nextPlace
+  ? {
+      name: directory.nextPlace.name,
+      href: `/${directory.prefecture}/${directory.destination}/${directory.nextPlace.slug}/`,
+      label: t(locale, 'next.label'),
+    }
+  : null;
 ---
 <!doctype html>
 <html lang={locale} dir={dir(locale)} data-era={era}>
@@ -78,7 +105,22 @@ const ogImage = new URL('/img/hero.jpg', Astro.site).href;
     <script type="application/ld+json" set:html={JSON.stringify(ld)} />
   </head>
   <body>
-    <slot />
-    <NextPlaceCta locale={locale} />
+    <ShellTopBar homeHref={homeHref} langHref={langHref} langLabel={langLabel} />
+    <nav class="tk-breadcrumb" aria-label="breadcrumb">
+      {breadcrumb.map((item, i) => (
+        <>
+          {i > 0 && <span class="tk-breadcrumb__sep" aria-hidden="true">/</span>}
+          {item.href
+            ? <a href={item.href}>{item.label}</a>
+            : <span aria-current="page">{item.label}</span>}
+        </>
+      ))}
+    </nav>
+    <div class="tk-shell-frame">
+      <VenueFrame brand={venue.slug} verified={directory.verified} next={next}>
+        <slot />
+      </VenueFrame>
+    </div>
+    <ShellFooter homeHref={homeHref} />
   </body>
 </html>
