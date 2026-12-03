@@ -1,0 +1,3 @@
+# Legacy flat URLs → hierarchical directory URL (Phase B)
+/paradosiaki-taverna-pantelis/*  /arkadia/vytina/paradosiaki-taverna-pantelis/:splat  301
+/paradosiaki-taverna-pantelis    /arkadia/vytina/paradosiaki-taverna-pantelis/  301

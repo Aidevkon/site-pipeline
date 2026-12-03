@@ -1,0 +1,21 @@
+# central directory redirects
+
+# --- paradosiaki-taverna-pantelis ---
+# Legacy flat URLs → hierarchical directory URL (Phase B)
+/paradosiaki-taverna-pantelis/*  /arkadia/vytina/paradosiaki-taverna-pantelis/:splat  301
+/paradosiaki-taverna-pantelis    /arkadia/vytina/paradosiaki-taverna-pantelis/  301
+
+# --- ipaliabytina ---
+# Legacy flat URLs → hierarchical directory URL (Phase B)
+/ipaliabytina/*  /arkadia/vytina/ipaliabytina/:splat  301
+/ipaliabytina    /arkadia/vytina/ipaliabytina/  301
+
+# --- paradosiaki-taverna-pantelis ---
+# Legacy flat URLs → hierarchical directory URL (Phase B)
+/paradosiaki-taverna-pantelis/*  /arkadia/vytina/paradosiaki-taverna-pantelis/:splat  301
+/paradosiaki-taverna-pantelis    /arkadia/vytina/paradosiaki-taverna-pantelis/  301
+
+# --- ipaliabytina ---
+# Legacy flat URLs → hierarchical directory URL (Phase B)
+/ipaliabytina/*  /arkadia/vytina/ipaliabytina/:splat  301
+/ipaliabytina    /arkadia/vytina/ipaliabytina/  301

@@ -52,7 +52,7 @@ const dishes = [
     </div>
   </section>
 
-  <section class="section container split">
+  <section class="section container split scroll-reveal">
     <div class="narrow">
       <p class="eyebrow">{t(locale, 'story.eyebrow')}</p>
       <h2>{t(locale, 'story.h2')}</h2>
@@ -62,12 +62,12 @@ const dishes = [
     <Image class="frame" src={storyPhoto} alt="Η φωτιά και το τζάκι της ταβέρνας" widths={[600,900]} sizes="(min-width: 800px) 50vw, 100vw" loading="lazy" />
   </section>
 
-  <section class="section container">
+  <section class="section container scroll-reveal">
     <p class="eyebrow">{t(locale, 'menu.eyebrow')}</p>
     <h2>{t(locale, 'home.dishes_h2')}</h2>
     <ul class="cards">
       {dishes.map((d, i) => (
-        <li class="card">
+        <li class="card float-block">
           <Image src={dishPhotos[i]} alt="" widths={[400,600]} sizes="(min-width: 800px) 30vw, 100vw" loading="lazy" />
           <h3>{label(d, locale)}</h3>
         </li>
@@ -76,7 +76,7 @@ const dishes = [
     <a class="btn btn-ghost" href="/menu">{t(locale, 'nav.menu')} →</a>
   </section>
 
-  <section class="quote-band">
+  <section class="quote-band scroll-reveal">
     <img src="/img/quote-band.jpg" alt="" aria-hidden="true" loading="lazy" onerror="this.remove()" />
     <blockquote class="container">{t(locale, 'home.quote')}</blockquote>
   </section>

@@ -1,0 +1,13 @@
+# Cloudflare Workers with Static Assets
+# Serves site-pipeline/dist-all/ as the directory site.
+# Deploy: npx wrangler deploy
+# Local:  npx wrangler dev
+
+name = "tinekanes-guide"
+compatibility_date = "2026-12-01"
+
+[assets]
+directory = "./dist-all"
+# SPA fallback off — this is a static directory with real paths.
+not_found_handling = "404-page"
+# _redirects in dist-all is honored automatically by Cloudflare Pages-style redirects.

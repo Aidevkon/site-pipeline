@@ -55,4 +55,4 @@ _archive/
 # venues/venue.schema.json.bak
 
 # Phase B: assembled directory deploy output
-dist-all/
+# dist-all/ is committed for Cloudflare Workers deploy
