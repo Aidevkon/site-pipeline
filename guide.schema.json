@@ -1,0 +1,153 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Editorial guide input contract",
+  "description": "Single source of truth for one editorial guide (cross-destination, per prefecture). Guides are written by us only. A guide references venues; a venue never embeds guide prose. Path: /[prefecture]/guides/[slug].",
+  "type": "object",
+  "required": ["slug", "prefecture", "prefectureLabel", "title", "description", "locale", "publishDate", "sections"],
+  "additionalProperties": false,
+  "properties": {
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$",
+      "description": "Folder-safe ASCII id, e.g. vytina-winter-guide. Third URL segment."
+    },
+    "prefecture": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$",
+      "description": "ASCII slug of the Greek prefecture, e.g. arkadia. First URL segment."
+    },
+    "prefectureLabel": {
+      "type": "string",
+      "description": "Display label, e.g. Αρκαδία."
+    },
+    "destinations": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+      "default": [],
+      "description": "Destination slugs this guide covers (cross-destination allowed). Data only, not a URL segment."
+    },
+    "title": {
+      "type": "string",
+      "maxLength": 70,
+      "description": "Primary (EL) H1 and <title> base. Keep under 70 chars for SERP."
+    },
+    "titleEn": { "type": "string", "maxLength": 70 },
+    "description": {
+      "type": "string",
+      "maxLength": 160,
+      "description": "Meta description, EL. Under 160 chars."
+    },
+    "descriptionEn": { "type": "string", "maxLength": 160 },
+    "locale": {
+      "type": "string",
+      "enum": ["el", "en"]
+    },
+    "secondLocale": {
+      "type": ["string", "null"],
+      "enum": ["en", "el", null]
+    },
+    "category": {
+      "type": "string",
+      "enum": ["food", "activities", "sightseeing", "accommodation"],
+      "description": "Primary editorial category; drives related content blocks. Data only, not a URL segment."
+    },
+    "seasonality": {
+      "type": "string",
+      "enum": ["winter", "summer", "both"],
+      "default": "both"
+    },
+    "publishDate": { "type": "string", "format": "date" },
+    "updatedDate":  { "type": "string", "format": "date" },
+    "author": {
+      "type": "object",
+      "required": ["name", "type"],
+      "properties": {
+        "name": { "type": "string" },
+        "type": { "type": "string", "enum": ["editorial", "venue_owner"] }
+      },
+      "default": { "name": "Tinekanes Guide", "type": "editorial" },
+      "description": "Only editorial. No owner-edited guides."
+    },
+    "hero": {
+      "type": "object",
+      "required": ["src", "alt", "credit"],
+      "properties": {
+        "src":    { "type": "string", "description": "Path under /images/guides/<slug>/ or an external URL with license." },
+        "alt":    { "type": "string" },
+        "credit": { "type": "string", "description": "Photographer + license. Required for external images." },
+        "license": { "type": "string", "enum": ["cc0", "cc-by", "pexels", "unsplash", "venue-owned", "commissioned"] }
+      }
+    },
+    "sections": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "heading", "body"],
+        "additionalProperties": false,
+        "properties": {
+          "id":      { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "heading": { "type": "string" },
+          "body":    { "type": "string", "description": "Markdown body for this section." },
+          "image":   {
+            "type": "object",
+            "properties": {
+              "src":   { "type": "string" },
+              "alt":   { "type": "string" },
+              "credit": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "faqs": {
+      "type": "array",
+      "default": [],
+      "items": {
+        "type": "object",
+        "required": ["q", "a"],
+        "additionalProperties": false,
+        "properties": {
+          "q": { "type": "string" },
+          "a": { "type": "string" }
+        }
+      },
+      "description": "Drives FAQPage JSON-LD. Minimum 4 items for SEO value."
+    },
+    "featuredVenues": {
+      "type": "array",
+      "default": [],
+      "items": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+      "description": "Venue slugs featured in this guide. The bidirectional link is resolved at build time from venues/*.json — never hand-maintained here."
+    },
+    "relatedGuides": {
+      "type": "array",
+      "default": [],
+      "items": { "type": "string", "pattern": "^[a-z0-9-]+$" }
+    },
+    "keywords": {
+      "type": "array",
+      "items": { "type": "string" },
+      "default": []
+    },
+    "sources": {
+      "type": "array",
+      "default": [],
+      "description": "URLs the guide relies on. Used for evidence labeling and to prevent unverifiable claims.",
+      "items": {
+        "type": "object",
+        "required": ["label", "url"],
+        "additionalProperties": false,
+        "properties": {
+          "label": { "type": "string" },
+          "url":   { "type": "string", "format": "uri" }
+        }
+      }
+    },
+    "_go": {
+      "type": "boolean",
+      "default": false,
+      "description": "Editorial gate. A guide is not built unless this is true and a declaration row is signed."
+    }
+  }
+}
