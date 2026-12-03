@@ -206,7 +206,7 @@ if (meta) {
   // /<prefecture>/<destination>/<slug>/ under the central directory host and
   // ship a _redirects file for the legacy flat URL.
   const expectedSegs = [meta.prefecture, meta.destination, meta.slug].filter(Boolean);
-  const CENTRAL_HOST = 'tinekanes-guide.pages.dev';
+  const CENTRAL_HOST = (process.env.SITE_URL || 'https://tinekanes-guide.pages.dev').replace(/^https?:\/\//,'').replace(/\/$/,'');
   if (expectedSegs.length === 3) {
     const expectedBase = `/${expectedSegs.join('/')}/`;
     const cfgPath = join(ROOT, 'astro.config.mjs');

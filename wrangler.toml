@@ -3,7 +3,7 @@
 # Deploy: npx wrangler deploy
 # Local:  npx wrangler dev
 
-name = "tinekanes-guide"
+name = "site-pipeline"
 compatibility_date = "2026-12-01"
 
 [assets]

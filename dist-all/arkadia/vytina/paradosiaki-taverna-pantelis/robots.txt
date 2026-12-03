@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://tinekanes-guide.pages.dev/arkadia/vytina/paradosiaki-taverna-pantelis/sitemap-index.xml
+Sitemap: https://site-pipeline.akntinidis.workers.dev/arkadia/vytina/paradosiaki-taverna-pantelis/sitemap-index.xml

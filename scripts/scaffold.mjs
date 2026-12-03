@@ -235,7 +235,7 @@ if (venue.palette) {
 // Central directory domain (Phase B). Every venue builds under one site with
 // a per-venue base path so its internal links resolve under
 // /<prefecture>/<destination>/<slug>/... on the shared directory deploy.
-const CENTRAL_SITE = 'https://tinekanes-guide.pages.dev';
+const CENTRAL_SITE = process.env.SITE_URL || 'https://site-pipeline.akntinidis.workers.dev';
 const urlSegments = [venue.prefecture, venue.destination, venue.slug].filter(Boolean);
 const basePath = urlSegments.length === 3 ? `/${urlSegments.join('/')}/` : '/';
 
