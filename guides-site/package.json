@@ -1,0 +1,12 @@
+{
+  "name": "tinekanes-guides",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "astro build"
+  },
+  "dependencies": {
+    "astro": "^5.14.1"
+  }
+}

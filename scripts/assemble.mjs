@@ -49,6 +49,35 @@ mkdirSync(target, { recursive: true });
 cpSync(distSrc, target, { recursive: true });
 console.log(`  assembled ${slug} -> dist-all/${prefecture}/${destination}/${slug}/`);
 
+// Phase 2b: editorial guides live under <prefecture>/guides/<slug>/.
+// out/__guides__/dist/guides/<slug>/  ->  dist-all/<prefecture>/guides/<slug>/*
+const guideOut = join(PIPE, 'out', '__guides__', 'dist');
+const guideIndex = join(guideOut, 'guides');
+const guidesData = join(PIPE, 'guides');
+if (existsSync(guideIndex) && existsSync(guidesData)) {
+  const guideFiles = readdirSync(guidesData).filter((f) => f.endsWith('.json'));
+  for (const gf of guideFiles) {
+    let g;
+    try { g = JSON.parse(readFileSync(join(guidesData, gf), 'utf8')); } catch { continue; }
+    if (!g._go || !g.slug || !g.prefecture) continue;
+    const src = join(guideIndex, g.slug);
+    if (!existsSync(src)) continue;
+    const dst = join(distAll, g.prefecture, 'guides', g.slug);
+    mkdirSync(dst, { recursive: true });
+    cpSync(src, dst, { recursive: true });
+    console.log(`  assembled guide ${g.slug} -> dist-all/${g.prefecture}/guides/${g.slug}/`);
+  }
+  // Copy shared _astro assets for guides (CSS, etc.)
+  const guideAssets = join(guideOut, '_astro');
+  if (existsSync(guideAssets)) {
+    // Merge into a per-prefecture _astro dir to avoid collision with venue assets
+    const guideAstroDest = join(distAll, 'arkadia', '_astro');
+    mkdirSync(guideAstroDest, { recursive: true });
+    cpSync(guideAssets, guideAstroDest, { recursive: true });
+    console.log(`  copied guide _astro assets`);
+  }
+}
+
 // Rebuild dist-all/_redirects from scratch by reading the _redirects of every
 // venue in out/. Reading from out/ (not target/) keeps the source of truth in
 // the venue's own public/ file, and prevents duplicates from repeated builds.
