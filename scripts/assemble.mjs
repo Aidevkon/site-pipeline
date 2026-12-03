@@ -4,15 +4,18 @@
  *
  *   out/<slug>/dist/*  ->  dist-all/<prefecture>/<destination>/<slug>/*
  *
- * Cloudflare Pages serves dist-all/ as one site, so every venue lives under
- * the same central domain at its hierarchical path. The Astro base path set
- * by the scaffold already points every internal link there; this script only
- * places the files and merges the legacy-redirect table.
+ * Cloudflare Workers serves dist-all/ as static assets, so every venue lives
+ * under the same central domain at its hierarchical path. The Astro base path
+ * set by the scaffold already points every internal link there.
+ *
+ * _redirects is rebuilt from scratch on every run from all venues that have
+ * a built dist/_redirects. This prevents duplicate-rule failures when the
+ * pipeline is re-run (Cloudflare Workers rejects duplicate paths).
  *
  * Usage:
  *   node scripts/assemble.mjs venues/<slug>.json
  */
-import { readFileSync, existsSync, mkdirSync, cpSync, writeFileSync } from 'node:fs';
+import { readFileSync, existsSync, mkdirSync, cpSync, writeFileSync, readdirSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -46,15 +49,23 @@ mkdirSync(target, { recursive: true });
 cpSync(distSrc, target, { recursive: true });
 console.log(`  assembled ${slug} -> dist-all/${prefecture}/${destination}/${slug}/`);
 
-// The venue's own _redirects already exists in public/, but Cloudflare Pages
-// reads a single _redirects at the deploy root. Merge every venue's lines
-// into dist-all/_redirects so the deploy is self-contained.
-const allRedirectsPath = join(distAll, '_redirects');
-const ownRedirects = join(target, '_redirects');
-if (existsSync(ownRedirects)) {
-  const block = `\n# --- ${slug} ---\n` + readFileSync(ownRedirects, 'utf8').trim() + '\n';
-  writeFileSync(allRedirectsPath, (existsSync(allRedirectsPath) ? readFileSync(allRedirectsPath, 'utf8') : '# central directory redirects\n') + block);
-  console.log(`  merged _redirects (${prefecture}/${destination}/${slug})`);
+// Rebuild dist-all/_redirects from scratch by reading the _redirects of every
+// venue in out/. Reading from out/ (not target/) keeps the source of truth in
+// the venue's own public/ file, and prevents duplicates from repeated builds.
+const redirectHeader = '# central directory redirects — rebuilt from each venue\'s public/_redirects\n';
+const blocks = [redirectHeader];
+const outDir = join(PIPE, 'out');
+let contributed = 0;
+for (const entry of readdirSync(outDir, { withFileTypes: true })) {
+  if (!entry.isDirectory()) continue;
+  const rPath = join(outDir, entry.name, 'dist', '_redirects');
+  if (!existsSync(rPath)) continue;
+  const body = readFileSync(rPath, 'utf8').trim();
+  if (!body) continue;
+  blocks.push(`\n# --- ${entry.name} ---\n${body}\n`);
+  contributed++;
 }
+writeFileSync(join(distAll, '_redirects'), blocks.join(''));
+console.log(`  _redirects rebuilt (${contributed} venue${contributed === 1 ? '' : 's'})`);
 
 console.log('assemble: OK');
