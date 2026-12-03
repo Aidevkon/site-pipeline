@@ -1,7 +1,5 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
 import { t } from '../i18n/config';
 import { concepts, label, children } from '../data/taxonomy';
 const locale = 'el' as const;
@@ -12,7 +10,7 @@ const dishesIn = (id: string) => Object.entries(concepts).filter(([, c]) => c.br
 const sections = children('menu').filter((id) => dishesIn(id).length > 0);
 ---
 <Layout locale={locale} title={t(locale, 'nav.menu')}>
-  <Header locale={locale} />
+  
   <main class="container section">
     <p class="eyebrow">{t(locale, 'menu.eyebrow')}</p>
     <h1>{t(locale, 'nav.menu')}</h1>
@@ -36,7 +34,7 @@ const sections = children('menu').filter((id) => dishesIn(id).length > 0);
       <p>{t(locale, 'menu.price_note')}</p>
     </aside>
   </main>
-  <Footer locale={locale} />
+  
 </Layout>
 <style>
 .group{margin-block:var(--sp-7); border-block-start:1px solid var(--rule); padding-block-start:var(--sp-5)}
