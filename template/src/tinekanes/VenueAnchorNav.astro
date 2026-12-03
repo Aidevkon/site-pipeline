@@ -1,0 +1,28 @@
+---
+/**
+ * VenueAnchorNav — in-page links that appear ONLY on verified venue pages
+ * (see AGENTS.md §Verified badge). Unverified listings rely on the
+ * Next Place CTA and do not expose internal anchors — visitors are meant
+ * to keep exploring instead of learning the sub-page structure.
+ *
+ * The links use the venue's own accent (--tk-sign) so they blend with the
+ * branded skin below the top bar. Nothing here is hardcoded to a specific
+ * venue; callers pass whatever content IDs exist.
+ */
+interface Props {
+  /** Content section IDs that are guaranteed to exist on the page. */
+  sections?: Array<{ id: string; label: string }>;
+}
+const {
+  sections = [
+    { id: 'menu',    label: 'Μενού' },
+    { id: 'story',   label: 'Η Ιστορία' },
+    { id: 'visit',   label: 'Πληροφορίες' },
+  ],
+} = Astro.props;
+---
+<nav class="tk-venue__nav" aria-label="in-page (verified partner)">
+  {sections.map((s) => (
+    <a href={`#${s.id}`}>{s.label}</a>
+  ))}
+</nav>

@@ -1,0 +1,31 @@
+---
+/**
+ * ShellFooter — always-present editorial footer for every Tinekanes page.
+ *
+ * Shows the brand mark, the one-line tagline, and a credit line. Shell-only
+ * links (about, editorial policy, contact) can be added later via props; the
+ * footer is intentionally quiet now.
+ */
+interface Props {
+  /** Language-aware home href (`/` or `/en/`). */
+  homeHref?: string;
+  /** Tagline text; defaults to the el microcopy value. */
+  tagline?: string;
+  /** Small right-side credit line; defaults to the © line. */
+  credit?: string;
+}
+const {
+  homeHref = '/',
+  tagline = 'Ο οδηγός για όσα αξίζει να δεις, να φας, να θυμάσαι στην ελληνική ύπαιθρο.',
+  credit = '© 2026 · Nastazio · Editorial shell — venue pages retain their own palette',
+} = Astro.props;
+---
+<footer class="tk-footer" role="contentinfo">
+  <div class="tk-footer__inner">
+    <div>
+      <strong><a href={homeHref} style="color:inherit;text-decoration:none">Tinekanes Guide</a></strong>
+      <p style="margin:var(--tk-sp-2) 0 0;max-width:48ch">{tagline}</p>
+    </div>
+    <p style="margin:0">{credit}</p>
+  </div>
+</footer>

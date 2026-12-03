@@ -1,0 +1,81 @@
+/* ============================================================================
+   TINEKANES SHELL — tokens.css
+   ============================================================================
+   Canonical CSS contract for the Tinekanes editorial shell.
+
+   Layers (in order):
+     1. tokens       — this file. --tk-* canonical names, no hardcoded colours
+     2. base         — reset, body default, typography base
+     3. shell        — top bar, breadcrumb, footer, shell components
+     4. venue        — venue overrides via [data-brand="<slug>"]
+
+   Consumers must import this file BEFORE global.css / shell.css / venue
+   overrides so that the cascade resolves predictably.
+
+   Venue overrides define [data-brand="<slug>"] blocks that REPLACE these
+   values with the venue's own palette, typography and era. Shell components
+   must ask for semantic tokens (--tk-*), never --c-* or --bg-page.
+   ============================================================================ */
+
+@layer tokens, base, shell, venue;
+
+@layer tokens {
+  :root {
+    /* ---- surfaces & ink (shell default = Swiss Editorial) ---- */
+    --tk-surface:   #F8F8F6;
+    --tk-surface-2: #FFFFFF;
+    --tk-border:    #E4E4E0;
+    --tk-ink:       #121212;
+    --tk-muted:     #666660;
+    --tk-sign:      #D92B2B;
+    --tk-sign-ink:  #FFFFFF;
+
+    /* ---- type families (Greel-verified) ---- */
+    --tk-font-display: "Sofia Sans Extra Condensed", "Arial Narrow", Impact, sans-serif;
+    --tk-font-body:    "Manrope", "Noto Sans", system-ui, -apple-system, sans-serif;
+    --tk-font-mono:    "JetBrains Mono", "SFMono-Regular", Menlo, monospace;
+
+    /* ---- type scale (fluid, 8 steps, base 16px) ---- */
+    --tk-fs-100: .75rem;
+    --tk-fs-200: .8125rem;
+    --tk-fs-300: .9375rem;
+    --tk-fs-400: clamp(1rem, .95rem + .18vw, 1.125rem);
+    --tk-fs-500: clamp(1.25rem, 1.15rem + .4vw, 1.5rem);
+    --tk-fs-600: clamp(1.75rem, 1.45rem + 1.2vw, 2.5rem);
+    --tk-fs-700: clamp(2.5rem, 1.8rem + 2.6vw, 4.5rem);
+    --tk-fs-800: clamp(3.5rem, 2.2rem + 4.4vw, 6rem);
+
+    /* ---- line heights & letter-spacing ---- */
+    --tk-lh-tight: 1.08;
+    --tk-lh-snug:  1.28;
+    --tk-lh-body:  1.65;
+    --tk-ls-display: -0.02em;
+    --tk-ls-eyebrow:  0.18em;
+
+    /* ---- spacing ---- */
+    --tk-sp-1: .25rem;
+    --tk-sp-2: .5rem;
+    --tk-sp-3: .75rem;
+    --tk-sp-4: 1rem;
+    --tk-sp-5: 1.5rem;
+    --tk-sp-6: 2rem;
+    --tk-sp-7: 3rem;
+    --tk-sp-8: 4rem;
+    --tk-sp-9: 6rem;
+
+    /* ---- container / radius ---- */
+    --tk-container: 1180px;
+    --tk-container-narrow: 68ch;
+    --tk-gutter: clamp(1rem, 2vw, 2rem);
+    --tk-radius-sm: 2px;
+    --tk-radius-md: 4px;
+
+    /* ---- motion ---- */
+    --tk-dur-fast: 120ms;
+    --tk-dur-base: 220ms;
+    --tk-ease-out: cubic-bezier(.22, .61, .36, 1);
+
+    /* ---- aliases for shell width tuning ---- */
+    --tk-shell-topbar-h: 44px;
+  }
+}

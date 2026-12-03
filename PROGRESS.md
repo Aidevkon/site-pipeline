@@ -1,47 +1,73 @@
 # Progress
 
-Source of truth for where the pipeline work stands. Update at every milestone.
+Source of truth for where the pipeline work stands. Update at every milestone, in the same commit that delivered the milestone.
+
+**Governance:** `STRATEGY.md` (product thesis) + `ADR-001-frame-skin.md` (architecture). If either disagrees with this file, they win — this file records *where we are*, they record *what we are*.
 
 ## Current phase
 
-**Phase 5 — Cloudflare Pages deploy.** GitHub repo is live (private). Needs Cloudflare Pages project linked to the repo.
+**Phase E — shell data wiring + verified-state exercise.**
+
+The Frame + Skin split is live (ADR-001). The shell package exists, both venues scaffold and build, and the directory is deployed at `site-pipeline.akntinidis.workers.dev`. What is **not yet done**:
+
+1. `data-brand` currently has no observable effect — venue components read `--bg-page` etc. directly. Forward-compat aliasing (`[data-brand] { --tk-surface: var(--bg-page); ... }`) is deferred until a shell component must live inside a venue frame.
+2. No venue is `verified: true`, so the anchor-nav branch of `VenueAnchorNav` is untested in production.
+3. Cloudflare auto-deploy is wired to `master`, but the last local commits are not pushed.
 
 ## Done
 
-| Phase | Outcome |
-|---|---|
-| 0 | Research — Vytina + Pantelis avatars, competitor sets, seasonality split |
-| 1 | Design — measured palettes, tokens, bilingual microcopy (53 keys each) |
-| 2 | Pipeline — 2 venues passing 36 pass / 0 fail / 1 warn |
-| 2b | Repo bootstrap — AGENTS.md, .gitignore, git init, private baseline `4536603` (68 files, 3.0 MB) |
-| 3 | **Wireframe gate live** — `exit 5` in `readiness.mjs` + SHA-256 fingerprint; editing the wireframe invalidates the approval (proven: approve→0, edit→5, re-approve→0). `flow.md` (Mermaid sitemap + booking path) written for both venues. `wireframes.md` written for Pantelis (full 9-section spec). |
-| 4 | **GitHub push live** — private repo at `https://github.com/Aidevkon/site-pipeline`, branch `master`, commits `4536603`, `a78d8e1`, `eea4453`. Auth via `gh` device flow (plus `gh auth setup-git` to wire git credential helper — not automatic). |
-| 4b | **Template import-order fix** (`4d3ebb2`) — Astro/esbuild rejects imports that appear after code; the R-020 dish-glob block had pushed `import Layout/Header/Footer` below `const` statements. Fixed by moving all imports above the glob. Pantelis rebuild passes 37/0/1. |",
+| Phase | Outcome | Commit(s) |
+|---|---|---|
+| 0 | Research — Vytina + Pantelis avatars, competitor sets, seasonality split | — |
+| 1 | Design — measured palettes, tokens, bilingual microcopy (53 keys each) | — |
+| 2 | Pipeline — 2 venues passing 36 pass / 0 fail / 1 warn | — |
+| 2b | Repo bootstrap — AGENTS.md, .gitignore, git init, private baseline (68 files, 3.0 MB) | `4536603` |
+| 3 | **Wireframe gate live** — `exit 5` in `readiness.mjs` + SHA-256 fingerprint; editing the wireframe invalidates the approval (proven: approve→0, edit→5, re-approve→0). `flow.md` (Mermaid sitemap + booking path) written for both venues. | `eea4453` |
+| 4 | **GitHub push live** — private repo `Aidevkon/site-pipeline`, branch `master`. Auth via `gh` device flow + `gh auth setup-git`. | `a78d8e1`, `eea4453` |
+| 4b | **Template import-order fix** — Astro/esbuild rejects imports after code; moved imports above the R-020 dish glob. Pantelis rebuild 37/0/1. | `4d3ebb2` |
+| A | **Directory schema + business rules** — `venue.schema.json` adds `prefecture`, `destination`, `category`, `verified`, `reviews`, `refresh_policy`, `directory`, `verified_meta`. AGENTS.md gains the lifecycle rule. Audit gates A-033/A-034/A-035 + W-002/W-003. | `11ddc29` |
+| C | **Directory components** — verified badge, reviews bar, next-place CTA, nav toggle, i18n keys, scaffold/audit updates. Vytina fixes. | `86314a5` |
+| B | **Hierarchical routing** — per-venue base path `/<prefecture>/<destination>/<slug>/`, `_redirects` 301s, `assemble.mjs` merges to `dist-all/`, zero-JS scroll-reveal / float-block CSS FX. | `71a4550` |
+| B | **Workers Static Assets** — `wrangler.toml` `[assets] directory = "./dist-all"`; committed `dist-all/`. | `ea5ab2a` |
+| B | **`_redirects` idempotency** — `assemble.mjs` rebuilt from scratch; duplicate-rule deploy error 100324 resolved. | `1f7c324` |
+| B | **Env-driven `SITE_URL`** — scaffold+audit read from env; wrangler name aligned; both venues rebuilt (44/0). | `881f378` |
+| 2 | **Editorial guides** — `guide.schema.json` + `guides-site/` Astro project + first Vytina guide (`/arkadia/guides/vytina-where-to-stay-and-eat`). | `fdecd32`, `64e8260` |
+| D | **Tinekanes Guide directory shell** — `/`, `/arkadia/`, `/arkadia/vytina/` built from `directory.json`, Swiss Editorial, zero empty states. | `a8499c0` |
+| D | **Modern Swiss Editorial redesign** — `--tk-*` tokens, `@layer`, condensed type scale, red NO. 01 badges, warm-parchment boundary. | `665edd0` |
+| D | **Adopt `ADR-001`** — `tinekanes-shell/` package created (tokens.css, shell.css, ShellTopBar, ShellFooter, VenueFrame, VenueAnchorNav). `Layout.astro` wraps venue content in ShellTopBar + breadcrumb + VenueFrame + ShellFooter. **Every venue page + every directory page now renders the same Frame.** | `d8b3521`, `1685be0`, `bd874c1` |
+| D | **CSS surfaces fix (Playwright-mediated)** — root cause: `body` carried venue `--bg-page` and shell regions were transparent → white topbar over dark body, footer failed contrast. Fixed with the **two-surface rule**: `body = --tk-surface`, `.tk-venue = --bg-page`, breadcrumb + footer have explicit shell backgrounds. Verified 17.62 / 5.43 / 12.76 contrast on both venues. | `2ddadaf` |
+| D | **Strategy & ADR alignment** — `STRATEGY.md` (product thesis, positioning, 7 principles, business model, metrics, open questions) + `ADR-001-frame-skin.md` (context, decision, consequences, alternatives, verification checklist). | pending |
 
 ## Next (in order)
 
-1. **Cloudflare Pages deploy:** replaces the 403-prone quick tunnel with a permanent URL. Needs: Cloudflare API token + Account ID, or GitHub integration in the Cloudflare dashboard.
-2. **Vytina wireframe approval:** the Vytina venue has a wireframe but no `wireframe-approved.json` yet. Needs `--approve-wireframe` before its next build.
-3. **Repo visibility:** stays private until the pipeline is functional; going public only after a manual PII audit + split of `venues/*.json` if needed.",
+1. **Push `STRATEGY.md` + `ADR-001` + this file** to `origin/master`. Cloudflare Workers auto-redeploy will fire on push; verify all key pages 200 after 1–2 min.
+2. **`data-brand` forward-compat aliasing** — decide whether to add `[data-brand]` token overrides now or defer (ADR-001 §2 open). Low risk, ~5 min.
+3. **Exercise `verified: true`** — flip one venue temporarily, verify anchor nav renders and next-place CTA disappears, then revert. The anchor-nav branch has never run in production.
+4. **404 root `/` on the deployed Workers URL** — Phase D added `/` to `dist-all/`, but the deployed URL still served 404 as of the last check. Confirm whether the push above resolves it; if not, investigate the Workers `not_found_handling`.
+5. **Vytina wireframe approval** — venue has a wireframe but no `wireframe-approved.json`. Needs `--approve-wireframe` before its next build.
 
 ## Open questions
 
 - **Repo visibility:** stays private until the pipeline is functional. Going public requires:
   - PII audit of `venues/*.json` (phone, email, place_id are business contact data).
   - Decision: split venue data into a private submodule, or scrub contacts before publish.
+  - Documented photo licensing for every `venues/<slug>/photos/`.
 - **Pantelis — hero dishes:** 3 proposed (Κόκκορας, Γιουβετσάκι, Μπιφτέκια). Owner has not confirmed.
 - **Pantelis — menu prices:** unknown. `price_range` is published (€15–25); per-dish prices are not.
+- **`tinekanes-shell` becoming an npm package:** deferred to ADR-002. Today it is copied files; the copy is the contract.
 
 ## Last session
 
-**2026-12-03 02:14 EET** — wrote `PROGRESS.md`, committed private baseline `4536603`.
-Next action: wireframe gate.
+**2026-12-04 01:20 EET** — wrote `STRATEGY.md` + `ADR-001-frame-skin.md`, applied owner diffs to the strategy (handpicked destinations, hidden gems, themed-tribute exceptions, traveler instead of weekend traveler), patched the DOX. Preparing commit `feat(pipeline): adopt Frame+Skin ADR and product strategy`.
 
 ## Friction log (per promptinclude rule)
 
-| Friction | Cost | Proposed fix |
-|---|---|---|
-| Cloudflare quick tunnels 403 after 4+ creations | 15+ min per preview cycle | Cloudflare Pages once repo is on GitHub |
-| `astro: not found` after every scaffold (node_modules wiped) | ~30 s per run | Cache `node_modules` in `out/<slug>/` across scaffolds |
-| Beatanalytics Apify actor ignores `photoCategories` | cannot isolate menu photos | Accept — menu photo does not exist (verified 744 + 21 photos + OCR) |
-| Browser extractor escapes `+` and `-` in content | false-positive bugs (R-018) | Verify against `dist/*.html` bytes, not browser output |
+| Friction | Cost | Proposed fix | Status |
+|---|---|---|---|
+| PROGRESS.md went ~20 commits stale | Hours of context re-derivation per new session | **R1** — commit must update PROGRESS.md in the same commit | adopted 2026-12-04 |
+| `npx astro build` silently pulled `astro@7.4.14` when scaffold wiped `node_modules` | 30 min of silent-failure hunting | `scaffold.mjs` now runs `npm install` in `template/` if `node_modules` is missing | done |
+| Cloudflare quick tunnels 403 after 4+ creations | 15+ min per preview cycle | Cloudflare Workers deploy (live) | done |
+| `astro: not found` after every scaffold | ~30 s per run | Cache `node_modules` in `out/<slug>/` across scaffolds | open |
+| Beatanalytics Apify actor ignores `photoCategories` | cannot isolate menu photos | Accept — menu photo does not exist (verified 744 + 21 photos + OCR) | accepted |
+| Browser extractor escapes `+` and `-` in content | false-positive bugs (R-018) | Verify against `dist/*.html` bytes, not browser output | accepted |
+| `data-brand` has no observable effect today | silent unskinned pages if `:root` defaults change | Forward-compat aliasing or audit `data-brand` presence | open |

@@ -1,7 +1,9 @@
 ---
 import '../styles/global.css';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
+import '../tinekanes/tokens.css';
+import '../tinekanes/shell.css';
+import ShellTopBar from '../tinekanes/ShellTopBar.astro';
+import ShellFooter from '../tinekanes/ShellFooter.astro';
 
 interface Props {
   title: string;
@@ -34,10 +36,20 @@ const canonical = `${site}${canonicalPath ?? Astro.url.pathname}`;
     <meta name="theme-color" content="#F8F8F6" />
   </head>
   <body>
-    <Header />
+    <ShellTopBar homeHref="/" langHref="/" langLabel="EN" />
+    {breadcrumb.length > 0 && (
+      <nav class="tk-breadcrumb" aria-label="Breadcrumb">
+        {breadcrumb.map((b, i) => (
+          <>
+            {i > 0 && <span class="tk-breadcrumb__sep">/</span>}
+            {b.href ? <a href={b.href}>{b.label}</a> : <span>{b.label}</span>}
+          </>
+        ))}
+      </nav>
+    )}
     <main>
       <slot />
     </main>
-    <Footer breadcrumb={breadcrumb} />
+    <ShellFooter />
   </body>
 </html>
