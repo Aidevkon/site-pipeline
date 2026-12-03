@@ -123,6 +123,20 @@ if (existsSync(out)) {
   }
   rmSync(out, { recursive: true, force: true });
 }
+// Ensure the template's dependency tree exists before copying it; without
+// node_modules a later `npx astro build` would fetch the latest astro (which
+// may require a newer Node than the container has) and fail unpredictably.
+const templateNM = join(TEMPLATE, 'node_modules');
+if (!existsSync(templateNM)) {
+  console.log('  template/node_modules missing — running npm install (one-time)…');
+  const { spawnSync } = await import('node:child_process');
+  const r = spawnSync('npm', ['install'], { cwd: TEMPLATE, stdio: 'inherit' });
+  if (r.status !== 0) {
+    console.error('npm install in template/ failed; install it manually once.');
+    process.exit(1);
+  }
+}
+
 mkdirSync(out, { recursive: true });
 cpSync(TEMPLATE, out, { recursive: true });
 
