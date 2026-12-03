@@ -49,6 +49,36 @@ mkdirSync(target, { recursive: true });
 cpSync(distSrc, target, { recursive: true });
 console.log(`  assembled ${slug} -> dist-all/${prefecture}/${destination}/${slug}/`);
 
+// Phase 2c: directory pages (/ , /<prefecture>/ , /<prefecture>/<destination>/).
+// out/__directory__/dist/  ->  dist-all/  (index.html, arkadia/, _astro/)
+const dirOut = join(PIPE, 'out', '__directory__', 'dist');
+if (existsSync(dirOut)) {
+  // Merge the top-level index.html (root)
+  const rootIndex = join(dirOut, 'index.html');
+  if (existsSync(rootIndex)) {
+    cpSync(rootIndex, join(distAll, 'index.html'));
+    console.log(`  assembled directory homepage -> dist-all/index.html`);
+  }
+  // Copy prefecture/destination subdirectories
+  for (const entry of readdirSync(dirOut, { withFileTypes: true })) {
+    if (!entry.isDirectory()) continue;
+    if (entry.name === '_astro') continue; // handled below
+    const src = join(dirOut, entry.name);
+    const dst = join(distAll, entry.name);
+    if (!existsSync(dst)) mkdirSync(dst, { recursive: true });
+    cpSync(src, dst, { recursive: true });
+    console.log(`  assembled directory /${entry.name}/`);
+  }
+  // Merge directory _astro assets (namespaced to avoid clobbering venue CSS)
+  const dirAstro = join(dirOut, '_astro');
+  if (existsSync(dirAstro)) {
+    const dst = join(distAll, '_astro');
+    mkdirSync(dst, { recursive: true });
+    cpSync(dirAstro, dst, { recursive: true });
+    console.log(`  merged directory _astro assets`);
+  }
+}
+
 // Phase 2b: editorial guides live under <prefecture>/guides/<slug>/.
 // out/__guides__/dist/guides/<slug>/  ->  dist-all/<prefecture>/guides/<slug>/*
 const guideOut = join(PIPE, 'out', '__guides__', 'dist');

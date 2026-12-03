@@ -1,0 +1,26 @@
+---
+interface Prefecture {
+  slug: string;
+  label: string;
+  venues: number;
+}
+interface Props {
+  prefectures: Prefecture[];
+}
+const { prefectures } = Astro.props;
+const single = prefectures && prefectures.length === 1 ? prefectures[0] : null;
+const singleLabel = single
+  ? `${single.label} — ${single.venues} ${single.venues === 1 ? 'καταχώριση' : 'καταχωρίσεις'}`
+  : '';
+---
+{prefectures && prefectures.length > 1 && (
+  <a href="/prefectures/" class="tk-picker" aria-label="Επιλογέας νομού">
+    <span>Επίλεξε νομό ή τόπο</span>
+    <span class="tk-picker__arrow" aria-hidden="true">›</span>
+  </a>
+)}
+{single && (
+  <div class="tk-picker" style="cursor: default; border-color: var(--tk-sand-dk);">
+    <span>{singleLabel}</span>
+  </div>
+)}

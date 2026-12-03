@@ -1,0 +1,18 @@
+---
+interface Props {
+  issue: string;
+  kicker?: string;
+  title: string;
+  deck?: string;
+  meta?: string;
+}
+const { issue, kicker, title, deck, meta } = Astro.props;
+---
+<section class="tk-cover">
+  <div class="tk-container">
+    <div class="tk-cover__kicker">{issue}{kicker ? ' · ' + kicker : ''}</div>
+    <h1 class="tk-cover__title">{title}</h1>
+    {deck && <p class="tk-cover__deck">{deck}</p>}
+    {meta && <div class="tk-cover__meta">{meta}</div>}
+  </div>
+</section>

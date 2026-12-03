@@ -1,0 +1,35 @@
+---
+interface Card {
+  kicker?: string;
+  title: string;
+  desc?: string;
+  href: string;
+}
+interface Props {
+  title: string;
+  moreHref?: string;
+  moreLabel?: string;
+  cards: Card[];
+}
+const { title, moreHref, moreLabel = 'Δες όλα →', cards } = Astro.props;
+const sectionId = 'carousel-' + title.replace(/\s+/g, '-').toLowerCase();
+---
+{cards && cards.length > 0 && (
+  <section class="tk-carousel" aria-labelledby={sectionId}>
+    <div class="tk-carousel__head">
+      <h2 id={sectionId}>{title}</h2>
+      {moreHref && <a href={moreHref} class="tk-carousel__more">{moreLabel}</a>}
+    </div>
+    <div class="tk-carousel__track">
+      {cards.map((card) => (
+        <a href={card.href} class="tk-card">
+          <div class="tk-card__body">
+            {card.kicker && <div class="tk-card__kicker">{card.kicker}</div>}
+            <div class="tk-card__title">{card.title}</div>
+            {card.desc && <div class="tk-card__desc">{card.desc}</div>}
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+)}

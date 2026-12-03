@@ -1,0 +1,69 @@
+{
+  "venues": [
+    {
+      "slug": "ipaliabytina",
+      "name": "Η Παλιά Βυτίνα",
+      "destination": "vytina",
+      "destinationLabel": "Βυτίνα",
+      "prefecture": "arkadia",
+      "prefectureLabel": "Αρκαδία",
+      "category": "food",
+      "categoryLabel": "Φαγητό",
+      "shortDescription": "",
+      "url": "/arkadia/vytina/ipaliabytina/"
+    }
+  ],
+  "guides": [
+    {
+      "slug": "vytina-where-to-stay-and-eat",
+      "title": "Βυτίνα, Αρκαδία: οδηγός για διαμονή, φαγητό και μονοπάτια",
+      "description": "Πού να μείνεις, πού να φας και πώς να περπατήσεις τη Βυτίνα στο Μαίναλο. Ένας πρακτικός οδηγός με αληθινά ονόματα και εποχές.",
+      "prefecture": "arkadia",
+      "prefectureLabel": "Αρκαδία",
+      "destinations": [
+        "vytina",
+        "elati",
+        "dimitsana"
+      ],
+      "destinationLabels": [
+        "Βυτίνα",
+        "Elati",
+        "Δημητσάνα"
+      ],
+      "publishDate": "2026-12-03",
+      "url": "/arkadia/guides/vytina-where-to-stay-and-eat/"
+    }
+  ],
+  "prefectures": [
+    {
+      "slug": "arkadia",
+      "label": "Αρκαδία",
+      "venueCount": 1,
+      "destinationCount": 1,
+      "venues": [
+        {
+          "slug": "ipaliabytina",
+          "name": "Η Παλιά Βυτίνα",
+          "destination": "vytina",
+          "destinationLabel": "Βυτίνα",
+          "prefecture": "arkadia",
+          "prefectureLabel": "Αρκαδία",
+          "category": "food",
+          "categoryLabel": "Φαγητό",
+          "shortDescription": "",
+          "url": "/arkadia/vytina/ipaliabytina/"
+        }
+      ],
+      "destinations": [
+        {
+          "slug": "vytina",
+          "label": "Βυτίνα",
+          "venueCount": 1
+        }
+      ]
+    }
+  ],
+  "generatedAt": "2026-12-03T19:12:34.615Z",
+  "totalVenues": 1,
+  "totalGuides": 1
+}

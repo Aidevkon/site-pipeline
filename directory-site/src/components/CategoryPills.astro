@@ -1,0 +1,25 @@
+---
+interface Category {
+  id: string;
+  label: string;
+  href: string;
+  active?: boolean;
+}
+interface Props {
+  categories: Category[];
+}
+const { categories } = Astro.props;
+// Renders nothing if no category has any venue
+if (!categories || categories.length === 0) {
+  // Astro: return nothing — no empty state
+}
+---
+{categories && categories.length > 0 && (
+  <nav class="tk-pills" aria-label="Κατηγορίες">
+    {categories.map((c) => (
+      <a href={c.href} class:list={['tk-pill', { 'tk-pill--active': c.active }]}>
+        {c.label}
+      </a>
+    ))}
+  </nav>
+)}

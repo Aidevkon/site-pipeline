@@ -1,0 +1,59 @@
+---
+import ShellLayout from '../../layouts/ShellLayout.astro';
+import data from '../../data/directory.json';
+
+export async function getStaticPaths() {
+  return (data as any).prefectures.map((p: any) => ({
+    params: { prefecture: p.slug },
+    props: { prefecture: p },
+  }));
+}
+
+const { prefecture } = Astro.props as any;
+const venues = prefecture.venues;
+---
+<ShellLayout
+  title={`${prefecture.label} — Tinekanes Guide`}
+  description={`${prefecture.venueCount} στάσεις στη ${prefecture.label}.`}
+  breadcrumb={[{ label: prefecture.label }]}
+  canonicalPath={`/${prefecture.slug}/`}
+>
+  <section class="tk-cover">
+    <div class="tk-container">
+      <div class="tk-cover__kicker">Νομός</div>
+      <h1 class="tk-cover__title">{prefecture.label}</h1>
+      <div class="tk-cover__meta">
+        {prefecture.venueCount} {prefecture.venueCount === 1 ? 'στάση' : 'στάσεις'} · {prefecture.destinationCount} {prefecture.destinationCount === 1 ? 'τόπος' : 'τόποι'}
+      </div>
+    </div>
+  </section>
+
+  <div class="tk-container" style="padding-block: var(--tk-sp-6);">
+    <h2>Προορισμοί</h2>
+    <ul class="tk-list">
+      {prefecture.destinations.map((d: any) => (
+        <li>
+          <a href={`/${prefecture.slug}/${d.slug}/`}>
+            {d.label}
+            <span class="tk-list__meta">{d.venueCount} {d.venueCount === 1 ? 'στάση' : 'στάσεις'}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <h2 style="margin-top: var(--tk-sp-7);">Όλες οι στάσεις</h2>
+    <ul class="tk-list">
+      {venues.map((v: any) => (
+        <li>
+          <a href={v.url}>
+            {v.name}
+            <span class="tk-list__meta">
+              {v.destinationLabel} · {v.categoryLabel}
+              {v.rating ? ` · ${v.rating}★` : ''}
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</ShellLayout>

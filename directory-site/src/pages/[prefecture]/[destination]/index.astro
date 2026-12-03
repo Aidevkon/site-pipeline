@@ -1,0 +1,52 @@
+---
+import ShellLayout from '../../../layouts/ShellLayout.astro';
+import MagazineCover from '../../../components/MagazineCover.astro';
+import CardCarousel from '../../../components/CardCarousel.astro';
+import data from '../../../data/directory.json';
+
+export async function getStaticPaths() {
+  const paths: { params: { prefecture: string; destination: string }; props: any }[] = [];
+  for (const p of (data as any).prefectures) {
+    for (const d of p.destinations) {
+      const venues = p.venues.filter((v: any) => v.destination === d.slug);
+      paths.push({
+        params: { prefecture: p.slug, destination: d.slug },
+        props: { prefecture: p, destination: d, venues },
+      });
+    }
+  }
+  return paths;
+}
+
+const { prefecture, destination, venues } = Astro.props as any;
+
+const venueCards = venues.map((v: any) => ({
+  kicker: v.categoryLabel,
+  title: v.name,
+  desc: v.rating ? `${v.rating}★ · ${v.reviewCount} κριτικές` : v.shortDescription,
+  href: v.url,
+}));
+---
+<ShellLayout
+  title={`${destination.label}, ${prefecture.label} — Tinekanes Guide`}
+  description={`Οι στάσεις που ξεχωρίσαμε στη ${destination.label}.`}
+  breadcrumb={[
+    { label: prefecture.label, href: `/${prefecture.slug}/` },
+    { label: destination.label },
+  ]}
+  canonicalPath={`/${prefecture.slug}/${destination.slug}/`}
+>
+  <MagazineCover
+    issue={`${prefecture.label}`}
+    title={destination.label}
+    deck={`Οι στάσεις που ξεχωρίσαμε στη ${destination.label}.`}
+    meta={`${venues.length} ${venues.length === 1 ? 'στάση' : 'στάσεις'}`}
+  />
+
+  <div class="tk-container" style="padding-block: var(--tk-sp-6);">
+    <CardCarousel
+      title="Στάσεις"
+      cards={venueCards}
+    />
+  </div>
+</ShellLayout>
