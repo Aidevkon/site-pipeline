@@ -1,99 +1,117 @@
 ---
 import ShellLayout from '../layouts/ShellLayout.astro';
 import CategoryPills from '../components/CategoryPills.astro';
-import HeroFeatureCard from '../components/HeroFeatureCard.astro';
-import NumberedList from '../components/NumberedList.astro';
+import DestinationPicker from '../components/DestinationPicker.astro';
+import EditorialHero from '../components/EditorialHero.astro';
+import NumberedThumbList from '../components/NumberedThumbList.astro';
 import data from '../data/directory.json';
 
 const { venues, guides, prefectures } = data as any;
 
-// Single-destination pilot
+// ─── Picker model ───
+const pickerPrefs = (prefectures as any[]).map((p) => ({
+  slug: p.slug,
+  label: p.label,
+  href: `/${p.slug}/`,
+  destinations: (p.destinations as any[]).map((d) => ({
+    slug: d.slug,
+    label: d.label,
+    href: `/${p.slug}/${d.slug}/`,
+    active: false,
+  })),
+}));
+
+// ─── Derived props ───
+const so = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toUpperCase();
 const singlePref = prefectures.length === 1 ? prefectures[0] : null;
 const singleDest = singlePref?.destinations.length === 1 ? singlePref.destinations[0] : null;
+const eyebrowRegion = singlePref ? `ΤΕΥΧΟΣ 01 · ${so(singlePref.label)}` : 'ΤΕΥΧΟΣ 01';
+const pickerDefaultLabel = singleDest
+  ? `Επιλογή τόπου: ${singlePref.label} — ${singleDest.label}`
+  : 'Επιλογή τόπου';
 
-const venueCount = venues.length;
-const destLabel = singleDest?.label ?? '';
-const prefLabel = singlePref?.label ?? '';
-
-// Eyebrow: ΤΕΥΧΟΣ 01 · ΑΡΚΑΔΙΑ — strip accents for the small caps
-const stripTonos = (s: string) =>
-  s.normalize('NFD').replace(/\p{M}/gu, '').toUpperCase();
-const eyebrowText = prefLabel ? `ΤΕΥΧΟΣ 01 · ${stripTonos(prefLabel)}` : 'ΤΕΥΧΟΣ 01';
-
-// H1: ΠΟΥ ΝΑ ΠΑΜΕ ΣΤΗ ΒΥΤΙΝΑ;
-const h1 = destLabel
-  ? `ΠΟΥ ΝΑ ΠΑΜΕ ΣΤΗ ${destLabel.normalize("NFD").replace(/\p{M}/gu, "").toUpperCase()};`
-  : 'ΠΟΥ ΝΑ ΠΑΜΕ;';
-
-const deck = destLabel
-  ? `Πού να φας, πού να μείνεις, πώς να περπατήσεις.`
-  : 'Στάσεις από την ελληνική ύπαιθρο.';
-
-// Intent pills — only categories that have >=1 venue in this destination
+// ─── Intent pills (only categories with venues) ───
 const catMap = new Map<string, { id: string; label: string; href: string }>();
 for (const v of venues) {
   if (!catMap.has(v.category)) {
     catMap.set(v.category, {
       id: v.category,
       label: v.categoryLabel,
-      href: `/${v.prefecture}/${v.destination}/${v.category}/`,
+      href: singleDest ? `/${v.prefecture}/${v.destination}/${v.category}/` : `/${v.prefecture}/`,
     });
   }
 }
 const intentPills = [...catMap.values()];
 
-// Hero feature — first venue
-const heroVenue = venues[0];
-const heroHref = heroVenue ? heroVenue.url : null;
+// ─── Hero — first venue ───
+const hero = venues[0];
+const heroDestLabel = singleDest?.label ?? '';
 
-// Guides as numbered items (no images yet)
-const guideItems = guides.map((g: any) => ({
-  href: g.url,
-  kicker: g.destinationLabels.join(' · '),
-  title: g.title,
-  meta: g.description,
-  thumbSrc: undefined,
-  thumbAlt: g.title,
-}));
+// ─── Numbered stop list (venues + guides) ───
+const stopItems: any[] = [];
+for (const v of venues) {
+  stopItems.push({
+    href: v.url,
+    kicker: `${v.destinationLabel} · ${v.categoryLabel}`,
+    title: v.name,
+    meta: [v.rating ? `${v.rating}★` : null, v.priceRange].filter(Boolean).join(' · '),
+    thumbSrc: v.heroImage,
+    thumbAlt: v.name,
+  });
+}
+
+// Guides as numbered thumbs too
+for (const g of guides) {
+  stopItems.push({
+    href: g.url,
+    kicker: g.destinationLabels.join(' · '),
+    title: g.title,
+    meta: g.description,
+    thumbSrc: undefined,
+    thumbAlt: g.title,
+  });
+}
 ---
 <ShellLayout
-  title={`Tinekanes Guide — ${destLabel || 'Οδηγός'}`}
+  title={`Tinekanes Guide — ${heroDestLabel || 'Οδηγός'}`}
   description="Ο οδηγός για όσα αξίζει να δεις, να φας, να θυμάσαι στην ελληνική ύπαιθρο."
   canonicalPath="/"
 >
   <div class="container">
     <section class="cover">
-      <div class="cover__eyebrow">{eyebrowText}</div>
-      <h1 class="cover__title">{h1}</h1>
-      <p class="cover__deck">{deck}</p>
+      <div class="cover__eyebrow">{eyebrowRegion}</div>
+      <h1 class="cover__title">ΠΟΥ ΠΑΜΕ ΜΕΤΑ;</h1>
+      <p class="cover__deck">Πού να φας, πού να μείνεις, πώς να περπατήσεις.</p>
+      {pickerPrefs.length > 0 && (
+        <div style="margin-top: var(--sp-5);">
+          <DestinationPicker prefectures={pickerPrefs} currentLabel={pickerDefaultLabel} />
+        </div>
+      )}
     </section>
 
     {intentPills.length > 0 && (
-      <section class="intent-bar" aria-label="Πού να πάμε">
+      <section class="intent-bar" aria-label="Τι ψάχνεις">
         <CategoryPills categories={intentPills} />
       </section>
     )}
 
-    {heroHref && (
-      <section class="section-block">
-        <HeroFeatureCard
-          badge="ΕΠΙΛΟΓΗ"
-          href={heroHref}
-          imgSrc={heroVenue.heroImage}
-          imgAlt={heroVenue.name}
-          kicker={`${heroVenue.destinationLabel} · ${heroVenue.categoryLabel}`}
-          title={heroVenue.name}
-          deck={heroVenue.shortDescription || ''}
-        />
-      </section>
+    {hero && (
+      <EditorialHero
+        imageSrc={hero.heroImage}
+        imageAlt={hero.name}
+        kicker={`${hero.destinationLabel} — ${singlePref?.label ?? ''}`}
+        title={singleDest ? `Τρεις στάσεις για φαγητό και μονοπάτια στη ${singleDest.label}.` : 'Στάσεις από την ελληνική ύπαιθρο.'}
+        href={hero.url}
+        badge={"ΝΟ. 01"}
+      />
     )}
 
-    {guideItems.length > 0 && (
-      <section class="section-block">
-        <div class="section-head">
-          <h2 class="section-head__title">Οδηγοί</h2>
-        </div>
-        <NumberedList items={guideItems} startAt={1} />
+    {stopItems.length > 0 && (
+      <section class="section-block" style="margin-top: var(--sp-7);">
+        <h2 class="section-block__title" style="font-family:var(--font-display);font-weight:800;font-size:var(--fs-600);text-transform:uppercase;letter-spacing:var(--tracking-display);margin:0 0 var(--sp-4);">
+          ΣΤΑΣΕΙΣ ΠΟΥ ΞΕΧΩΡΙΣΑΜΕ
+        </h2>
+        <NumberedThumbList items={stopItems} />
       </section>
     )}
   </div>

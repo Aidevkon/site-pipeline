@@ -1,7 +1,9 @@
 ---
 import ShellLayout from '../../layouts/ShellLayout.astro';
-import PhotoCard from '../../components/PhotoCard.astro';
 import CategoryPills from '../../components/CategoryPills.astro';
+import DestinationPicker from '../../components/DestinationPicker.astro';
+import EditorialHero from '../../components/EditorialHero.astro';
+import NumberedThumbList from '../../components/NumberedThumbList.astro';
 import data from '../../data/directory.json';
 
 export async function getStaticPaths() {
@@ -13,23 +15,48 @@ export async function getStaticPaths() {
 
 const { prefecture } = Astro.props as any;
 const venues = prefecture.venues as any[];
-
-// Category pills — only present categories, linking to category listing within the destination
-// For prefecture-level, we only show pills when there's exactly one destination (pilot rule)
 const singleDest = prefecture.destinations.length === 1 ? prefecture.destinations[0] : null;
+const so = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toUpperCase();
+
+// Picker — every destination in this prefecture
+const pickerPrefs = [{
+  slug: prefecture.slug,
+  label: prefecture.label,
+  href: `/${prefecture.slug}/`,
+  destinations: prefecture.destinations.map((d: any) => ({
+    slug: d.slug,
+    label: d.label,
+    href: `/${prefecture.slug}/${d.slug}/`,
+    active: false,
+  })),
+}];
+const pickerDefaultLabel = singleDest
+  ? `Επιλογή τόπου: ${prefecture.label} — ${singleDest.label}`
+  : `${prefecture.label} · επιλογή τόπου`;
+
+// Intent pills
 const catMap = new Map<string, { id: string; label: string; href: string }>();
-if (singleDest) {
-  for (const v of venues) {
-    if (!catMap.has(v.category)) {
-      catMap.set(v.category, {
-        id: v.category,
-        label: v.categoryLabel,
-        href: `/${prefecture.slug}/${singleDest.slug}/${v.category}/`,
-      });
-    }
+for (const v of venues) {
+  if (!catMap.has(v.category)) {
+    catMap.set(v.category, {
+      id: v.category,
+      label: v.categoryLabel,
+      href: singleDest ? `/${prefecture.slug}/${singleDest.slug}/${v.category}/` : `/${prefecture.slug}/`,
+    });
   }
 }
 const pills = [...catMap.values()];
+
+const hero = venues[0];
+
+const stopItems = venues.map((v: any) => ({
+  href: v.url,
+  kicker: `${v.destinationLabel} · ${v.categoryLabel}`,
+  title: v.name,
+  meta: [v.rating ? `${v.rating}★` : null, v.priceRange].filter(Boolean).join(' · '),
+  thumbSrc: v.heroImage,
+  thumbAlt: v.name,
+}));
 ---
 <ShellLayout
   title={`${prefecture.label} — Tinekanes Guide`}
@@ -39,11 +66,16 @@ const pills = [...catMap.values()];
 >
   <div class="container">
     <section class="cover">
-      <div class="cover__eyebrow">{prefecture.label.normalize('NFD').replace(/\p{M}/gu, '').toUpperCase()}</div>
-      <h1 class="cover__title">{prefecture.label.normalize('NFD').replace(/\p{M}/gu, '').toUpperCase()}</h1>
+      <div class="cover__eyebrow">ΤΕΥΧΟΣ 01 · {so(prefecture.label)}</div>
+      <h1 class="cover__title">ΠΟΥ ΠΑΜΕ ΜΕΤΑ;</h1>
       <p class="cover__deck">
         {prefecture.venueCount} {prefecture.venueCount === 1 ? 'στάση' : 'στάσεις'} · {prefecture.destinationCount} {prefecture.destinationCount === 1 ? 'τόπος' : 'τόποι'}
       </p>
+      {pickerPrefs.length > 0 && (
+        <div style="margin-top: var(--sp-5);">
+          <DestinationPicker prefectures={pickerPrefs} currentLabel={pickerDefaultLabel} />
+        </div>
+      )}
     </section>
 
     {pills.length > 0 && (
@@ -52,24 +84,24 @@ const pills = [...catMap.values()];
       </section>
     )}
 
-    {venues.length > 0 && (
-      <div class="photo-grid">
-        {venues.map((v: any, i: number) => (
-          <PhotoCard
-            href={v.url}
-            imgSrc={v.heroImage}
-            imgAlt={v.name}
-            badge={`ΝΟ. ${String(i + 1).padStart(2, '0')}`}
-            kicker={`${v.destinationLabel} · ${v.categoryLabel}`}
-            title={v.name}
-            rating={v.rating}
-            reviewCount={v.reviewCount}
-            priceRange={v.priceRange}
-            deck={v.shortDescription}
-            loading={i === 0 ? 'eager' : 'lazy'}
-          />
-        ))}
-      </div>
+    {hero && (
+      <EditorialHero
+        imageSrc={hero.heroImage}
+        imageAlt={hero.name}
+        kicker={`${prefecture.label} — ${hero.destinationLabel}`}
+        title={singleDest ? `${singleDest.label}: στάσεις για φαγητό και μονοπάτια.` : `Στάσεις στη ${prefecture.label}.`}
+        href={hero.url}
+        badge="ΝΟ. 01"
+      />
+    )}
+
+    {stopItems.length > 0 && (
+      <section style="margin-top: var(--sp-7);">
+        <h2 style="font-family:var(--font-display);font-weight:800;font-size:var(--fs-600);text-transform:uppercase;letter-spacing:var(--tracking-display);margin:0 0 var(--sp-4);">
+          ΣΤΑΣΕΙΣ ΠΟΥ ΞΕΧΩΡΙΣΑΜΕ
+        </h2>
+        <NumberedThumbList items={stopItems} />
+      </section>
     )}
   </div>
 </ShellLayout>

@@ -1,7 +1,8 @@
 ---
 import ShellLayout from '../../../layouts/ShellLayout.astro';
-import PhotoCard from '../../../components/PhotoCard.astro';
 import CategoryPills from '../../../components/CategoryPills.astro';
+import EditorialHero from '../../../components/EditorialHero.astro';
+import NumberedThumbList from '../../../components/NumberedThumbList.astro';
 import data from '../../../data/directory.json';
 
 export async function getStaticPaths() {
@@ -19,9 +20,10 @@ export async function getStaticPaths() {
 }
 
 const { prefecture, destination, venues } = Astro.props as any;
+const so = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toUpperCase();
 
 // Intent pills — only categories with >=1 venue
-const catMap = new Map<string, { id: string; label: string; href: string }>();
+const catMap = new Map<string, { id: string; label: string; href: string; active?: boolean }>();
 for (const v of venues) {
   if (!catMap.has(v.category)) {
     catMap.set(v.category, {
@@ -33,8 +35,16 @@ for (const v of venues) {
 }
 const pills = [...catMap.values()];
 
-const stripTonos = (s: string) =>
-  s.normalize('NFD').replace(/\p{M}/gu, '').toUpperCase();
+const hero = venues[0];
+
+const stopItems = venues.map((v: any) => ({
+  href: v.url,
+  kicker: `${v.categoryLabel} · ${destination.label}`,
+  title: v.name,
+  meta: [v.rating ? `${v.rating}★` : null, v.priceRange, v.reviewCount ? `${v.reviewCount} κριτικές` : null].filter(Boolean).join(' · '),
+  thumbSrc: v.heroImage,
+  thumbAlt: v.name,
+}));
 ---
 <ShellLayout
   title={`${destination.label}, ${prefecture.label} — Tinekanes Guide`}
@@ -47,9 +57,9 @@ const stripTonos = (s: string) =>
 >
   <div class="container">
     <section class="cover">
-      <div class="cover__eyebrow">{stripTonos(prefecture.label)} · ΤΟΠΟΣ</div>
-      <h1 class="cover__title">{stripTonos(destination.label)}</h1>
-      <p class="cover__deck">Οι στάσεις που ξεχωρίσαμε στη {destination.label}.</p>
+      <div class="cover__eyebrow">{so(prefecture.label)} · ΤΟΠΟΣ</div>
+      <h1 class="cover__title">ΠΟΥ ΝΑ ΠΑΜΕ ΣΤΗ {so(destination.label)};</h1>
+      <p class="cover__deck">Πού να φας, πού να μείνεις, πώς να περπατήσεις.</p>
     </section>
 
     {pills.length > 0 && (
@@ -58,24 +68,23 @@ const stripTonos = (s: string) =>
       </section>
     )}
 
-    {venues.length > 0 && (
-      <div class="photo-grid">
-        {venues.map((v: any, i: number) => (
-          <PhotoCard
-            href={v.url}
-            imgSrc={v.heroImage}
-            imgAlt={v.name}
-            badge={`ΝΟ. ${String(i + 1).padStart(2, '0')}`}
-            kicker={`${v.destinationLabel} · ${v.categoryLabel}`}
-            title={v.name}
-            rating={v.rating}
-            reviewCount={v.reviewCount}
-            priceRange={v.priceRange}
-            deck={v.shortDescription}
-            loading={i === 0 ? 'eager' : 'lazy'}
-          />
-        ))}
-      </div>
+    {hero && (
+      <EditorialHero
+        imageSrc={hero.heroImage}
+        imageAlt={hero.name}
+        kicker={`${destination.label} — ${prefecture.label}`}
+        title={`${venues.length} ${venues.length === 1 ? 'στάση' : 'στάσεις'} για φαγητό και μονοπάτια.`}
+        badge="ΝΟ. 01"
+      />
+    )}
+
+    {stopItems.length > 0 && (
+      <section style="margin-top: var(--sp-7);">
+        <h2 style="font-family:var(--font-display);font-weight:800;font-size:var(--fs-600);text-transform:uppercase;letter-spacing:var(--tracking-display);margin:0 0 var(--sp-4);">
+          ΣΤΑΣΕΙΣ ΠΟΥ ΞΕΧΩΡΙΣΑΜΕ
+        </h2>
+        <NumberedThumbList items={stopItems} />
+      </section>
     )}
   </div>
 </ShellLayout>
