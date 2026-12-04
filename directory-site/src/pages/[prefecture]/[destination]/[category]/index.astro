@@ -1,0 +1,74 @@
+---
+import ShellLayout from '../../../../layouts/ShellLayout.astro';
+import PhotoCard from '../../../../components/PhotoCard.astro';
+import data from '../../../../data/directory.json';
+
+export async function getStaticPaths() {
+  const paths: any[] = [];
+  for (const p of (data as any).prefectures) {
+    for (const d of p.destinations) {
+      const venues = p.venues.filter((v: any) => v.destination === d.slug);
+      // build category slugs from venues
+      const cats: Record<string, { label: string; venues: any[] }> = {};
+      for (const v of venues) {
+        const slug = v.category;
+        if (!cats[slug]) cats[slug] = { label: v.categoryLabel, venues: [] };
+        cats[slug].venues.push(v);
+      }
+      for (const [slug, info] of Object.entries(cats)) {
+        paths.push({
+          params: { prefecture: p.slug, destination: d.slug, category: slug },
+          props: { prefecture: p, destination: d, category: { slug, label: info.label, venues: info.venues } },
+        });
+      }
+    }
+  }
+  return paths;
+}
+
+const { prefecture, destination, category } = Astro.props as any;
+const stripTonos = (s: string) => s.normalize("NFD").replace(/\p{M}/gu, "").toUpperCase();
+const count = category.venues.length;
+---
+<ShellLayout
+  title={`${category.label} στη ${destination.label} — Tinekanes Guide`}
+  description={`${count} ${count === 1 ? 'στάση' : 'στάσεις'} για ${category.label.toLowerCase()} στη ${destination.label}.`}
+  breadcrumb={[
+    { label: prefecture.label, href: `/${prefecture.slug}/` },
+    { label: destination.label, href: `/${prefecture.slug}/${destination.slug}/` },
+    { label: category.label },
+  ]}
+  canonicalPath={`/${prefecture.slug}/${destination.slug}/${category.slug}/`}
+>
+  <div class="container">
+    <section class="cover cover--compact">
+      <div class="cover__eyebrow">
+        {destination.label.normalize('NFD').replace(/\p{M}/gu, '').toUpperCase()} · {stripTonos(category.label)}
+      </div>
+      <h1 class="cover__title">{stripTonos(category.label)}</h1>
+      <p class="cover__deck">
+        {count} {count === 1 ? 'στάση που ξεχωρίσαμε' : 'στάσεις που ξεχωρίσαμε'} στη {destination.label}.
+      </p>
+    </section>
+
+    {count > 0 && (
+      <div class="photo-grid">
+        {category.venues.map((v: any, i: number) => (
+          <PhotoCard
+            href={v.url}
+            imgSrc={v.heroImage}
+            imgAlt={v.name}
+            badge={`ΝΟ. ${String(i + 1).padStart(2, '0')}`}
+            kicker={`${v.destinationLabel} · ${v.categoryLabel}`}
+            title={v.name}
+            rating={v.rating}
+            reviewCount={v.reviewCount}
+            priceRange={v.priceRange}
+            deck={v.shortDescription}
+            loading={i === 0 ? 'eager' : 'lazy'}
+          />
+        ))}
+      </div>
+    )}
+  </div>
+</ShellLayout>

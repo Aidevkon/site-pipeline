@@ -10,7 +10,27 @@
       "category": "food",
       "categoryLabel": "Φαγητό",
       "shortDescription": "",
+      "rating": 4.2,
+      "reviewCount": 1273,
+      "priceRange": "€20–35",
+      "heroImage": "/img/venues/ipaliabytina-hero.jpg",
       "url": "/arkadia/vytina/ipaliabytina/"
+    },
+    {
+      "slug": "paradosiaki-taverna-pantelis",
+      "name": "Παραδοσιακή Ταβέρνα ”Παντελής”",
+      "destination": "vytina",
+      "destinationLabel": "Βυτίνα",
+      "prefecture": "arkadia",
+      "prefectureLabel": "Αρκαδία",
+      "category": "food",
+      "categoryLabel": "Φαγητό",
+      "shortDescription": "",
+      "rating": 4.5,
+      "reviewCount": 1919,
+      "priceRange": "€15–25",
+      "heroImage": "/img/venues/paradosiaki-taverna-pantelis-hero.jpg",
+      "url": "/arkadia/vytina/paradosiaki-taverna-pantelis/"
     }
   ],
   "guides": [
@@ -38,7 +58,7 @@
     {
       "slug": "arkadia",
       "label": "Αρκαδία",
-      "venueCount": 1,
+      "venueCount": 2,
       "destinationCount": 1,
       "venues": [
         {
@@ -51,19 +71,39 @@
           "category": "food",
           "categoryLabel": "Φαγητό",
           "shortDescription": "",
+          "rating": 4.2,
+          "reviewCount": 1273,
+          "priceRange": "€20–35",
+          "heroImage": "/img/venues/ipaliabytina-hero.jpg",
           "url": "/arkadia/vytina/ipaliabytina/"
+        },
+        {
+          "slug": "paradosiaki-taverna-pantelis",
+          "name": "Παραδοσιακή Ταβέρνα ”Παντελής”",
+          "destination": "vytina",
+          "destinationLabel": "Βυτίνα",
+          "prefecture": "arkadia",
+          "prefectureLabel": "Αρκαδία",
+          "category": "food",
+          "categoryLabel": "Φαγητό",
+          "shortDescription": "",
+          "rating": 4.5,
+          "reviewCount": 1919,
+          "priceRange": "€15–25",
+          "heroImage": "/img/venues/paradosiaki-taverna-pantelis-hero.jpg",
+          "url": "/arkadia/vytina/paradosiaki-taverna-pantelis/"
         }
       ],
       "destinations": [
         {
           "slug": "vytina",
           "label": "Βυτίνα",
-          "venueCount": 1
+          "venueCount": 2
         }
       ]
     }
   ],
-  "generatedAt": "2026-12-03T22:28:58.159Z",
-  "totalVenues": 1,
+  "generatedAt": "2026-12-04T00:01:10.929Z",
+  "totalVenues": 2,
   "totalGuides": 1
 }

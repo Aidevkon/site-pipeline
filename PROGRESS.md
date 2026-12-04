@@ -8,7 +8,7 @@ Source of truth for where the pipeline work stands. Update at every milestone, i
 
 **Phase E — shell data wiring + verified-state exercise.**
 
-The Frame + Skin split is live (ADR-001). The shell package exists, both venues scaffold and build, and the directory is deployed at `site-pipeline.akntinidis.workers.dev`. What is **not yet done**:
+The Frame + Skin split is live (ADR-001). The shell package exists, both venues scaffold and build, and the directory is deployed at `site-pipeline.akntinidis.workers.dev`. Skyscanner-style intent navigation is live (see Done, Phase F). What is **not yet done**:
 
 1. `data-brand` currently has no observable effect — venue components read `--bg-page` etc. directly. Forward-compat aliasing (`[data-brand] { --tk-surface: var(--bg-page); ... }`) is deferred until a shell component must live inside a venue frame.
 2. No venue is `verified: true`, so the anchor-nav branch of `VenueAnchorNav` is untested in production.

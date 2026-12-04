@@ -1,0 +1,57 @@
+---
+interface Props {
+  href: string;
+  imgSrc?: string;
+  imgAlt?: string;
+  badge?: string;
+  kicker?: string;
+  title: string;
+  rating?: number;
+  reviewCount?: number;
+  priceRange?: string;
+  deck?: string;
+  loading?: 'eager' | 'lazy';
+}
+const {
+  href,
+  imgSrc,
+  imgAlt,
+  badge = 'ΝΟ. 01',
+  kicker,
+  title,
+  rating,
+  reviewCount,
+  priceRange,
+  deck,
+  loading = 'lazy',
+} = Astro.props;
+---
+<a href={href} class="photo-card">
+  {imgSrc && (
+    <div class="photo-card__img-wrap">
+      <img
+        src={imgSrc}
+        alt={imgAlt ?? title}
+        class="photo-card__img"
+        loading={loading}
+        decoding="async"
+      />
+      {badge && <span class="photo-card__badge">{badge}</span>}
+    </div>
+  )}
+  <div class="photo-card__body">
+    {kicker && <div class="photo-card__kicker">{kicker}</div>}
+    <h3 class="photo-card__title">{title}</h3>
+    {deck && <p class="photo-card__deck">{deck}</p>}
+    {(rating || priceRange) && (
+      <div class="photo-card__meta">
+        {rating && (
+          <span class="photo-card__rating">
+            {rating}★{reviewCount && <span class="photo-card__reviews"> · {reviewCount.toLocaleString('el-GR')} κριτικές</span>}
+          </span>
+        )}
+        {priceRange && <span class="photo-card__price">{priceRange}</span>}
+      </div>
+    )}
+  </div>
+</a>

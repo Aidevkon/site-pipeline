@@ -1,7 +1,7 @@
 ---
 import ShellLayout from '../../layouts/ShellLayout.astro';
-import HeroFeatureCard from '../../components/HeroFeatureCard.astro';
-import NumberedList from '../../components/NumberedList.astro';
+import PhotoCard from '../../components/PhotoCard.astro';
+import CategoryPills from '../../components/CategoryPills.astro';
 import data from '../../data/directory.json';
 
 export async function getStaticPaths() {
@@ -12,17 +12,24 @@ export async function getStaticPaths() {
 }
 
 const { prefecture } = Astro.props as any;
-const venues = prefecture.venues;
-const singleDest = prefecture.destinations.length === 1 ? prefecture.destinations[0] : null;
-const heroHref = singleDest ? `/${prefecture.slug}/${singleDest.slug}/` : `/${prefecture.slug}/`;
-const heroTitle = singleDest ? singleDest.label : prefecture.label;
+const venues = prefecture.venues as any[];
 
-const venueItems = venues.map((v: any) => ({
-  href: v.url,
-  kicker: `${v.destinationLabel} · ${v.categoryLabel}`,
-  title: v.name,
-  meta: v.rating ? `${v.rating}★ · ${v.reviewCount} κριτικές` : v.shortDescription || '',
-}));
+// Category pills — only present categories, linking to category listing within the destination
+// For prefecture-level, we only show pills when there's exactly one destination (pilot rule)
+const singleDest = prefecture.destinations.length === 1 ? prefecture.destinations[0] : null;
+const catMap = new Map<string, { id: string; label: string; href: string }>();
+if (singleDest) {
+  for (const v of venues) {
+    if (!catMap.has(v.category)) {
+      catMap.set(v.category, {
+        id: v.category,
+        label: v.categoryLabel,
+        href: `/${prefecture.slug}/${singleDest.slug}/${v.category}/`,
+      });
+    }
+  }
+}
+const pills = [...catMap.values()];
 ---
 <ShellLayout
   title={`${prefecture.label} — Tinekanes Guide`}
@@ -39,23 +46,30 @@ const venueItems = venues.map((v: any) => ({
       </p>
     </section>
 
-    {singleDest && (
-      <HeroFeatureCard
-        badge="ΝΟ. 01"
-        href={heroHref}
-        kicker={prefecture.label}
-        title={heroTitle}
-        deck={`Οι στάσεις που ξεχωρίσαμε στη ${heroTitle}.`}
-      />
+    {pills.length > 0 && (
+      <section class="intent-bar" aria-label="Κατηγορίες">
+        <CategoryPills categories={pills} />
+      </section>
     )}
 
-    {venueItems.length > 0 && (
-      <>
-        <div class="section-head">
-          <h2 class="section-head__title">Στάσεις</h2>
-        </div>
-        <NumberedList items={venueItems} startAt={singleDest ? 2 : 1} />
-      </>
+    {venues.length > 0 && (
+      <div class="photo-grid">
+        {venues.map((v: any, i: number) => (
+          <PhotoCard
+            href={v.url}
+            imgSrc={v.heroImage}
+            imgAlt={v.name}
+            badge={`ΝΟ. ${String(i + 1).padStart(2, '0')}`}
+            kicker={`${v.destinationLabel} · ${v.categoryLabel}`}
+            title={v.name}
+            rating={v.rating}
+            reviewCount={v.reviewCount}
+            priceRange={v.priceRange}
+            deck={v.shortDescription}
+            loading={i === 0 ? 'eager' : 'lazy'}
+          />
+        ))}
+      </div>
     )}
   </div>
 </ShellLayout>

@@ -1,7 +1,7 @@
 ---
 import ShellLayout from '../../../layouts/ShellLayout.astro';
-import HeroFeatureCard from '../../../components/HeroFeatureCard.astro';
-import NumberedList from '../../../components/NumberedList.astro';
+import PhotoCard from '../../../components/PhotoCard.astro';
+import CategoryPills from '../../../components/CategoryPills.astro';
 import data from '../../../data/directory.json';
 
 export async function getStaticPaths() {
@@ -20,12 +20,21 @@ export async function getStaticPaths() {
 
 const { prefecture, destination, venues } = Astro.props as any;
 
-const venueItems = venues.map((v: any) => ({
-  href: v.url,
-  kicker: v.categoryLabel,
-  title: v.name,
-  meta: v.rating ? `${v.rating}★ · ${v.reviewCount} κριτικές` : v.shortDescription || '',
-}));
+// Intent pills — only categories with >=1 venue
+const catMap = new Map<string, { id: string; label: string; href: string }>();
+for (const v of venues) {
+  if (!catMap.has(v.category)) {
+    catMap.set(v.category, {
+      id: v.category,
+      label: v.categoryLabel,
+      href: `/${prefecture.slug}/${destination.slug}/${v.category}/`,
+    });
+  }
+}
+const pills = [...catMap.values()];
+
+const stripTonos = (s: string) =>
+  s.normalize('NFD').replace(/\p{M}/gu, '').toUpperCase();
 ---
 <ShellLayout
   title={`${destination.label}, ${prefecture.label} — Tinekanes Guide`}
@@ -38,18 +47,35 @@ const venueItems = venues.map((v: any) => ({
 >
   <div class="container">
     <section class="cover">
-      <div class="cover__eyebrow">{prefecture.label.normalize('NFD').replace(/\p{M}/gu, '').toUpperCase()}</div>
-      <h1 class="cover__title">{destination.label.toUpperCase()}</h1>
+      <div class="cover__eyebrow">{stripTonos(prefecture.label)} · ΤΟΠΟΣ</div>
+      <h1 class="cover__title">{stripTonos(destination.label)}</h1>
       <p class="cover__deck">Οι στάσεις που ξεχωρίσαμε στη {destination.label}.</p>
     </section>
 
-    {venueItems.length > 0 && (
-      <>
-        <div class="section-head">
-          <h2 class="section-head__title">Στάσεις</h2>
-        </div>
-        <NumberedList items={venueItems} startAt={1} />
-      </>
+    {pills.length > 0 && (
+      <section class="intent-bar" aria-label="Κατηγορίες">
+        <CategoryPills categories={pills} />
+      </section>
+    )}
+
+    {venues.length > 0 && (
+      <div class="photo-grid">
+        {venues.map((v: any, i: number) => (
+          <PhotoCard
+            href={v.url}
+            imgSrc={v.heroImage}
+            imgAlt={v.name}
+            badge={`ΝΟ. ${String(i + 1).padStart(2, '0')}`}
+            kicker={`${v.destinationLabel} · ${v.categoryLabel}`}
+            title={v.name}
+            rating={v.rating}
+            reviewCount={v.reviewCount}
+            priceRange={v.priceRange}
+            deck={v.shortDescription}
+            loading={i === 0 ? 'eager' : 'lazy'}
+          />
+        ))}
+      </div>
     )}
   </div>
 </ShellLayout>

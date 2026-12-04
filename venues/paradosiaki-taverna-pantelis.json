@@ -280,5 +280,10 @@
       "slug": "ipaliabytina",
       "name": "Η Παλιά Βυτίνα"
     }
+  },
+  "_go": {
+    "confirmed": true,
+    "confirmedAt": "2026-12-04T02:01:00.000Z",
+    "note": "pilot demo — awaiting owner approval of published menu"
   }
 }

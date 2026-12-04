@@ -1,59 +1,53 @@
 ---
 import ShellLayout from '../layouts/ShellLayout.astro';
-import FilterTabs from '../components/FilterTabs.astro';
+import CategoryPills from '../components/CategoryPills.astro';
 import HeroFeatureCard from '../components/HeroFeatureCard.astro';
 import NumberedList from '../components/NumberedList.astro';
 import data from '../data/directory.json';
 
-const { venues, guides, prefectures } = data;
+const { venues, guides, prefectures } = data as any;
 
-// Categories from data
-const catMap = new Map<string, { label: string; count: number }>();
-for (const v of venues) {
-  const cur = catMap.get(v.category) ?? { label: v.categoryLabel, count: 0 };
-  cur.count++;
-  catMap.set(v.category, cur);
-}
-const categories = [...catMap.entries()].map(([slug, info]) => ({
-  slug,
-  label: info.label,
-  count: info.count,
-}));
-
-// Prefecture/destination
+// Single-destination pilot
 const singlePref = prefectures.length === 1 ? prefectures[0] : null;
 const singleDest = singlePref?.destinations.length === 1 ? singlePref.destinations[0] : null;
 
-// Hero: use destination if only one, else first prefecture
-const heroHref = singleDest && singlePref
-  ? `/${singlePref.slug}/${singleDest.slug}/`
-  : singlePref
-    ? `/${singlePref.slug}/`
-    : '/';
-const heroKicker = singleDest && singlePref
-  ? singlePref.label
-  : '';
-const heroTitle = singleDest ? singleDest.label : singlePref?.label ?? 'Ο οδηγός';
-const heroDeck = singleDest
+const venueCount = venues.length;
+const destLabel = singleDest?.label ?? '';
+const prefLabel = singlePref?.label ?? '';
+
+// Eyebrow: ΤΕΥΧΟΣ 01 · ΑΡΚΑΔΙΑ — strip accents for the small caps
+const stripTonos = (s: string) =>
+  s.normalize('NFD').replace(/\p{M}/gu, '').toUpperCase();
+const eyebrowText = prefLabel ? `ΤΕΥΧΟΣ 01 · ${stripTonos(prefLabel)}` : 'ΤΕΥΧΟΣ 01';
+
+// H1: ΠΟΥ ΝΑ ΠΑΜΕ ΣΤΗ ΒΥΤΙΝΑ;
+const h1 = destLabel
+  ? `ΠΟΥ ΝΑ ΠΑΜΕ ΣΤΗ ${destLabel.normalize("NFD").replace(/\p{M}/gu, "").toUpperCase()};`
+  : 'ΠΟΥ ΝΑ ΠΑΜΕ;';
+
+const deck = destLabel
   ? `Πού να φας, πού να μείνεις, πώς να περπατήσεις.`
   : 'Στάσεις από την ελληνική ύπαιθρο.';
 
-// Eyebrow: ΤΕΥΧΟΣ 01 · ΑΡΚΑΔΙΑ
-const stripTonos = (s) => s.normalize('NFD').replace(/\p{M}/gu, '');
-const eyebrowText = singlePref ? `ΤΕΥΧΟΣ 01 · ${stripTonos(singlePref.label).toUpperCase()}` : 'ΤΕΥΧΟΣ 01';
+// Intent pills — only categories that have >=1 venue in this destination
+const catMap = new Map<string, { id: string; label: string; href: string }>();
+for (const v of venues) {
+  if (!catMap.has(v.category)) {
+    catMap.set(v.category, {
+      id: v.category,
+      label: v.categoryLabel,
+      href: `/${v.prefecture}/${v.destination}/${v.category}/`,
+    });
+  }
+}
+const intentPills = [...catMap.values()];
 
-// Venues as numbered list
-const venueItems = venues.map((v) => ({
-  href: v.url,
-  kicker: `${v.destinationLabel} · ${v.categoryLabel}`,
-  title: v.name,
-  meta: v.rating ? `${v.rating}★ · ${v.reviewCount} κριτικές` : v.shortDescription || '',
-  thumbSrc: undefined,
-  thumbAlt: v.name,
-}));
+// Hero feature — first venue
+const heroVenue = venues[0];
+const heroHref = heroVenue ? heroVenue.url : null;
 
-// Guides appended after venues
-const guideItems = guides.map((g) => ({
+// Guides as numbered items (no images yet)
+const guideItems = guides.map((g: any) => ({
   href: g.url,
   kicker: g.destinationLabels.join(' · '),
   title: g.title,
@@ -63,45 +57,44 @@ const guideItems = guides.map((g) => ({
 }));
 ---
 <ShellLayout
-  title={`Tinekanes Guide — ${singleDest?.label ?? 'Οδηγός'}`}
+  title={`Tinekanes Guide — ${destLabel || 'Οδηγός'}`}
   description="Ο οδηγός για όσα αξίζει να δεις, να φας, να θυμάσαι στην ελληνική ύπαιθρο."
   canonicalPath="/"
 >
   <div class="container">
     <section class="cover">
       <div class="cover__eyebrow">{eyebrowText}</div>
-      <h1 class="cover__title">ΠΟΥ ΠΑΜΕ ΜΕΤΑ;</h1>
-      <p class="cover__deck">{heroDeck}</p>
+      <h1 class="cover__title">{h1}</h1>
+      <p class="cover__deck">{deck}</p>
     </section>
 
-    <FilterTabs categories={categories} activeSlug="all" totalCount={venues.length} />
-
-    {heroTitle && (
-      <HeroFeatureCard
-        badge="ΝΟ. 01"
-        href={heroHref}
-        kicker={heroKicker}
-        title={heroTitle}
-        deck={heroDeck}
-      />
+    {intentPills.length > 0 && (
+      <section class="intent-bar" aria-label="Πού να πάμε">
+        <CategoryPills categories={intentPills} />
+      </section>
     )}
 
-    {venueItems.length > 0 && (
-      <>
-        <div class="section-head">
-          <h2 class="section-head__title">Στάσεις</h2>
-        </div>
-        <NumberedList items={venueItems} startAt={2} />
-      </>
+    {heroHref && (
+      <section class="section-block">
+        <HeroFeatureCard
+          badge="ΕΠΙΛΟΓΗ"
+          href={heroHref}
+          imgSrc={heroVenue.heroImage}
+          imgAlt={heroVenue.name}
+          kicker={`${heroVenue.destinationLabel} · ${heroVenue.categoryLabel}`}
+          title={heroVenue.name}
+          deck={heroVenue.shortDescription || ''}
+        />
+      </section>
     )}
 
     {guideItems.length > 0 && (
-      <>
+      <section class="section-block">
         <div class="section-head">
           <h2 class="section-head__title">Οδηγοί</h2>
         </div>
-        <NumberedList items={guideItems} startAt={2 + venueItems.length} />
-      </>
+        <NumberedList items={guideItems} startAt={1} />
+      </section>
     )}
   </div>
 </ShellLayout>

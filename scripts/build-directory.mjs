@@ -69,9 +69,10 @@ function loadVenues() {
       category: raw.category || 'food',
       categoryLabel: labelFor(CATEGORY_LABELS, raw.category || 'food'),
       shortDescription: shortDescription(raw),
-      rating: raw.reviews?.rating,
-      reviewCount: raw.reviews?.count,
-      priceRange: raw.price_range,
+      rating: raw.reviews?.aggregate?.rating ?? raw.rating?.score ?? null,
+      reviewCount: raw.reviews?.aggregate?.total ?? raw.rating?.count ?? null,
+      priceRange: raw.price?.range ?? raw.price_range ?? null,
+      heroImage: `/img/venues/${slug}-hero.jpg`,
       url: `/${raw.prefecture}/${raw.destination}/${slug}/`,
     });
   }
@@ -158,6 +159,27 @@ async function main() {
   mkdirSync(dirname(DATA_FILE), { recursive: true });
   (await import('node:fs')).writeFileSync(DATA_FILE, JSON.stringify(directory, null, 2));
   console.log(`  wrote ${DATA_FILE}`);
+
+  // Copy hero images from each venue's photos folder into the directory public assets,
+  // so the directory deploy is self-contained (Cloudflare Workers serves dist-all/).
+  const VENUES_IMG_DIR = join(DIR_SITE, 'public', 'img', 'venues');
+  mkdirSync(VENUES_IMG_DIR, { recursive: true });
+  for (const v of venues) {
+    // Primary source: venues/<slug>/photos/hero.jpg (curated/owner-provided)
+    // Fallback: out/<slug>/public/img/hero.jpg (scaffolded from venue data)
+    const candidates = [
+      join(VENUES_DIR, v.slug, 'photos', 'hero.jpg'),
+      join(ROOT, 'out', v.slug, 'public', 'img', 'hero.jpg'),
+    ];
+    const src = candidates.find((p) => existsSync(p));
+    if (!src) {
+      console.log(`  no hero for ${v.slug}, skipping (PhotoCard will render without image)`);
+      continue;
+    }
+    const dest = join(VENUES_IMG_DIR, `${v.slug}-hero.jpg`);
+    cpSync(src, dest);
+    console.log(`  hero ${v.slug} -> img/venues/${v.slug}-hero.jpg (from ${src.replace(ROOT + '/', '')})`);
+  }
 
   console.log('▸ build-directory: astro build');
   try {
