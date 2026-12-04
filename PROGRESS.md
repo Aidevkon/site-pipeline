@@ -6,6 +6,17 @@ Source of truth for where the pipeline work stands. Update at every milestone, i
 
 ## Current phase
 
+**Phase F — Editorial pivot (ADR-002)**
+
+Pivot from directory-first to issue-first. Issue = dedication to a region. Venue = footnote.
+
+Docs updated:
+- NEW: `ADR-002-issue-model.md` — issue model decision
+- UPDATED: `STRATEGY.md` §1, §4, §8, §10, +new §11
+- UPDATED: this file (`PROGRESS.md`)
+- UPDATED: `AGENTS.md` (namespace for magazine project planned)
+
+
 **Phase E — shell data wiring + verified-state exercise.**
 
 The Frame + Skin split is live (ADR-001). The shell package exists, both venues scaffold and build, and the directory is deployed at `site-pipeline.akntinidis.workers.dev`. Skyscanner-style intent navigation is live (see Done, Phase F). What is **not yet done**:
@@ -57,6 +68,16 @@ The Frame + Skin split is live (ADR-001). The shell package exists, both venues 
 - **`tinekanes-shell` becoming an npm package:** deferred to ADR-002. Today it is copied files; the copy is the contract.
 
 ## Last session
+
+### 2026-12-04 — Editorial pivot (ADR-002)
+
+- Wrote `ADR-002-issue-model.md` (Issue = regional dedication, not editor journey)
+- Rewrote STRATEGY §1 (issue-first), §4 (positioning), §8 (removed «not a magazine»), §10 (pitch summary)
+- Added §11 to STRATEGY (Issue model summary)
+- Confirmed with owner: 5 guides (Δημητσάνα, Στεμνίτσα, Βυτίνα, Λαγκάδια, Μαίναλο Trail) + Γεύσεις Μαινάλου essay
+- Decided levels 1+2 for MVP (Issue 01 + save button)
+- Next: scaffold `tinekanes-magazine/` Astro project (Content Collections, Tailwind, PWA, ViewTransitions)
+
 
 **2026-12-04 01:20 EET** — wrote `STRATEGY.md` + `ADR-001-frame-skin.md`, applied owner diffs to the strategy (handpicked destinations, hidden gems, themed-tribute exceptions, traveler instead of weekend traveler), patched the DOX. Preparing commit `feat(pipeline): adopt Frame+Skin ADR and product strategy`.
 

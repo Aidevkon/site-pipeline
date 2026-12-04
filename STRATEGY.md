@@ -7,15 +7,18 @@
 
 ## 1. What it is (one sentence)
 
-**A travel magazine that functions like a tool:** a Skyscanner-quality directory for handpicked destinations, where every verified venue gets a site that looks like it owns it — and the platform quietly owns the frame.
+**An editorial travel magazine with business footnotes:** each issue is a complete dedication to one region — the villages, food, trails, and history — and every hand-picked venue inside it may be claimed and given a site that looks like it owns it, while the platform quietly owns the frame.
 
-That sentence contains three deliberate bets. If any one of them is wrong, the product is wrong:
+**See `ADR-002-issue-model.md` for the full issue model.** The Issue is the primary entity; the Venue is the footnote.
+
+That sentence contains four deliberate bets. If any one of them is wrong, the product is wrong:
 
 | Bet | What it says | If wrong, then |
 |---|---|---|
-| **Editorial > directory** | People don't want another TripAdvisor; they want a recommendation they trust | We become a worse TripAdvisor |
-| **Frame > custom build** | A venue doesn't need a custom website builder; it needs a good one already built for it | We become a cheap agency |
-| **Claim > cold sales** | The site exists before the owner says yes; the pitch is "this is already yours" | We become a SaaS with churn |
+| **Issue > directory** | A visitor arrives for a region's dedication, not to filter venues | We become a worse TripAdvisor |
+| **Editorial > aggregation** | One trusted voice beats 10,000 reviews | We become a worse blog |
+| **Frame > custom build** | A venue doesn't need a custom site builder; it needs a good one already built for it | We become a cheap agency |
+| **Claim > cold sales** | The venue site exists before the owner says yes; the pitch is "this is already yours" | We become a SaaS with churn |
 
 ---
 
@@ -75,7 +78,7 @@ This is defensible for three reasons:
 
 ## 4. Positioning statement
 
-> **For travelers inspired by handpicked destinations who want to know where to see, eat, and stay, Tinekanes Guide is the only directory where every venue has a site that feels hand-made — because each one is a frame we designed once and a skin we drew from the venue's own photographs. Unlike TripAdvisor, we publish fewer places, and the ones we publish have a real site.**
+> **For travelers inspired by handpicked destinations, Tinekanes Guide is a magazine where each issue is a complete dedication to one region — the villages, food, trails, and history — and where the venues we write about are given real websites, hand-built, and offered to their owners free until claimed. Unlike TripAdvisor, we publish fewer places, and the ones we publish have a site.**
 
 **Short form (for bios, footers, pitch):**
 
@@ -146,7 +149,7 @@ This is defensible for three reasons:
 | A TripAdvisor clone | We don't aggregate reviews at scale; we curate venues |
 | A generic directory | We don't list everything; we list what passes the bar |
 | A SaaS dashboard | The venue owner gets a site, not a login screen |
-| A magazine | We have magazine aesthetics, but we produce decisions, not articles |
+| A blog or travelogue | We are a **magazine of regions**, not a personal journey. A trip is personal; a region is shared |
 
 ---
 
@@ -164,8 +167,22 @@ These are not bugs; they are decisions we haven't needed to make yet. They will 
 
 ## 10. One-paragraph summary (for the pitch deck, for the investor, for the parent who asks)
 
-> **Tinekanes Guide is a travel magazine for handpicked destinations. We pick the few places worth your attention, we build each one a real website, and we give it to the owner free until they claim it. The result is a directory where every listing is a destination, not a link. The business model is simple: once we prove editorial trust, verified venues pay for their own domain and dashboard. The competitive moat is not coverage; it is the standard we publish under.**
+> **Tinekanes Guide is a magazine of handpicked regions. Each issue is a complete dedication — the villages, the food, the trails, the history — and inside it, the hand-picked venues may be claimed and given a site that looks like it owns it. The magazine justifies the venue; the venue monetizes the magazine. The business model is simple: once we prove editorial trust, verified venues pay for their own domain and dashboard. The competitive moat is not coverage; it is the standard we publish under.**
 
 ---
 
-*This document is the strategy. The architecture that implements it is in `ADR-001-frame-skin.md`. Do not edit the strategy without updating both.*
+## 11. The Issue model (summary — see ADR-002)
+
+Each issue is a complete editorial dedication to **one region** — Issue 01 is Ορεινή Αρκαδία. The Issue contains 5+ guides (villages, trails, essays), each with `spots[]`. A spot may have a `venueSlug?: string` that links to an external venue microsite (built by `site-pipeline` per ADR-001).
+
+The Issue ships **before** the venues claim. The venue attaches later, as a footnote.
+
+**The product ladder:** L1 (Issue 01) → L2 (+Save) → L3 (+/saved/ list +/issues/ archive) → L4 (+folders + bottom nav) → L5 (+auth + shared trips). Land at L2. Never pretend to be at L4.
+
+**The publishing flow:** Write (weeks) → Publish (days) → Attach venues (days per venue) → Next issue (restart).
+
+See `ADR-002-issue-model.md` for the full decision.
+
+---
+
+*This document is the strategy. The architecture that implements it is in `ADR-001-frame-skin.md` (venue shell) and `ADR-002-issue-model.md` (issue model). Do not edit the strategy without updating all three.*
