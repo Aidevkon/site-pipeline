@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import heroPhoto from '../assets/hero.jpg';
-import logoPhoto from '../assets/logo.jpg';
+import logoPhoto from '../assets/logo.png';
 import Layout from '../layouts/Layout.astro';
 import { t } from '../i18n/config';
 import { label, concepts } from '../data/taxonomy';
@@ -39,7 +39,7 @@ const hasDrawer = mentionDishes.length > 0 || mentionQuotes.length > 0;
     <Image src={heroPhoto} alt={venue.heroAlt ?? venue.name} widths={[800,1200,1600]} sizes="100vw" loading="eager" fetchpriority="high" />
     <div class="overlay container">
       {logoPhoto && (
-        <Image class="logo" src={logoPhoto} alt={`${venue.name} — λογότυπο`} widths={[64,128]} sizes="64px" loading="eager" />
+        <Image class="logo" src={logoPhoto} alt={`${venue.name} — λογότυπο`} widths={[96,192]} sizes="96px" loading="eager" />
       )}
       <h1>{venue.name}</h1>
       <p class="sub">{t(locale, 'hero.sub')}</p>
@@ -151,7 +151,7 @@ const hasDrawer = mentionDishes.length > 0 || mentionQuotes.length > 0;
 .overlay{padding-block:var(--sp-9) var(--sp-8); color:var(--c-cream)}
 .overlay h1{font-size:clamp(2.5rem, 6vw, 5rem); max-inline-size:22ch; margin-block:var(--sp-3) var(--sp-4)}
 .overlay .sub{font-size:var(--fs-400); color:var(--c-cream); opacity:.9; max-inline-size:52ch}
-.overlay .logo{position:relative; z-index:1; inline-size:64px; block-size:64px; object-fit:contain; border-radius:50%; background:var(--c-cream); padding:8px; margin-block-end:var(--sp-4); mix-blend-mode:normal}
+.overlay .logo{position:relative; z-index:1; inline-size:96px; block-size:96px; object-fit:contain; margin-block-end:var(--sp-4); mix-blend-mode:normal}
 .cta{display:flex; gap:var(--sp-3); flex-wrap:wrap; margin-block:var(--sp-5)}
 .meta{font-size:var(--fs-200); color:var(--c-sand); margin:0}
 /* Dish cards: always a single row of 3 on desktop, one column on mobile.

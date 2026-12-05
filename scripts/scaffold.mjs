@@ -467,12 +467,30 @@ for (const name of ['hero.jpg', 'story.jpg', 'private.jpg', 'dish1.jpg', 'dish2.
   const from = join(imgDir, name);
   if (existsSync(from)) cpSync(from, join(assetDir, name));
 }
-// logo: source lives at venues/<slug>/logo.jpg (owner's own mark), copied
-// into src/assets so <Image /> can optimize it. Missing logo = not fatal.
-const logoSrc = join(PIPE, 'venues', venue.slug, venue.logo ?? 'logo.jpg');
-if (existsSync(logoSrc)) {
-  cpSync(logoSrc, join(assetDir, 'logo.jpg'));
-  cpSync(logoSrc, join(imgDir, 'logo.jpg'));
+// logo: the template reads src/assets/logo.png via <Image /> (transparent
+// preferred so the badge blends with the hero, not a pasted rectangle).
+// The logo is the owner's asset; we copy it verbatim. We never invent an
+// SVG, never wrap the raster in an SVG, never substitute another venue's
+// logo. Priority: logo.png (alpha) > logo.jpg (flattened fallback).
+const venueLogoDir = join(PIPE, 'venues', venue.slug);
+const outLogoSvg = join(assetDir, 'logo.svg');
+const outLogoJpg = join(assetDir, 'logo.jpg');
+const outLogoPng = join(assetDir, 'logo.png');
+// Clear stale logos from BOTH assets and public img so the template cannot
+// render a borrowed or previously-scaffolded mark.
+for (const stale of [outLogoSvg, outLogoJpg, outLogoPng,
+  join(imgDir, 'logo.jpg'), join(imgDir, 'logo.png'), join(imgDir, 'logo.svg')]) {
+  if (existsSync(stale)) rmSync(stale, { force: true });
+}
+const srcLogoPng = join(venueLogoDir, 'logo.png');
+const srcLogoJpg = join(venueLogoDir, 'logo.jpg');
+const srcLogoSvg = join(venueLogoDir, 'logo.svg');
+if (existsSync(srcLogoPng)) {
+  cpSync(srcLogoPng, outLogoPng);
+} else if (existsSync(srcLogoJpg)) {
+  cpSync(srcLogoJpg, outLogoJpg);
+} else if (existsSync(srcLogoSvg)) {
+  cpSync(srcLogoSvg, outLogoSvg);
 }
 
 
