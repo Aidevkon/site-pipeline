@@ -244,12 +244,15 @@
     "en": "Our menu follows the traditions and seasons of Arcadia. Ask us at the table for today’s dishes."
   },
   "photos": {
-    "quality": "guest_preview",
-    "sources": [
-      "google_maps",
-      "instagram_tavernapantelis"
+    "hero": "/img/hero.jpg",
+    "story": "/img/story.jpg",
+    "private": "/img/private.jpg",
+    "dishes": [
+      "/img/dish1.jpg",
+      "/img/dish2.jpg",
+      "/img/dish3.jpg"
     ],
-    "note": "Preview only — 21 professional IG photos are the venue's own; Google photos are guest-submitted and need a commissioned shoot before launch."
+    "quality": "guest_preview"
   },
   "prefecture": "arkadia",
   "prefectureLabel": "Αρκαδία",
@@ -285,5 +288,129 @@
     "confirmed": true,
     "confirmedAt": "2026-12-04T02:01:00.000Z",
     "note": "pilot demo — awaiting owner approval of published menu"
+  },
+  "menu": [
+    {
+      "section": "Τα τρία του Παντελή",
+      "sectionEn": "The three of Pantelis",
+      "dishes": [
+        {
+          "name": "Κόκκορας με χυλοπίτες",
+          "evidence": 2,
+          "proposed": true
+        },
+        {
+          "name": "Γιουβετσάκι προβατίνας με μους φέτας",
+          "evidence": 0,
+          "proposed": true
+        },
+        {
+          "name": "Χειροποίητα μπιφτέκια",
+          "evidence": 1,
+          "proposed": true
+        }
+      ]
+    },
+    {
+      "section": "Ορεκτικά",
+      "dishes": [
+        {
+          "name": "Τηγανητές πατάτες",
+          "evidence": 12
+        },
+        {
+          "name": "Χωριάτικη σαλάτα",
+          "evidence": 10
+        },
+        {
+          "name": "Φέτα",
+          "evidence": 3
+        },
+        {
+          "name": "Μανιτάρια",
+          "evidence": 9
+        },
+        {
+          "name": "Σκορδόψωμο",
+          "evidence": 1
+        },
+        {
+          "name": "Λουκάνικο",
+          "evidence": 1
+        }
+      ]
+    },
+    {
+      "section": "Κυρίως",
+      "dishes": [
+        {
+          "name": "Αγριογούρουνο",
+          "evidence": 8
+        },
+        {
+          "name": "Μοσχάρι",
+          "evidence": 9
+        },
+        {
+          "name": "Μπριζόλα",
+          "evidence": 7
+        },
+        {
+          "name": "Αρνί",
+          "evidence": 6
+        },
+        {
+          "name": "Παπαρδέλες",
+          "evidence": 6
+        },
+        {
+          "name": "Κόκορας με χυλοπίτες",
+          "evidence": 2
+        },
+        {
+          "name": "Μελιτζάνα",
+          "evidence": 2
+        },
+        {
+          "name": "Σουτζουκάκι",
+          "evidence": 1
+        }
+      ]
+    },
+    {
+      "section": "Γλυκά",
+      "dishes": [
+        {
+          "name": "Γλυκό",
+          "evidence": 6
+        }
+      ]
+    }
+  ],
+  "photoSourceDir": "/a0/usr/workdir/site-pipeline/out/paradosiaki-taverna-pantelis/public/img",
+  "logo": "logo.jpg",
+  "quote": {
+    "text": "Όλα γίνονται στο χέρι, βήμα βήμα, όπως θέλει η παράδοση και το καλό φαγητό.",
+    "attribution": "Ο ιδιοκτήτης"
+  },
+  "primaryCta": {
+    "label": "Κλείσε τραπέζι",
+    "href": "tel:+302795022683",
+    "kind": "phone"
+  },
+  "socialProof": {
+    "dishMentions": [
+      "Κόκκορας με χυλοπίτες",
+      "Γιουβετσάκι προβατίνας με μους φέτας",
+      "Χειροποίητα μπιφτέκια"
+    ],
+    "quotes": [
+      {
+        "text": "Μαγειρευτό φαγητό, όπως το αγαπάμε. Κόκκορας με χυλοπίτες, σιγομαγειρεμένος και γεμάτος γεύση.",
+        "attribution": "Ο ιδιοκτήτης",
+        "source": "Instagram",
+        "date": "2026-11"
+      }
+    ]
   }
 }

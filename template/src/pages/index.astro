@@ -1,108 +1,147 @@
 ---
 import { Image } from 'astro:assets';
 import heroPhoto from '../assets/hero.jpg';
-import storyPhoto from '../assets/story.jpg';
-import privatePhoto from '../assets/private.jpg';
+import logoPhoto from '../assets/logo.jpg';
 import Layout from '../layouts/Layout.astro';
-import Reviews from '../components/Reviews.astro';
-import VerifiedBadge from '../components/VerifiedBadge.astro';
 import { t } from '../i18n/config';
-import { label, children, concepts } from '../data/taxonomy';
-import { venue } from '../data/socials';
+import { label, concepts } from '../data/taxonomy';
+import { venue, quote, primaryCta, socialProof, directory } from '../data/socials';
 
-// Dish photos are venue data: glob whatever dish*.jpg the venue ships (1..N).
-// No fixed list, no fixed count. See runbook R-020. All imports MUST precede
-// this statement — Astro/esbuild rejects imports that appear after code.
 const dishModules = import.meta.glob('../assets/dish*.jpg', { eager: true, import: 'default' }) as Record<string, ImageMetadata>;
 const dishPhotos = Object.keys(dishModules).sort().map((k) => dishModules[k]);
 const locale = 'el' as const;
-// first three dishes from whatever taxonomy this venue was scaffolded with —
-// never hardcode dish ids, they differ per venue.
+
+// 3 signature dishes: venue.heroDishes first, taxonomy order otherwise, capped at 3.
 const allDishes = Object.keys(concepts).filter((id) => id.startsWith('dish.'));
-// dishes flagged `proposed: true` in the venue's suggested block lead the section;
-// the rest keep taxonomy order. Never hardcode dish ids.
 const nameToId = new Map(
   Object.entries(concepts).map(([id, c]) => [c.prefLabel?.el, id]),
 );
-// 1) the venue's own menu order wins, 2) _suggested order, 3) taxonomy order
-const heroNames = Array.isArray(venue.heroDishes) ? venue.heroDishes : [];
-const heroIds = heroNames.map((n) => nameToId.get(n)).filter(Boolean);
+const heroNames = Array.isArray((venue as any).heroDishes) ? (venue as any).heroDishes : [];
+const heroIds = heroNames.map((n: string) => nameToId.get(n)).filter(Boolean) as string[];
 const dishes = [
-  ...heroIds.filter((id) => concepts[id]),
-  ...allDishes.filter((id) => !heroIds.includes(id)),
-].slice(0, dishPhotos.length);
+  ...heroIds.filter((id: string) => concepts[id]),
+  ...allDishes.filter((id) => !heroIds.includes(id as any)),
+].slice(0, 3);
+
+// Primary CTA — the single filled button on the page
+const phoneHref = venue.phoneHref;
+const ctaHref = primaryCta?.href ?? phoneHref;
+const ctaLabel = primaryCta?.label ?? t(locale, 'nav.reserve');
+
+// Drawer content — graceful degradation: hide the whole trigger when empty
+const mentionDishes = (socialProof?.dishMentions ?? []).filter(Boolean);
+const mentionQuotes = (socialProof?.quotes ?? []).filter((q: any) => q && q.text);
+const hasDrawer = mentionDishes.length > 0 || mentionQuotes.length > 0;
 ---
 <Layout locale={locale} hasEn={true}>
-  
 
   <section class="hero">
     <Image src={heroPhoto} alt={venue.name} widths={[800,1200,1600]} sizes="100vw" loading="eager" fetchpriority="high" />
     <div class="overlay container">
-      <p class="eyebrow">{t(locale, 'hero.eyebrow')}</p>
-      <h1>{t(locale, 'hero.h1')}</h1>
+      {logoPhoto && (
+        <Image class="logo" src={logoPhoto} alt={`${venue.name} — λογότυπο`} widths={[64,128]} sizes="64px" loading="eager" />
+      )}
+      <h1>{venue.name}</h1>
       <p class="sub">{t(locale, 'hero.sub')}</p>
       <div class="cta">
-        <a class="btn btn-primary" href={venue.phoneHref}>{t(locale, 'hero.cta_primary')}</a>
-        <a class="btn btn-ghost" href="/menu">{t(locale, 'hero.cta_secondary')}</a>
+        <a class="btn btn-primary" href={ctaHref}>{ctaLabel}</a>
       </div>
-      <p class="meta">{t(locale, 'hero.meta_hours')} · {t(locale, 'hero.meta_rating')}</p>
+      <p class="meta">{t(locale, 'hero.meta_hours')}</p>
     </div>
   </section>
 
-  <section class="section container split scroll-reveal">
-    <div class="narrow">
-      <p class="eyebrow">{t(locale, 'story.eyebrow')}</p>
-      <h2>{t(locale, 'story.h2')}</h2>
-      <p>{t(locale, 'story.p1')}</p>
-      <a class="btn btn-ghost" href="/story">{t(locale, 'nav.story')} →</a>
-    </div>
-    <Image class="frame" src={storyPhoto} alt="Η φωτιά και το τζάκι της ταβέρνας" widths={[600,900]} sizes="(min-width: 800px) 50vw, 100vw" loading="lazy" />
-  </section>
+  {quote && quote.text && (
+    <section class="quote-band scroll-reveal">
+      <blockquote class="container">
+        «{quote.text}»
+        {quote.attribution && <footer class="attribution">{t(locale, 'quote.attribution')}{quote.attribution}</footer>}
+      </blockquote>
+    </section>
+  )}
 
   <section class="section container scroll-reveal">
     <p class="eyebrow">{t(locale, 'menu.eyebrow')}</p>
     <h2>{t(locale, 'home.dishes_h2')}</h2>
     <ul class="cards">
-      {dishes.map((d, i) => (
+      {dishes.map((d: string, i: number) => (
         <li class="card float-block">
-          <Image src={dishPhotos[i]} alt="" widths={[400,600]} sizes="(min-width: 800px) 30vw, 100vw" loading="lazy" />
+          {dishPhotos[i] && (
+            <Image src={dishPhotos[i]} alt="" widths={[400,600]} sizes="(min-width: 800px) 30vw, 100vw" loading="lazy" />
+          )}
           <h3>{label(d, locale)}</h3>
         </li>
       ))}
     </ul>
-    <a class="btn btn-ghost" href="/menu">{t(locale, 'nav.menu')} →</a>
+    {hasDrawer && (
+      <button class="btn btn-ghost more-dishes-trigger" type="button" data-open-drawer>
+        {t(locale, 'home.dish_mentions_cta')} →
+      </button>
+    )}
   </section>
 
-  <section class="quote-band scroll-reveal">
-    <img src="/img/quote-band.jpg" alt="" aria-hidden="true" loading="lazy" onerror="this.remove()" />
-    <blockquote class="container">{t(locale, 'home.quote')}</blockquote>
-  </section>
-
-  <Reviews locale={locale} />
-
-  <section class="section container split reverse signature">
-    <div class="narrow">
-      <p class="eyebrow">{t(locale, 'private.eyebrow')}</p>
-      <h2>{t(locale, 'private.h2')}</h2>
-      <p>{t(locale, 'private.p1')}</p>
-      <a class="btn btn-primary" href="/private">{t(locale, 'private.cta')}</a>
-    </div>
-    <Image class="frame" src={privatePhoto} alt="Ιδιωτική τραπεζαρία" widths={[600,900]} sizes="(min-width: 800px) 50vw, 100vw" loading="lazy" />
-  </section>
+  {hasDrawer && (
+    <dialog id="more-dishes" class="more-dishes">
+      <div class="more-dishes__body">
+        <button class="more-dishes__close" type="button" data-close-drawer aria-label={t(locale, 'home.drawer_close')}>×</button>
+        <h2 class="more-dishes__title">{t(locale, 'home.drawer_title')}</h2>
+        {mentionDishes.length > 0 && (
+          <>
+            <h3 class="more-dishes__subtitle">{t(locale, 'home.drawer_mentioned_h2')}</h3>
+            <ul class="more-dishes__list">
+              {mentionDishes.map((d: string) => <li>{d}</li>)}
+            </ul>
+          </>
+        )}
+        {mentionQuotes.length > 0 && (
+          <ul class="more-dishes__quotes">
+            {mentionQuotes.map((q: any) => {
+              // Avoid "Επισκέπτης Google, Google": only append the source when
+              // the attribution does not already name it.
+              const attr = q.attribution ?? '';
+              const showSource = q.source && !attr.toLowerCase().includes(String(q.source).toLowerCase());
+              return (
+                <li>
+                  <blockquote>«{q.text}»</blockquote>
+                  <p class="quote-source">— {attr}{showSource ? `, ${q.source}` : ''}{q.date ? ` · ${q.date}` : ''}</p>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+        <p class="more-dishes__note">{t(locale, 'home.drawer_note')}</p>
+      </div>
+    </dialog>
+  )}
 
   <section class="section container info">
-    <div><h2>{t(locale, 'contact.where')}</h2><p>{t(locale, 'contact.address')}</p><a href="https://maps.google.com/?q=Η+Παλιά+Βυτίνα+Βυτίνα">{t(locale, 'contact.directions')}</a></div>
-    <div><h2>{t(locale, 'contact.when')}</h2><p>{t(locale, 'hero.meta_hours')}<br />{t(locale, 'book.help.time')}</p></div>
-    <div><h2>{t(locale, 'contact.phone')}</h2><p><a href={venue.phoneHref}>{venue.phone}</a></p><a class="btn btn-primary" href={venue.phoneHref}>{t(locale, 'nav.reserve')}</a></div>
+    <div>
+      <h2>{t(locale, 'contact.where')}</h2>
+      <p>{venue.street ? `${venue.street}, ` : ''}{venue.locality}</p>
+      <a href={`https://maps.google.com/?q=${encodeURIComponent(venue.name + ' ' + venue.locality)}`} rel="noopener" target="_blank">{t(locale, 'contact.directions')} →</a>
+    </div>
+    <div>
+      <h2>{t(locale, 'contact.when')}</h2>
+      <p>{t(locale, 'hero.meta_hours')}</p>
+    </div>
+    <div>
+      <h2>{t(locale, 'contact.phone')}</h2>
+      <p><a href={phoneHref}>{venue.phone}</a></p>
+      <a class="btn btn-primary" href={phoneHref}>{ctaLabel}</a>
+    </div>
   </section>
 
-  <section class="era-band container">
-    <p class="eyebrow">{t(locale, 'era.eyebrow')}</p>
-    <h2>{t(locale, 'era.line')}</h2>
-  </section>
-
-  
 </Layout>
+
+<script>
+  const dialog = document.getElementById('more-dishes') as HTMLDialogElement | null;
+  const opener = document.querySelector('[data-open-drawer]');
+  const closer = document.querySelector('[data-close-drawer]');
+  opener?.addEventListener('click', () => dialog?.showModal());
+  closer?.addEventListener('click', () => dialog?.close());
+  dialog?.addEventListener('click', (e) => {
+    if (e.target === dialog) dialog.close();
+  });
+</script>
 
 <style>
 .hero{position:relative; min-block-size:78vh; display:grid; align-items:end; overflow:hidden}
@@ -110,24 +149,33 @@ const dishes = [
 .hero::after{content:''; position:absolute; inset:0; z-index:-1;
   background:linear-gradient(180deg, color-mix(in srgb, var(--c-ink) 20%, transparent) 0%, color-mix(in srgb, var(--c-ink) 88%, transparent) 78%)}
 .overlay{padding-block:var(--sp-9) var(--sp-8); color:var(--c-cream)}
-.overlay h1{max-inline-size:22ch; margin-block:var(--sp-3) var(--sp-4)}
-.sub{font-size:var(--fs-400); color:var(--c-cream); opacity:.9; max-inline-size:52ch}
+.overlay h1{font-size:clamp(2.5rem, 6vw, 5rem); max-inline-size:22ch; margin-block:var(--sp-3) var(--sp-4)}
+.overlay .sub{font-size:var(--fs-400); color:var(--c-cream); opacity:.9; max-inline-size:52ch}
+.overlay .logo{position:relative; z-index:1; inline-size:64px; block-size:64px; object-fit:contain; border-radius:50%; background:var(--c-cream); padding:8px; margin-block-end:var(--sp-4); mix-blend-mode:normal}
 .cta{display:flex; gap:var(--sp-3); flex-wrap:wrap; margin-block:var(--sp-5)}
-.cta .btn-ghost{color:var(--c-cream); border-color:rgba(223,214,194,.45)}
 .meta{font-size:var(--fs-200); color:var(--c-sand); margin:0}
-.split{display:grid; grid-template-columns:1fr 1fr; gap:var(--sp-8); align-items:center}
-.split.reverse{grid-template-columns:1fr 1fr}
-.split.signature{border-inline-start:3px solid var(--c-sign); padding-inline-start:var(--sp-6)}
-.frame{border-radius:var(--radius-md); box-shadow:var(--shadow-lift); object-fit:cover; block-size:100%; max-block-size:560px; inline-size:100%}
 .cards{list-style:none; margin:var(--sp-6) 0; padding:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:var(--sp-5)}
 .card img{aspect-ratio:4/3; object-fit:cover; border-radius:var(--radius-md); margin-block-end:var(--sp-3)}
 .card h3{font-size:var(--fs-500); margin-block-end:var(--sp-1)}
-.price{font-family:var(--font-mono); color:var(--text-muted); font-size:var(--fs-200); margin:0}
-.quote-band{padding-block:var(--sp-9); background:var(--bg-surface); position:relative}
+.quote-band{padding-block:var(--sp-8); background:var(--bg-surface)}
 blockquote{font-family:var(--font-display); font-style:italic; font-size:var(--fs-600); border-inline-start:2px solid var(--accent); padding-inline-start:var(--sp-5); margin:0}
+.attribution{font-family:var(--font-body); font-style:normal; font-size:var(--fs-200); color:var(--text-muted); margin-block-start:var(--sp-3)}
 .info{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:var(--sp-6)}
-.info h3{font-size:var(--fs-300)}
 .info a{color:var(--accent-strong)}
-.era-band{text-align:center; padding-block:var(--sp-8); border-block:1px solid var(--rule)}
-@media (max-width:820px){.split,.split.reverse{grid-template-columns:1fr}}
+.more-dishes{margin:auto; border:none; padding:0; background:var(--bg-surface); color:var(--text-primary); max-inline-size:min(640px, 92vw); border-radius:var(--radius-md); box-shadow:var(--shadow-lift)}
+.more-dishes::backdrop{background:color-mix(in srgb, var(--c-ink) 60%, transparent)}
+.more-dishes__body{padding:var(--sp-6); position:relative; max-block-size:80vh; overflow-y:auto}
+.more-dishes__close{position:absolute; inset-block-start:var(--sp-3); inset-inline-end:var(--sp-3); background:none; border:none; font-size:1.75rem; cursor:pointer; color:var(--text-muted); line-height:1}
+.more-dishes__title{font-family:var(--font-display); font-size:var(--fs-600); margin:0 0 var(--sp-4)}
+.more-dishes__subtitle{font-size:var(--fs-300); text-transform:uppercase; letter-spacing:.08em; color:var(--text-muted); margin-block:var(--sp-4) var(--sp-2)}
+.more-dishes__list{list-style:none; padding:0; margin:0; display:flex; flex-wrap:wrap; gap:var(--sp-2)}
+.more-dishes__list li{padding:var(--sp-2) var(--sp-3); background:color-mix(in srgb, var(--accent) 12%, transparent); border-radius:999px; font-size:var(--fs-300)}
+.more-dishes__quotes{list-style:none; padding:0; margin:var(--sp-4) 0 0}
+.more-dishes__quotes li{margin-block-end:var(--sp-4)}
+.more-dishes__quotes blockquote{font-size:var(--fs-400); border-inline-start-color:var(--accent-strong)}
+.quote-source{font-size:var(--fs-200); color:var(--text-muted); margin-block-start:var(--sp-1)}
+.more-dishes__note{font-size:var(--fs-200); color:var(--text-muted); margin-block-start:var(--sp-4)}
+@media (max-width: 640px){.more-dishes{margin-block-end:0; margin-block-start:auto; border-end-start-radius:0; border-end-end-radius:0; max-inline-size:100%}}
+@media (prefers-reduced-motion: no-preference){.more-dishes[open]{animation: slide-up .25s ease-out}}
+@keyframes slide-up{from{transform:translateY(24px); opacity:0} to{transform:translateY(0); opacity:1}}
 </style>

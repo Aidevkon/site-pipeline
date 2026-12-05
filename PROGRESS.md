@@ -70,6 +70,18 @@ The Frame + Skin split is live (ADR-001). The shell package exists, both venues 
 
 ## Last session
 
+### 2026-12-05 — Standardized restaurant landing (5 blocks + drawer)
+
+- **One schema, one landing page for every restaurant microsite.** Locked the 5-block structure: Hero (photo + logo + name + tagline + single filled CTA) → Quote (owner voice) → 3 signature dishes + «Τι λένε οι επισκέπτες» → Info (address/hours/phone) → secondary CTA. No 7-section drift.
+- `venue.schema.json`: added `logo`, `quote {text, attribution}`, `primaryCta {label, href, kind}`, `socialProof {dishMentions[], quotes[]}`.
+- `template/src/pages/index.astro`: full rewrite (175 → 181 lines). Native `<dialog>` drawer (bottom-sheet on mobile, centred modal on desktop), progressive disclosure — hidden entirely when `socialProof` is empty (graceful degradation, no empty state).
+- `scaffold.mjs`: passes `logo`, `quote`, `primaryCta`, `socialProof` into `venue.ts`; copies `venues/<slug>/logo.jpg` into `src/assets/` and `public/img/`.
+- **R-021**: fixed `ERR_FS_CP_EINVAL` when a venue points `photoSourceDir` at its own build output (self-copy must be a no-op).
+- Fixed `heroDishes` injection: the regex wrote outside the `venue` object, so `index.astro` silently fell back to taxonomy order (starters showed instead of signature mains). Now writes inside `as const` and prefers `venue.heroDishes` over the full menu.
+- Fixed `Επισκέπτης Google, Google` duplication in the drawer (only append `source` when the attribution does not already name it).
+- Logos sourced + verified: Παλιά Βυτίνα `mezedopoleio-palia-vitina.gr` (13 kB), Παντελής `@tavernapantelis` `profilePicUrlHD` (1080×1080).
+- Both venues rebuilt and deployed (`site-pipeline` worker v `e68665ae`, live `HTTP 200`). Audit: 6 pass / 1 fail (pre-existing `dir.homepage.magazine-fallback`, unrelated to this change).
+
 ### 2026-12-04 — Editorial pivot (ADR-002)
 
 - Wrote `ADR-002-issue-model.md` (Issue = regional dedication, not editor journey)

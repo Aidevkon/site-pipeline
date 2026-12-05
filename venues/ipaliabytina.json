@@ -131,6 +131,43 @@
     ],
     "quality": "guest"
   },
+  "logo": "logo.jpg",
+  "quote": {
+    "text": "Ένα μεζεδοπωλείο που σε πάει σε άλλη εποχή — και η κουζίνα δεν μένει πίσω.",
+    "attribution": "Οι επισκέπτες"
+  },
+  "primaryCta": {
+    "label": "Κλείσε τραπέζι",
+    "href": "tel:+302745022190",
+    "kind": "phone"
+  },
+  "socialProof": {
+    "dishMentions": [
+      "Κόκορας με χυλοπίτες",
+      "Αγριογούρουνο με σύκα",
+      "Αρνάκι στη γάστρα με σαφράν"
+    ],
+    "quotes": [
+      {
+        "text": "We opted for wild boar and rooster, both dishes were excellent. The decor is surprising, with a great many antique objects.",
+        "attribution": "Επισκέπτης Google",
+        "source": "Google",
+        "date": "2026-11"
+      },
+      {
+        "text": "A place full of character, warmth and unique aesthetics. The flavors are truly unique, meticulously prepared down to the last detail.",
+        "attribution": "Επισκέπτης Google",
+        "source": "Google",
+        "date": "2026-10"
+      },
+      {
+        "text": "Elevated Greek food. I had the lamb liver and would come back here again just for that.",
+        "attribution": "Επισκέπτης Google",
+        "source": "Google",
+        "date": "2026-09"
+      }
+    ]
+  },
   "_go": {
     "confirmed": true,
     "confirmedAt": "2026-12-01T21:49:37.634Z",
@@ -165,5 +202,10 @@
       "slug": "paradosiaki-taverna-pantelis",
       "name": "Παραδοσιακή Ταβέρνα ”Παντελής”"
     }
-  }
+  },
+  "heroDishes": [
+    "Αγριογούρουνο με σύκα",
+    "Κόκορας με χυλοπίτες",
+    "Αρνάκι στη γάστρα με σαφράν"
+  ]
 }

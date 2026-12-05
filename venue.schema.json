@@ -86,6 +86,56 @@
       }
     },
 
+    "logo": {
+      "type": "string",
+      "description": "Path relative to venues/<slug>/, e.g. logo.jpg. The owner's own sign/mark, sourced from their website or Instagram. May be empty for unverified listings that have no logo yet."
+    },
+
+    "quote": {
+      "type": "object",
+      "description": "One-sentence opinion in the venue's own voice for the hero-quote block. Sourced from the owner's bio, IG caption, or the editor's own visit — never invented.",
+      "properties": {
+        "text": { "type": "string", "maxLength": 200 },
+        "attribution": { "type": "string", "description": "e.g. 'Ο ιδιοκτήτης' or 'Οι επισκέπτες' — never a real reviewer name." }
+      }
+    },
+
+    "primaryCta": {
+      "type": "object",
+      "description": "The single filled button on the page. For a taverna this is always the phone-reservation.",
+      "properties": {
+        "label": { "type": "string" },
+        "href": { "type": "string", "description": "tel: or https: URL" },
+        "kind": { "type": "string", "enum": ["phone", "booking", "external"] }
+      }
+    },
+
+    "socialProof": {
+      "type": "object",
+      "description": "Dishes and short anonymous quotes drawn from Google/Instagram reviews. Rendered inside the 'Τι λένε οι επισκέπτες' drawer.",
+      "properties": {
+        "dishMentions": {
+          "type": "array",
+          "description": "Dish names that reviewers or the owner's own captions name by name — mapped to canonical taxonomy labels.",
+          "items": { "type": "string" }
+        },
+        "quotes": {
+          "type": "array",
+          "maxItems": 5,
+          "items": {
+            "type": "object",
+            "required": ["text", "attribution"],
+            "properties": {
+              "text": { "type": "string", "maxLength": 160 },
+              "attribution": { "type": "string", "description": "e.g. 'Επισκέπτης Google' or '@food_ath'" },
+              "source": { "type": "string", "enum": ["Google", "Instagram", "Facebook", "TripAdvisor"] },
+              "date": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+
     "source": {
       "type": "object",
       "description": "provenance for every field that came from outside",

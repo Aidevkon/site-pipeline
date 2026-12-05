@@ -7,7 +7,7 @@
  * (site), public/robots.txt, data/taxonomy.json (menu), i18n (venue strings).
  * Nothing else is touched, so the layout stays identical between runs.
  */
-import { readFileSync, writeFileSync, mkdirSync, cpSync, existsSync, rmSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, cpSync, existsSync, rmSync, copyFileSync } from 'node:fs';
 import { join, dirname, resolve, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { slugify } from './lib/slug.mjs';
@@ -194,12 +194,26 @@ export const socials = ${JSON.stringify(venue.socials ?? [], null, 2)} as const;
 
 export const seasonality = ${JSON.stringify(venue.seasonality ?? { enabled: false }, null, 2)} as const;
 
+export const logo = ${q(venue.logo ?? '')};
+export const quote = ${JSON.stringify(venue.quote ?? null, null, 2)} as const;
+export const primaryCta = ${JSON.stringify(venue.primaryCta ?? { label: 'Κλείσε τραπέζι', href: phoneHref, kind: 'phone' }, null, 2)} as const;
+export const socialProof = ${JSON.stringify(venue.socialProof ?? { dishMentions: [], quotes: [] }, null, 2)} as const;
 export const label = (locale: Locale) => (locale === 'en' ? venue.nameEn : venue.name);
 `;
-const heroDishes = (venue.menu ?? [])
+// heroDishes: the venue's own curated signature order when present; otherwise
+// the full menu (already in taxonomy order). It must live INSIDE the `venue`
+// object literal — index.astro reads venue.heroDishes to pick the 3 visible cards.
+const heroDishNames = Array.isArray(venue.heroDishes)
+  ? venue.heroDishes.map((d) => (typeof d === 'string' ? d : d?.name)).filter(Boolean)
+  : [];
+const menuDishes = (venue.menu ?? [])
   .flatMap((sec) => (sec.dishes ?? []).map((d) => (typeof d === 'string' ? d : d.name)))
   .filter(Boolean);
-venueTs = venueTs.replace(/\n\};?\s*$/, `\n  heroDishes: ${JSON.stringify(heroDishes)},\n};\n`);
+const heroDishes = heroDishNames.length ? heroDishNames : menuDishes;
+venueTs = venueTs.replace(
+  /(\n\} as const;)/,
+  `\n  heroDishes: ${JSON.stringify(heroDishes)},\n} as const;`
+);
 writeFileSync(join(out, 'src/data/venue.ts'), venueTs);
 
 /* ---------- src/data/venue.meta.json (audit-only) ---------- */
@@ -281,6 +295,18 @@ if (!baseDone) {
 cfg = cfgLines.join('\n');
 writeFileSync(cfgPath, cfg);
 console.log(`  astro base: ${basePath}`);
+
+/* ---------- public/favicon.svg + apple-touch-icon.png (per-venue identity) ---------- */
+// Each venue folder may carry its own favicon.svg and apple-touch-icon.png;
+// if present, they override the shared default so the browser tab shows the
+// venue's initials + signature accent. If absent, the shell default is used.
+for (const iconFile of ['favicon.svg', 'apple-touch-icon.png']) {
+  const src = join(venueDir, iconFile);
+  if (existsSync(src)) {
+    copyFileSync(src, join(out, 'public', iconFile));
+    console.log(`  ${iconFile}: from venues/${venue.slug}/`);
+  }
+}
 
 /* ---------- public/robots.txt (central host + base) ---------- */
 writeFileSync(
@@ -405,9 +431,16 @@ const assetDir = join(out, 'src/assets');
 mkdirSync(imgDir, { recursive: true });
 const srcPhotos = venue.photoSourceDir;
 if (srcPhotos && existsSync(srcPhotos)) {
+  const srcReal = resolve(srcPhotos);
+  const dstReal = resolve(imgDir);
   for (const name of ['hero.jpg', 'story.jpg', 'private.jpg', 'dish1.jpg', 'dish2.jpg', 'dish3.jpg']) {
-    const from = join(srcPhotos, name);
-    if (existsSync(from)) { cpSync(from, join(imgDir, name)); }
+    const from = join(srcReal, name);
+    const to = join(dstReal, name);
+    // R-021: never copy a file onto itself. A venue may legitimately point
+    // photoSourceDir at its own build output to preserve curated photos across
+    // re-scaffolds; that must be a no-op, not an ERR_FS_CP_EINVAL crash.
+    if (resolve(from) === resolve(to)) continue;
+    if (existsSync(from)) cpSync(from, to);
   }
 }
 // guarantee: every jpg in public/img/ is also available for <Image /> imports
@@ -415,6 +448,13 @@ mkdirSync(assetDir, { recursive: true });
 for (const name of ['hero.jpg', 'story.jpg', 'private.jpg', 'dish1.jpg', 'dish2.jpg', 'dish3.jpg']) {
   const from = join(imgDir, name);
   if (existsSync(from)) cpSync(from, join(assetDir, name));
+}
+// logo: source lives at venues/<slug>/logo.jpg (owner's own mark), copied
+// into src/assets so <Image /> can optimize it. Missing logo = not fatal.
+const logoSrc = join(PIPE, 'venues', venue.slug, venue.logo ?? 'logo.jpg');
+if (existsSync(logoSrc)) {
+  cpSync(logoSrc, join(assetDir, 'logo.jpg'));
+  cpSync(logoSrc, join(imgDir, 'logo.jpg'));
 }
 
 
