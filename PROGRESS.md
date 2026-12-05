@@ -116,3 +116,9 @@ The Frame + Skin split is live (ADR-001). The shell package exists, both venues 
 | Beatanalytics Apify actor ignores `photoCategories` | cannot isolate menu photos | Accept — menu photo does not exist (verified 744 + 21 photos + OCR) | accepted |
 | Browser extractor escapes `+` and `-` in content | false-positive bugs (R-018) | Verify against `dist/*.html` bytes, not browser output | accepted |
 | `data-brand` has no observable effect today | silent unskinned pages if `:root` defaults change | Forward-compat aliasing or audit `data-brand` presence | open |
+
+### 2026-12-06 — Dish grid: 1 column mobile / 3 desktop, never 2+1
+
+- Browser annotation on Pantelis: the three dish cards wrapped 2+1 at mid widths because `.cards{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}` resolves to 2 columns between ~520px and ~820px.
+- Fix: `grid-template-columns:1fr` by default, `repeat(3,1fr)` at `min-width: 820px`. The three dishes now always read as a set — one column or three, never a ragged wrap. Verified live at 655px (1 column, y=0/505/1012) and 1280px (3 columns, equal widths).
+- Also re-curated Pantelis photos in a prior commit; `heroAlt` prevents the alt from duplicating the h1.

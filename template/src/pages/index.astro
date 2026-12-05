@@ -154,7 +154,10 @@ const hasDrawer = mentionDishes.length > 0 || mentionQuotes.length > 0;
 .overlay .logo{position:relative; z-index:1; inline-size:64px; block-size:64px; object-fit:contain; border-radius:50%; background:var(--c-cream); padding:8px; margin-block-end:var(--sp-4); mix-blend-mode:normal}
 .cta{display:flex; gap:var(--sp-3); flex-wrap:wrap; margin-block:var(--sp-5)}
 .meta{font-size:var(--fs-200); color:var(--c-sand); margin:0}
-.cards{list-style:none; margin:var(--sp-6) 0; padding:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:var(--sp-5)}
+/* Dish cards: always a single row of 3 on desktop, one column on mobile.
+   Never 2+1 — the group must read as a set, not as a ragged wrap. */
+.cards{list-style:none; margin:var(--sp-6) 0; padding:0; display:grid; grid-template-columns:1fr; gap:var(--sp-5)}
+@media (min-width: 820px){.cards{grid-template-columns:repeat(3,1fr)}}
 .card img{aspect-ratio:4/3; object-fit:cover; border-radius:var(--radius-md); margin-block-end:var(--sp-3)}
 .card h3{font-size:var(--fs-500); margin-block-end:var(--sp-1)}
 .quote-band{padding-block:var(--sp-8); background:var(--bg-surface)}
