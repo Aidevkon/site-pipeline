@@ -37,10 +37,12 @@ const hasDrawer = mentionDishes.length > 0 || mentionQuotes.length > 0;
 
   <section class="hero">
     <Image src={heroPhoto} alt={venue.heroAlt ?? venue.name} widths={[800,1200,1600]} sizes="100vw" loading="eager" fetchpriority="high" />
-    <div class="overlay container">
-      {logoPhoto && (
+    {logoPhoto && (
+      <div class="hero-logo">
         <Image class="logo" src={logoPhoto} alt={`${venue.name} — λογότυπο`} widths={[96,192]} sizes="96px" loading="eager" />
-      )}
+      </div>
+    )}
+    <div class="overlay container">
       <h1>{venue.name}</h1>
       <p class="sub">{t(locale, 'hero.sub')}</p>
       <div class="cta">
@@ -151,6 +153,8 @@ const hasDrawer = mentionDishes.length > 0 || mentionQuotes.length > 0;
 .overlay{padding-block:var(--sp-9) var(--sp-8); color:var(--c-cream)}
 .overlay h1{font-size:clamp(2.5rem, 6vw, 5rem); max-inline-size:22ch; margin-block:var(--sp-3) var(--sp-4)}
 .overlay .sub{font-size:var(--fs-400); color:var(--c-cream); opacity:.9; max-inline-size:52ch}
+.hero-logo{position:absolute; inset-block-start:clamp(1.5rem, 4vw, 3rem); inset-inline:0; z-index:1; text-align:center; pointer-events:none; line-height:0}
+.hero-logo .logo{display:inline-block; inline-size:clamp(80px, 8vw, 112px); block-size:auto; object-fit:contain; margin-inline:auto; vertical-align:middle; filter:drop-shadow(0 4px 12px rgba(0,0,0,.25))}
 .overlay .logo{position:relative; z-index:1; inline-size:96px; block-size:96px; object-fit:contain; margin-block-end:var(--sp-4); mix-blend-mode:normal}
 .cta{display:flex; gap:var(--sp-3); flex-wrap:wrap; margin-block:var(--sp-5)}
 .meta{font-size:var(--fs-200); color:var(--c-sand); margin:0}
