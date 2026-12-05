@@ -1,13 +1,13 @@
 ---
 import '../styles/global.css';
-import '../tinekanes/tokens.css';
-import '../tinekanes/shell.css';
+import '../nastaz/tokens.css';
+import '../nastaz/shell.css';
 import { t, dir, type Locale } from '../i18n/config';
 import { eraForDate } from '../data/era';
 import { socials, venue, directory } from '../data/socials';
-import ShellTopBar from '../tinekanes/ShellTopBar.astro';
-import ShellFooter from '../tinekanes/ShellFooter.astro';
-import VenueFrame from '../tinekanes/VenueFrame.astro';
+import ShellTopBar from '../nastaz/ShellTopBar.astro';
+import ShellFooter from '../nastaz/ShellFooter.astro';
+import VenueFrame from '../nastaz/VenueFrame.astro';
 
 const ld = {
   '@context': 'https://schema.org',
@@ -57,7 +57,7 @@ const enHref = new URL('/en' + (basePath === '/' ? '/' : basePath), Astro.site).
 const ogImage = new URL('/img/hero.jpg', Astro.site).href;
 
 // Shell wiring (Phase 1 — Frame + Skin). The shell provides the thin
-// TINEKANES GUIDE top bar and footer; the VenueFrame exposes the branded skin
+// NASTAZ GUIDE top bar and footer; the VenueFrame exposes the branded skin
 // wrapper and handles the verified/unverified CTA swap.
 const homeHref = locale === 'en' ? '/en/' : '/';
 const langHref = locale === 'el' ? enHref : elHref;

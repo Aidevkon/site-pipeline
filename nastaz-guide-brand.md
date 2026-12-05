@@ -1,4 +1,4 @@
-# Tinekanes Guide — Brand Contract v1
+# Nastaz Guide — Brand Contract v1
 
 **Scope.** This file governs the **directory shell**: the homepage `/`, the prefecture/destination indexes, and the editorial guides. It does **not** replace a venue's own tokens. Each venue keeps its own measured palette and voice; the shell supplies the frame around it.
 
@@ -10,7 +10,7 @@
 
 | | |
 |---|---|
-| **Name** | Tinekanes Guide |
+| **Name** | Nastaz Guide |
 | **Positioning** | Ο ήσυχος οδηγός για την ελληνική περιφέρεια. Editorial, όχι marketplace. |
 | **Reference peers** | Monocle · Kinfolk · Cereal Magazine · Wallpaper City Guides |
 | **Anti-peer** | Tripadvisor, Booking, Yelp, generic travel aggregators |
@@ -127,7 +127,7 @@ High-contrast, light, crisp. The signature colour is **editorial red** — reser
 
 ```
 ┌──────────────────────────────────────┐
-│ TINEKANES GUIDE           [menu]     │ ← sticky 56px, 1px border-bottom
+│ NASTAZ GUIDE           [menu]     │ ← sticky 56px, 1px border-bottom
 ├──────────────────────────────────────┤
 │ ΤΕΥΧΟΣ 01 · ΑΡΚΑΔΙΑ                  │ ← eyebrow (mono, uppercase)
 │ ┌──────────────────────────────────┐ │
@@ -154,7 +154,7 @@ High-contrast, light, crisp. The signature colour is **editorial red** — reser
 │ 03 [thumb] Βυτίνα · Elati · Δημητσάνα│
 │           ΒΥΤΙΝΑ, ΑΡΚΑΔΙΑ: ΟΔΗΓΟΣ... │
 ├──────────────────────────────────────┤
-│ Tinekanes Guide                      │ ← footer
+│ Nastaz Guide                      │ ← footer
 │ Ο οδηγός για όσα αξίζει...           │
 │ © 2026 · Nastazio                    │
 └──────────────────────────────────────┘
@@ -201,16 +201,16 @@ A venue page (`/<prefecture>/<destination>/<slug>/`) belongs to **the venue**. T
 | Body ink | **Venue** | Venue supplies `--v-ink`; not `--tk-ink` |
 | Signature accent | **Venue** | Venue supplies `--v-signature`; not `--tk-signature` |
 | Display font | **Venue** can override | Default: same as shell (Literata). A venue may choose its own Greek-covered display font. **Must still prove Greek** via §3 rule. |
-| Header wordmark | **Shell** | The site header inside a venue page shows the **venue name**, not «Tinekanes Guide». |
-| Footer attribution | **Shell** | Footer **always** shows a breadcrumb: `Αρκαδία / Βυτίνα / <venue>` plus a subtle `Tinekanes Guide` line. |
+| Header wordmark | **Shell** | The site header inside a venue page shows the **venue name**, not «Nastaz Guide». |
+| Footer attribution | **Shell** | Footer **always** shows a breadcrumb: `Αρκαδία / Βυτίνα / <venue>` plus a subtle `Nastaz Guide` line. |
 | Photo treatment | **Venue** | No grain, no filter, no overlay from shell |
 | Scroll-reveal motion | **Venue** | Shell's motion rules do not apply inside the venue |
 
 ### The reverse: what the venue may **not** do
 
 - It may not remove the breadcrumb in the footer. The breadcrumb is a trust marker — it tells the guest they are on a directory, not a standalone site.
-- It may not remove the `Tinekanes Guide` line from the footer. It is the only visible link back to the guide.
-- It may not use an animation that breaks the shell's `prefers-reduced-motion` contract if the page has a `Tinekanes Guide` line at the bottom (i.e. it must respect reduced motion too).
+- It may not remove the `Nastaz Guide` line from the footer. It is the only visible link back to the guide.
+- It may not use an animation that breaks the shell's `prefers-reduced-motion` contract if the page has a `Nastaz Guide` line at the bottom (i.e. it must respect reduced motion too).
 
 ### What the shell may **not** do
 
@@ -299,7 +299,7 @@ PY
 | Shell tokens | Vytina's palette (measured for the venue) | Warm Parchment (this file) |
 | Shell fonts | GFS Didot + Inter | Literata + Source Sans 3 |
 | Venue tokens | Vytina's palette by inherit | **Unchanged** — each venue keeps its own `design-tokens.md` |
-| Footer on venue pages | Venue brand only | Venue brand + breadcrumb + `Tinekanes Guide` line |
+| Footer on venue pages | Venue brand only | Venue brand + breadcrumb + `Nastaz Guide` line |
 | Homepage | 404 | 4-level mobile navigator (§5) |
 | Guides | 1 editorial page | Same shell, still per prefecture, unchanged structurally |
 
@@ -438,7 +438,7 @@ A destination page with zero venues does not exist as a file.
 
 1. Rename `template/src/styles/tokens.css` → shell tokens (this file) + per-venue override block.
 2. Rebuild each venue with shell tokens kept out of its page: verify by inspecting computed styles, not just by reading files.
-3. Add the footer breadcrumb `Αρκαδία / Βυτίνα / <venue>` plus the `Tinekanes Guide` line to `template/src/components/Footer.astro`.
+3. Add the footer breadcrumb `Αρκαδία / Βυτίνα / <venue>` plus the `Nastaz Guide` line to `template/src/components/Footer.astro`.
 4. Build the `/` homepage from §5 and §13 — needs `dir.homepage` audit rules.
 5. Build `/arkadia/` and `/arkadia/vytina/` index pages from §13.5.
 6. Re-run contrast verification (§10) if any token changes.

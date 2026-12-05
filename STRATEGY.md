@@ -1,4 +1,4 @@
-# TINEKANES GUIDE — Strategy & Positioning
+# NASTAZ GUIDE — Strategy & Positioning
 
 > **Status:** Draft for alignment. Every line is a claim we must be able to defend.
 > **Companion:** `ADR-001-frame-skin.md` (the architecture decision that implements this strategy).
@@ -78,11 +78,11 @@ This is defensible for three reasons:
 
 ## 4. Positioning statement
 
-> **For travelers inspired by handpicked destinations, Tinekanes Guide is a magazine where each issue is a complete dedication to one region — the villages, food, trails, and history — and where the venues we write about are given real websites, hand-built, and offered to their owners free until claimed. Unlike TripAdvisor, we publish fewer places, and the ones we publish have a site.**
+> **For travelers inspired by handpicked destinations, Nastaz Guide is a magazine where each issue is a complete dedication to one region — the villages, food, trails, and history — and where the venues we write about are given real websites, hand-built, and offered to their owners free until claimed. Unlike TripAdvisor, we publish fewer places, and the ones we publish have a site.**
 
 **Short form (for bios, footers, pitch):**
 
-> **Tinekanes Guide — Editorial in the frame, honest in the skin.**
+> **Nastaz Guide — Editorial in the frame, honest in the skin.**
 
 ---
 
@@ -167,7 +167,7 @@ These are not bugs; they are decisions we haven't needed to make yet. They will 
 
 ## 10. One-paragraph summary (for the pitch deck, for the investor, for the parent who asks)
 
-> **Tinekanes Guide is a magazine of handpicked regions. Each issue is a complete dedication — the villages, the food, the trails, the history — and inside it, the hand-picked venues may be claimed and given a site that looks like it owns it. The magazine justifies the venue; the venue monetizes the magazine. The business model is simple: once we prove editorial trust, verified venues pay for their own domain and dashboard. The competitive moat is not coverage; it is the standard we publish under.**
+> **Nastaz Guide is a magazine of handpicked regions. Each issue is a complete dedication — the villages, the food, the trails, the history — and inside it, the hand-picked venues may be claimed and given a site that looks like it owns it. The magazine justifies the venue; the venue monetizes the magazine. The business model is simple: once we prove editorial trust, verified venues pay for their own domain and dashboard. The competitive moat is not coverage; it is the standard we publish under.**
 
 ---
 

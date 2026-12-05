@@ -31,7 +31,7 @@ const stripTonos = (s: string) => s.normalize("NFD").replace(/\p{M}/gu, "").toUp
 const count = category.venues.length;
 ---
 <ShellLayout
-  title={`${category.label} στη ${destination.label} — Tinekanes Guide`}
+  title={`${category.label} στη ${destination.label} — Nastaz Guide`}
   description={`${count} ${count === 1 ? 'στάση' : 'στάσεις'} για ${category.label.toLowerCase()} στη ${destination.label}.`}
   breadcrumb={[
     { label: prefecture.label, href: `/${prefecture.slug}/` },

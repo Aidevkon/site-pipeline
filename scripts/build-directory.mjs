@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Build the Tinekanes Guide directory site.
+ * Build the Nastaz Guide directory site.
  * Reads venues/*.json + guides/*.json, produces directory-site/src/data/directory.json,
  * then runs astro build in directory-site/ and copies output to out/__directory__/dist/.
  * Pilot-first: only venues with _go.confirmed and guides with _go:true are included.

@@ -65,7 +65,7 @@
         "name": { "type": "string" },
         "type": { "type": "string", "enum": ["editorial", "venue_owner"] }
       },
-      "default": { "name": "Tinekanes Guide", "type": "editorial" },
+      "default": { "name": "Nastaz Guide", "type": "editorial" },
       "description": "Only editorial. No owner-edited guides."
     },
     "hero": {

@@ -43,9 +43,9 @@ The Frame + Skin split is live (ADR-001). The shell package exists, both venues 
 | B | **`_redirects` idempotency** — `assemble.mjs` rebuilt from scratch; duplicate-rule deploy error 100324 resolved. | `1f7c324` |
 | B | **Env-driven `SITE_URL`** — scaffold+audit read from env; wrangler name aligned; both venues rebuilt (44/0). | `881f378` |
 | 2 | **Editorial guides** — `guide.schema.json` + `guides-site/` Astro project + first Vytina guide (`/arkadia/guides/vytina-where-to-stay-and-eat`). | `fdecd32`, `64e8260` |
-| D | **Tinekanes Guide directory shell** — `/`, `/arkadia/`, `/arkadia/vytina/` built from `directory.json`, Swiss Editorial, zero empty states. | `a8499c0` |
+| D | **Nastaz Guide directory shell** — `/`, `/arkadia/`, `/arkadia/vytina/` built from `directory.json`, Swiss Editorial, zero empty states. | `a8499c0` |
 | D | **Modern Swiss Editorial redesign** — `--tk-*` tokens, `@layer`, condensed type scale, red NO. 01 badges, warm-parchment boundary. | `665edd0` |
-| D | **Adopt `ADR-001`** — `tinekanes-shell/` package created (tokens.css, shell.css, ShellTopBar, ShellFooter, VenueFrame, VenueAnchorNav). `Layout.astro` wraps venue content in ShellTopBar + breadcrumb + VenueFrame + ShellFooter. **Every venue page + every directory page now renders the same Frame.** | `d8b3521`, `1685be0`, `bd874c1` |
+| D | **Adopt `ADR-001`** — `nastaz-shell/` package created (tokens.css, shell.css, ShellTopBar, ShellFooter, VenueFrame, VenueAnchorNav). `Layout.astro` wraps venue content in ShellTopBar + breadcrumb + VenueFrame + ShellFooter. **Every venue page + every directory page now renders the same Frame.** | `d8b3521`, `1685be0`, `bd874c1` |
 | D | **CSS surfaces fix (Playwright-mediated)** — root cause: `body` carried venue `--bg-page` and shell regions were transparent → white topbar over dark body, footer failed contrast. Fixed with the **two-surface rule**: `body = --tk-surface`, `.tk-venue = --bg-page`, breadcrumb + footer have explicit shell backgrounds. Verified 17.62 / 5.43 / 12.76 contrast on both venues. | `2ddadaf` |
 | D | **Strategy & ADR alignment** — `STRATEGY.md` (product thesis, positioning, 7 principles, business model, metrics, open questions) + `ADR-001-frame-skin.md` (context, decision, consequences, alternatives, verification checklist). | pending |
 
@@ -65,7 +65,7 @@ The Frame + Skin split is live (ADR-001). The shell package exists, both venues 
   - Documented photo licensing for every `venues/<slug>/photos/`.
 - **Pantelis — hero dishes:** 3 proposed (Κόκκορας, Γιουβετσάκι, Μπιφτέκια). Owner has not confirmed.
 - **Pantelis — menu prices:** unknown. `price_range` is published (€15–25); per-dish prices are not.
-- **`tinekanes-shell` becoming an npm package:** deferred to ADR-002. Today it is copied files; the copy is the contract.
+- **`nastaz-shell` becoming an npm package:** deferred to ADR-002. Today it is copied files; the copy is the contract.
 
 ## Last session
 
@@ -76,7 +76,7 @@ The Frame + Skin split is live (ADR-001). The shell package exists, both venues 
 - Added §11 to STRATEGY (Issue model summary)
 - Confirmed with owner: 5 guides (Δημητσάνα, Στεμνίτσα, Βυτίνα, Λαγκάδια, Μαίναλο Trail) + Γεύσεις Μαινάλου essay
 - Decided levels 1+2 for MVP (Issue 01 + save button)
-- Next: scaffold `tinekanes-magazine/` Astro project (Content Collections, Tailwind, PWA, ViewTransitions)
+- Next: scaffold `nastaz-guide-magazine/` Astro project (Content Collections, Tailwind, PWA, ViewTransitions)
 
 
 **2026-12-04 01:20 EET** — wrote `STRATEGY.md` + `ADR-001-frame-skin.md`, applied owner diffs to the strategy (handpicked destinations, hidden gems, themed-tribute exceptions, traveler instead of weekend traveler), patched the DOX. Preparing commit `feat(pipeline): adopt Frame+Skin ADR and product strategy`.

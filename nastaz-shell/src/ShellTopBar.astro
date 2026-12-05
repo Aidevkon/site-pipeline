@@ -2,7 +2,7 @@
 /**
  * ShellTopBar — thin, always-visible editorial top bar.
  *
- * Renders `TINEKANES GUIDE` on the left (always links to `/`) and a
+ * Renders `NASTAZ GUIDE` on the left (always links to `/`) and a
  * menu group on the right (Οδηγοί, Νομοί). This is the *only* header on a
  * venue page; the venue's own branding lives inside <VenueFrame>.
  *
@@ -31,7 +31,7 @@ const {
 ---
 <header class="tk-topbar" role="banner">
   <div class="tk-topbar__inner">
-    <a class="tk-topbar__brand" href={homeHref}>Tinekanes Guide</a>
+    <a class="tk-topbar__brand" href={homeHref}>Nastaz Guide</a>
     <nav class="tk-topbar__menu" aria-label="shell">
       {menu.map((item) => (
         <a href={item.href}>{item.label}</a>

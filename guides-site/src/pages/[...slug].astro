@@ -35,7 +35,7 @@ const jsonLd = {
   description: guide.description,
   datePublished: guide.publishDate,
   dateModified: guide.updatedDate || guide.publishDate,
-  author: { '@type': 'Organization', name: guide.author?.name || 'Tinekanes Guide' },
+  author: { '@type': 'Organization', name: guide.author?.name || 'Nastaz Guide' },
   inLanguage: 'el',
 };
 const faqJsonLd = guide.faqs && guide.faqs.length ? {
@@ -107,7 +107,7 @@ const allJsonLd = {
     )}
 
     <footer class="meta">
-      <p>Δημοσιεύτηκε {guide.publishDate} · {guide.author?.name || 'Tinekanes Guide'}</p>
+      <p>Δημοσιεύτηκε {guide.publishDate} · {guide.author?.name || 'Nastaz Guide'}</p>
     </footer>
   </article>
 </GuideLayout>

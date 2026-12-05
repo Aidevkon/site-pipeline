@@ -7,7 +7,7 @@
 | **Deciders** | Owner (Aidevkon) + Agent Zero |
 | **Supersedes** | nothing |
 | **Superseded by** | nothing (yet) |
-| **Related** | `STRATEGY.md`, `tinekanes-brand.md`, `AGENTS.md` |
+| **Related** | `STRATEGY.md`, `nastaz-guide-brand.md`, `AGENTS.md` |
 
 ---
 
@@ -30,7 +30,7 @@ We need one decision that resolves both tensions and prevents the drift from ret
 
 ```
 ┌──────────────────────────────────────────────┐
-│  FRAME  (owned by Tinekanes)                 │
+│  FRAME  (owned by Nastaz Guide)                 │
 │  ─────────────────────────────────────────   │
 │  • top bar         • footer                  │
 │  • breadcrumb      • JSON-LD (Restaurant)    │
@@ -56,15 +56,15 @@ We need one decision that resolves both tensions and prevents the drift from ret
 
 | Piece | Lives in | Role |
 |---|---|---|
-| `tokens.css` (`@layer tokens`) | `tinekanes-shell/src/` | Declares the global `--tk-*` contract (surface, ink, muted, sign, borders, gutters, font stacks, type scale) |
-| `shell.css` (`@layer shell`) | `tinekanes-shell/src/` | Owns `.tk-topbar`, `.tk-breadcrumb`, `.tk-footer`, `.tk-venue`, `.tk-venue__nav`, `.tk-venue__next-place` — each with its **own** background and its **own** tokens |
-| `ShellTopBar.astro` | `tinekanes-shell/src/` | Thin bar (`TINEKANES GUIDE` + lang toggle). Always present |
-| `ShellFooter.astro` | `tinekanes-shell/src/` | Tagline + credit line. Always present |
-| `VenueFrame.astro` | `tinekanes-shell/src/` | `<div class="tk-venue" data-brand data-verified>` — the venue's slot. Switches nav vs. next-place CTA |
-| `VenueAnchorNav.astro` | `tinekanes-shell/src/` | Verified-only in-page anchors (Menu, Story, Info). Hidden when `data-verified="false"` |
+| `tokens.css` (`@layer tokens`) | `nastaz-shell/src/` | Declares the global `--tk-*` contract (surface, ink, muted, sign, borders, gutters, font stacks, type scale) |
+| `shell.css` (`@layer shell`) | `nastaz-shell/src/` | Owns `.tk-topbar`, `.tk-breadcrumb`, `.tk-footer`, `.tk-venue`, `.tk-venue__nav`, `.tk-venue__next-place` — each with its **own** background and its **own** tokens |
+| `ShellTopBar.astro` | `nastaz-shell/src/` | Thin bar (`NASTAZ GUIDE` + lang toggle). Always present |
+| `ShellFooter.astro` | `nastaz-shell/src/` | Tagline + credit line. Always present |
+| `VenueFrame.astro` | `nastaz-shell/src/` | `<div class="tk-venue" data-brand data-verified>` — the venue's slot. Switches nav vs. next-place CTA |
+| `VenueAnchorNav.astro` | `nastaz-shell/src/` | Verified-only in-page anchors (Menu, Story, Info). Hidden when `data-verified="false"` |
 | `template/src/styles/tokens.css` | `template/` | Per-venue measured palette + fonts (the skin) |
-| `template/src/tinekanes/*` | `template/` | Copy of the shell package (kept in sync via `scaffold.mjs`) |
-| `directory-site/src/tinekanes/*` | `directory-site/` | Same copy — the directory renders the same Frame |
+| `template/src/nastaz/*` | `template/` | Copy of the shell package (kept in sync via `scaffold.mjs`) |
+| `directory-site/src/nastaz/*` | `directory-site/` | Same copy — the directory renders the same Frame |
 
 ### The two-surface rule (the fix that made this concrete)
 
@@ -102,9 +102,9 @@ The owner-to-be sees `Επόμενη στάση →` and a claim CTA. Once claim
 
 | # | Gain |
 |---|---|
-| 1 | **One product, many skins.** The visitor always knows they are inside Tinekanes; the owner always knows their page is theirs |
+| 1 | **One product, many skins.** The visitor always knows they are inside Nastaz Guide; the owner always knows their page is theirs |
 | 2 | **Scale at near-zero cost.** A new venue is one JSON + one palette + one copy of `template/`; the shell does not change |
-| 3 | **Drift is prevented by construction.** If a shell change breaks the venue, the fix belongs in one place (`tinekanes-shell/src/`), not in N venue folders |
+| 3 | **Drift is prevented by construction.** If a shell change breaks the venue, the fix belongs in one place (`nastaz-shell/src/`), not in N venue folders |
 | 4 | **Auditable claim flow.** `data-verified` is a single attribute; the swap of CTA is a single CSS rule; the audit can prove which state a page is in |
 | 5 | **SEO is guaranteed.** JSON-LD lives in the Frame; every venue gets `Restaurant` schema, hours, rating aggregate, `sameAs`. No venue can accidentally drop it |
 | 6 | **Contrast is verifiable once, reused everywhere.** The Frame owns the text tokens and the backgrounds; contrast can be audited once per pair, not per page |
@@ -115,13 +115,13 @@ The owner-to-be sees `Επόμενη στάση →` and a claim CTA. Once claim
 | # | Cost |
 |---|---|
 | 1 | **A custom venue design must fit the Frame.** A venue that wants a radically different layout (e.g. a 3-column editorial spread) cannot get it without fracturing the model. This is intentional; it is also a boundary we will be asked to break |
-| 2 | **The `directory-site` and `template` both carry a copy of `tinekanes-shell`.** Any change must be re-copied (today via `scaffold.mjs` and a manual copy in `directory-site`). This is duplicate state and it must be enforced by a script or it will drift |
+| 2 | **The `directory-site` and `template` both carry a copy of `nastaz-shell`.** Any change must be re-copied (today via `scaffold.mjs` and a manual copy in `directory-site`). This is duplicate state and it must be enforced by a script or it will drift |
 | 3 | **Verification lives in CSS, not in JS.** `data-verified` toggling is CSS-only. That is a feature (zero JS) but it means a JS-only environment can render the wrong CTA if the attribute is not set server-side. Acceptable for Astro |
-| 4 | **The shell package is not yet an npm package.** It is copied files. Until it becomes `@tinekanes/shell` on a registry or a workspace dependency, the copy is the contract |
+| 4 | **The shell package is not yet an npm package.** It is copied files. Until it becomes `@nastaz-guide/shell` on a registry or a workspace dependency, the copy is the contract |
 
 ### Neutral
 
-- The `--tk-*` namespace is Tinekanes-only. If a future product (e.g. a separate editorial site) reuses the shell, prefix collisions are avoided by keeping `--tk-*` reserved for the shell and `--<product>-*` for others.
+- The `--tk-*` namespace is Nastaz Guide-only. If a future product (e.g. a separate editorial site) reuses the shell, prefix collisions are avoided by keeping `--tk-*` reserved for the shell and `--<product>-*` for others.
 - `@layer` order is `reset, tokens, base, shell, venue` — established in `shell.css`. Any new layer must be added *between* `base` and `venue` if it must be overridable by the skin, or *after* `venue` only if it must win unconditionally. Today nothing needs to.
 
 ---
@@ -134,7 +134,7 @@ The owner-to-be sees `Επόμενη στάση →` and a claim CTA. Once claim
 
 ### B. Full theming — every venue can override every selector
 
-**Rejected.** A venue could override `.tk-topbar` and remove the Tinekanes brand. That destroys the (Frame > custom build) bet: the visitor loses recognisability, the claim pitch loses its reference, and the directory stops feeling like one product.
+**Rejected.** A venue could override `.tk-topbar` and remove the Nastaz Guide brand. That destroys the (Frame > custom build) bet: the visitor loses recognisability, the claim pitch loses its reference, and the directory stops feeling like one product.
 
 ### C. Custom microsite per verified venue (agency model)
 
@@ -170,8 +170,8 @@ Run these checks before declaring the ADR implemented:
 ## 6. References
 
 - `STRATEGY.md` — the product thesis this ADR implements.
-- `tinekanes-brand.md` — the visual identity (Swiss Editorial palette, fonts, voice).
-- `AGENTS.md` — the pipeline contract (what `scaffold.mjs`, `template/`, and `tinekanes-shell/` own).
+- `nastaz-guide-brand.md` — the visual identity (Swiss Editorial palette, fonts, voice).
+- `AGENTS.md` — the pipeline contract (what `scaffold.mjs`, `template/`, and `nastaz-shell/` own).
 - Commit `665edd0` — the first shell redesign (Phase D).
 - Commit `2ddadaf` — the two-surface fix that made the shell enforceable.
 - Commit `b258b10` — confirmation that the Frame is exercised by both venues, not one.
@@ -182,7 +182,7 @@ Run these checks before declaring the ADR implemented:
 
 These are intentionally left to the next ADR (`ADR-002`):
 
-1. **When does `tinekanes-shell` become an npm package?** At 3 venues? At 2 prefectures? When the directory-site and template drift once more?
+1. **When does `nastaz-shell` become an npm package?** At 3 venues? At 2 prefectures? When the directory-site and template drift once more?
 2. **How do verified venues get a custom domain?** The page lives under `/<prefecture>/<destination>/<slug>/` in the shared asset folder. A custom domain is a Cloudflare route, not an ADR — but the *claim contract* may need updating.
 3. **What happens to a guide page that is a venue's own story?** The guide is currently in the Frame (directory site). It should be. But a verified venue's "story" page is venue content. The boundary is correct today; it will be tested.
 

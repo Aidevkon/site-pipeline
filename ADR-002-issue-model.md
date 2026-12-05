@@ -8,7 +8,7 @@
 
 ## Context
 
-Up to `811848e`, the Tinekanes Guide pipeline produced a **venue-first directory**: `/` listed handpicked venues, and guides were a minor discovery surface. That model was correct while there were only two venues.
+Up to `811848e`, the Nastaz Guide pipeline produced a **venue-first directory**: `/` listed handpicked venues, and guides were a minor discovery surface. That model was correct while there were only two venues.
 
 By `2026-12-04`, three facts had become clear:
 

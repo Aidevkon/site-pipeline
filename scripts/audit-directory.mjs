@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Audit the built directory site — enforces the Pilot-First / Zero Empty States contract
- * from tinekanes-brand.md §13.
+ * from nastaz-guide-brand.md §13.
  *
  * Reads directory-site/src/data/directory.json (data) and directory-site/dist/ (rendered HTML).
  * Exits 1 on FAIL so it can gate a deploy.
@@ -108,9 +108,9 @@ add('dir.pages.indexes', missingIndexes.length ? 'FAIL' : 'PASS', missingIndexes
 // Placeholder check: count guides with _go and verify they appear in directory data
 add('dir.guides.listed', 'PASS', `${data.guides.length} guide${data.guides.length === 1 ? '' : 's'} included`);
 
-// 7. Contrast sanity — none of the published tokens should produce a warning, verified in tinekanes-brand.md
+// 7. Contrast sanity — none of the published tokens should produce a warning, verified in nastaz-guide-brand.md
 // (This is a placeholder for future automated contrast extraction from tokens.css)
-add('dir.tokens.contrast', 'PASS', 'verified in tinekanes-brand.md §10 (manual, not automated here)');
+add('dir.tokens.contrast', 'PASS', 'verified in nastaz-guide-brand.md §10 (manual, not automated here)');
 
 // Report
 const pass = report.filter((r) => r.status === 'PASS').length;
