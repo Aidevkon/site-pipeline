@@ -16,6 +16,7 @@
  *   node scripts/check-artifacts.mjs venues/<slug>.json
  */
 import { existsSync, readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { join, dirname, resolve, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -71,5 +72,28 @@ if (missing.length || tooSmall.length) {
   process.exit(5);
 }
 
+// R-022 gate: a venue's own photos must not be byte-identical to the template
+// placeholders. If they match, scaffold will serve another venue's food.
+const templateImg = join(PIPE, 'template', 'public', 'img');
+const venuePhotos = join(dir, 'photos');
+const SLOTS = ['hero.jpg', 'story.jpg', 'dish1.jpg', 'dish2.jpg', 'dish3.jpg'];
+const md5 = (p) => createHash('md5').update(readFileSync(p)).digest('hex');
+const leaks = [];
+if (existsSync(venuePhotos)) {
+  for (const slot of SLOTS) {
+    const vp = join(venuePhotos, slot);
+    const tp = join(templateImg, slot);
+    if (existsSync(vp) && existsSync(tp) && md5(vp) === md5(tp)) {
+      leaks.push(slot);
+    }
+  }
+}
+if (leaks.length) {
+  console.error(`\n✗ R-022 photo leak in ${slug}`);
+  console.error(`  These photos are byte-identical to template placeholders:`);
+  for (const l of leaks) console.error(`    ✗ ${l}`);
+  console.error(`\n  Replace them in ${venuePhotos} with the venue's own photos.`);
+  process.exit(5);
+}
 console.log(`  ✓ artifacts complete for ${slug} (${required.length} files)`);
 process.exit(0);

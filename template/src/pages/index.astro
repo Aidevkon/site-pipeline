@@ -36,7 +36,7 @@ const hasDrawer = mentionDishes.length > 0 || mentionQuotes.length > 0;
 <Layout locale={locale} hasEn={true}>
 
   <section class="hero">
-    <Image src={heroPhoto} alt={venue.name} widths={[800,1200,1600]} sizes="100vw" loading="eager" fetchpriority="high" />
+    <Image src={heroPhoto} alt={venue.heroAlt ?? venue.name} widths={[800,1200,1600]} sizes="100vw" loading="eager" fetchpriority="high" />
     <div class="overlay container">
       {logoPhoto && (
         <Image class="logo" src={logoPhoto} alt={`${venue.name} — λογότυπο`} widths={[64,128]} sizes="64px" loading="eager" />

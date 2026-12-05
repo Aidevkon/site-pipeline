@@ -49,6 +49,7 @@ The Frame + Skin split is live (ADR-001). The shell package exists, both venues 
 | D | **CSS surfaces fix (Playwright-mediated)** — root cause: `body` carried venue `--bg-page` and shell regions were transparent → white topbar over dark body, footer failed contrast. Fixed with the **two-surface rule**: `body = --tk-surface`, `.tk-venue = --bg-page`, breadcrumb + footer have explicit shell backgrounds. Verified 17.62 / 5.43 / 12.76 contrast on both venues. | `2ddadaf` |
 | E | **Rename «Tinekanes» → «Nastaz Guide»** — `tinekanes-shell/` → `nastaz-shell/`, brand doc → `nastaz-guide-brand.md`, `template/src/tinekanes/` → `template/src/nastaz/`, `directory-site/src/tinekanes/` → `directory-site/src/nastaz/`. Imports in `Layout.astro` + `ShellLayout.astro` + page components updated. Copy contract and docs (`AGENTS.md`, `STRATEGY.md`, `ADR-001`, `ADR-002`, `promptinclude`) synced. Verified: `build-directory.mjs` 4 pages, `directory-site` build 4 pages. | `b6a25fa` |
 | D | **Strategy & ADR alignment** — `STRATEGY.md` (product thesis, positioning, 7 principles, business model, metrics, open questions) + `ADR-001-frame-skin.md` (context, decision, consequences, alternatives, verification checklist). | pending |
+| F | **R-022 photo-leak fix + heroAlt** — Pantelis was serving Vytina's photos (byte-identical to template placeholders). Root cause: `scaffold.mjs` copied from `photoSourceDir`, but when a venue had no `photos/` dir, template placeholders survived. Fix: `check-artifacts.mjs` now runs an md5 comparison of `venues/<slug>/photos/{hero,story,dish1-3}.jpg` vs `template/public/img/` and fails with `exit 5` on identical files. Curated 6 IG photos for Pantelis into `venues/paradosiaki-taverna-pantelis/photos/` + `LICENSING.md`. Added `heroAlt` to `venue.schema.json` / `scaffold.mjs` / `template/src/pages/index.astro` (hero alt was falling back to `venue.name`, duplicating the H1 → `a11y.dup-alt` fail). Removed legacy `/private` route from template. Fixed `CENTRAL_HOST` default in audit (was `nastaz-guide.pages.dev`, now `site-pipeline.akntinidis.workers.dev`). Fixed `NextPlaceCta` regex (`/class="next-place"/` → `/tk-venue__next-place/` — the rule was looking for a class the component never emitted). Audit: Pantelis 42/0/1, Vytina 42/0/1. Deployed v `983d0b37`; remote hero md5 `dd0c8e0e` matches local Pantelis, differs from Vytina. | (this commit) |
 
 ## Next (in order)
 
@@ -69,6 +70,16 @@ The Frame + Skin split is live (ADR-001). The shell package exists, both venues 
 - **`nastaz-shell` becoming an npm package:** deferred to ADR-002. Today it is copied files; the copy is the contract.
 
 ## Last session
+
+### 2026-12-05 — R-022 photo-leak fix (Pantelis served Vytina's photos)
+
+- **The bug:** the user reported that «Παντελής» displayed «Παλιά Βυτίνα» photos and colours. md5 comparison proved the files were byte-identical to `template/public/img/` placeholders. The palette was in fact correct — only photos leaked.
+- **Root cause:** `scaffold.mjs` copies from `venue.photoSourceDir`. When a venue had no `photos/` directory, nothing deleted the template placeholders in `public/img/`, so the default Vytina images survived — and an earlier R-021 self-copy no-op preserved them.
+- **Fix (R-022):** `check-artifacts.mjs` now md5-compares `venues/<slug>/photos/{hero,story,dish1-3}.jpg` against `template/public/img/` and exits 5 on an identical pair. Curated 6 owner photos from @tavernapantelis into `venues/paradosiaki-taverna-pantelis/photos/` with `LICENSING.md`.
+- **Hero chosen:** the user picked the grilled steak («Craving this steak»). Downloaded via Apify `instagram-post-scraper`; cropped 16:9. Hero alt no longer duplicates the H1 (`heroAlt` field added to schema/scaffold/template, fixing `a11y.dup-alt`).
+- **Three stale rules fixed while here:** removed legacy `/private` route; `CENTRAL_HOST` default (`nastaz-guide.pages.dev` → `site-pipeline.akntinidis.workers.dev`); `NextPlaceCta` regex (`/class="next-place"/` never matched the emitted `tk-venue__next-place`).
+- **Result:** Pantelis and Vytina both 42 pass / 0 fail / 1 warn. Deployed v `983d0b37`. Remote hero md5 `dd0c8e0e` = local Pantelis ≠ Vytina `618ed455`.
+- **Lesson:** a template placeholder is a leak vector. Any default asset that ships in `template/public/` can silently become another venue's content; every slot needs an md5 gate, not a naming convention.
 
 ### 2026-12-05 — Standardized restaurant landing (5 blocks + drawer)
 

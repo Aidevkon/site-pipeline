@@ -19,11 +19,6 @@ const locale = 'el' as const;
       <p class="muted">{t(locale, 'book.help.time')}</p>
     </div>
 
-    <section class="notes">
-      <h2>{t(locale, 'private.h2')}</h2>
-      <p>{t(locale, 'private.p1')}</p>
-      <a href={venue.phoneHref}>{t(locale, 'private.cta')}</a>
-    </section>
   </main>
   
 </Layout>
@@ -32,6 +27,4 @@ const locale = 'el' as const;
 .call{margin-block:var(--sp-6); padding:var(--sp-5); border:1px solid var(--rule); border-inline-start:3px solid var(--c-sign)}
 .btn-call{font-size:var(--fs-400); padding-block:var(--sp-3); padding-inline:var(--sp-5)}
 .muted{color:var(--text-muted); font-size:var(--fs-200); margin-block:var(--sp-2) 0}
-.notes{margin-block-start:var(--sp-7); border-block-start:1px solid var(--rule); padding-block-start:var(--sp-5)}
-.notes h2{font-size:var(--fs-500)}
 </style>

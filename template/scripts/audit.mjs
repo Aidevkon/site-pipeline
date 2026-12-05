@@ -183,7 +183,7 @@ if (meta) {
   }
 
   // A-036: state A must expose the Next Place cross-link; state B must not.
-  const hasNextPlace = pages.some((p) => /class="next-place"/.test(p.html));
+  const hasNextPlace = pages.some((p) => /tk-venue__next-place/.test(p.html));
   if (meta.verified === false && !hasNextPlace) {
     add('dir.state-a-crosslink', 'FAIL', 'unverified listing missing NextPlaceCta (traffic must not leave the directory)');
   } else if (meta.verified === true && hasNextPlace) {
@@ -206,7 +206,7 @@ if (meta) {
   // /<prefecture>/<destination>/<slug>/ under the central directory host and
   // ship a _redirects file for the legacy flat URL.
   const expectedSegs = [meta.prefecture, meta.destination, meta.slug].filter(Boolean);
-  const CENTRAL_HOST = (process.env.SITE_URL || 'https://nastaz-guide.pages.dev').replace(/^https?:\/\//,'').replace(/\/$/,'');
+  const CENTRAL_HOST = (process.env.SITE_URL || 'https://site-pipeline.akntinidis.workers.dev').replace(/^https?:\/\//,'').replace(/\/$/,'');
   if (expectedSegs.length === 3) {
     const expectedBase = `/${expectedSegs.join('/')}/`;
     const cfgPath = join(ROOT, 'astro.config.mjs');

@@ -5,7 +5,6 @@ const pages = [
   { path: '/', en: true },
   { path: '/menu', en: false },
   { path: '/story', en: false },
-  { path: '/private', en: false },
   { path: '/contact', en: false },
   { path: '/reserve', en: false },
 ];

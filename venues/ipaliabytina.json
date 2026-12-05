@@ -1,211 +1,220 @@
 {
-  "slug": "ipaliabytina",
-  "domain": "www.ipaliabytina.gr",
-  "name": "Η Παλιά Βυτίνα",
-  "nameEn": "Palia Vitina",
-  "locale": "el",
-  "secondLocale": "en",
-  "location": {
-    "lat": 37.6698644,
-    "lng": 22.1827174,
-    "street": "Επαρχιακή Οδός Βυτίνας",
-    "locality": "Βυτίνα",
-    "region": "Αρκαδία",
-    "postalCode": "220 10",
-    "country": "GR"
+ "slug": "ipaliabytina",
+ "domain": "www.ipaliabytina.gr",
+ "name": "Η Παλιά Βυτίνα",
+ "nameEn": "Palia Vitina",
+ "locale": "el",
+ "secondLocale": "en",
+ "location": {
+  "lat": 37.6698644,
+  "lng": 22.1827174,
+  "street": "Επαρχιακή Οδός Βυτίνας",
+  "locality": "Βυτίνα",
+  "region": "Αρκαδία",
+  "postalCode": "220 10",
+  "country": "GR"
+ },
+ "contact": {
+  "phone": "+30 27450 22190",
+  "email": null,
+  "booking": "phone"
+ },
+ "hours": [
+  {
+   "days": [
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday",
+    "Saturday",
+    "Sunday"
+   ],
+   "opens": "12:00",
+   "closes": "23:00",
+   "note": "Οι ώρες κουζίνας τελειώνουν 22:30."
+  }
+ ],
+ "price": {
+  "range": "€20–35",
+  "perPerson": true,
+  "level": "€€",
+  "publishDishPrices": false
+ },
+ "source": {
+  "googlePlaceId": "ChIJz9K0zqqkoRQRyp_C5pgB4-A",
+  "rating": 4.2,
+  "reviewCount": 1273,
+  "website": null,
+  "resolvedAt": "2026-12-01"
+ },
+ "socials": [
+  {
+   "name": "Instagram",
+   "url": "https://www.instagram.com/paliavitina_panoslary/"
   },
-  "contact": {
-    "phone": "+30 27450 22190",
-    "email": null,
-    "booking": "phone"
+  {
+   "name": "Facebook",
+   "url": "https://www.facebook.com/pages/%CE%97-%CE%A0%CE%B1%CE%BB%CE%B9%CE%AC-%CE%92%CF%85%CF%84%CE%AF%CE%BD%CE%B1/574675599281893"
+  }
+ ],
+ "palette": {
+  "ink": "#1D110E",
+  "cream": "#DFD6C2",
+  "accent": "#C89D5A",
+  "signature": "#612F1E",
+  "provenance": "k-means k=10 over 39 venue photos, 457k px, 86% warm"
+ },
+ "menu": [
+  {
+   "section": "Ορεκτικά",
+   "sectionEn": "Starters",
+   "dishes": [
+    "Σιουφίκτα με μυζήθρα",
+    "Χαλαντοδολμάδες",
+    "Μιλφέιγ μελιτζάνας"
+   ]
   },
-  "hours": [
-    {
-      "days": [
-        "Monday",
-        "Tuesday",
-        "Wednesday",
-        "Thursday",
-        "Friday",
-        "Saturday",
-        "Sunday"
-      ],
-      "opens": "12:00",
-      "closes": "23:00",
-      "note": "Οι ώρες κουζίνας τελειώνουν 22:30."
-    }
-  ],
-  "price": {
-    "range": "€20–35",
-    "perPerson": true,
-    "level": "€€",
-    "publishDishPrices": false
-  },
-  "source": {
-    "googlePlaceId": "ChIJz9K0zqqkoRQRyp_C5pgB4-A",
-    "rating": 4.2,
-    "reviewCount": 1273,
-    "website": null,
-    "resolvedAt": "2026-12-01"
-  },
-  "socials": [
-    {
-      "name": "Instagram",
-      "url": "https://www.instagram.com/paliavitina_panoslary/"
-    },
-    {
-      "name": "Facebook",
-      "url": "https://www.facebook.com/pages/%CE%97-%CE%A0%CE%B1%CE%BB%CE%B9%CE%AC-%CE%92%CF%85%CF%84%CE%AF%CE%BD%CE%B1/574675599281893"
-    }
-  ],
-  "palette": {
-    "ink": "#1D110E",
-    "cream": "#DFD6C2",
-    "accent": "#C89D5A",
-    "signature": "#612F1E",
-    "provenance": "k-means k=10 over 39 venue photos, 457k px, 86% warm"
-  },
-  "menu": [
-    {
-      "section": "Ορεκτικά",
-      "sectionEn": "Starters",
-      "dishes": [
-        "Σιουφίκτα με μυζήθρα",
-        "Χαλαντοδολμάδες",
-        "Μιλφέιγ μελιτζάνας"
-      ]
-    },
-    {
-      "section": "Κυρίως",
-      "sectionEn": "Mains",
-      "dishes": [
-        "Αγριογούρουνο με σύκα",
-        "Κόκορας με χυλοπίτες",
-        "Συκώτι αρνιού λεμονάτο",
-        "Μοσχαρίσια μάγουλα με ζυμαρικό",
-        "Αρνάκι στη γάστρα με σαφράν",
-        "Μοσχαράκι ραγού",
-        "Κότσι",
-        "Χοιρινό σκαλοπίνι",
-        "Ριζότο μανιταριών",
-        "Όσπρια"
-      ]
-    },
-    {
-      "section": "Γλυκά",
-      "sectionEn": "Desserts",
-      "dishes": [
-        "Cheesecake με πετροκέρασο",
-        "Μπανοφί",
-        "Τάρτα Μαινάλου"
-      ]
-    },
-    {
-      "section": "Κρασί",
-      "sectionEn": "Wine",
-      "dishes": [
-        "Ρακόμελο"
-      ]
-    }
-  ],
-  "seasonality": {
-    "enabled": true,
-    "peak": "Καλοκαίρι: βουνό, πεζοπορία, δροσιά",
-    "offSeason": "Χειμώνας: τζάκι, χιονοδρομία Μαινάλου, γιορτές",
-    "winterMonths": [
-      11,
-      12,
-      1,
-      2,
-      3
-    ]
-  },
-  "photos": {
-    "hero": "/img/hero.jpg",
-    "story": "/img/story.jpg",
-    "private": "/img/private.jpg",
-    "dishes": [
-      "/img/dish1.jpg",
-      "/img/dish2.jpg",
-      "/img/dish3.jpg"
-    ],
-    "quality": "guest"
-  },
-  "logo": "logo.jpg",
-  "quote": {
-    "text": "Ένα μεζεδοπωλείο που σε πάει σε άλλη εποχή — και η κουζίνα δεν μένει πίσω.",
-    "attribution": "Οι επισκέπτες"
-  },
-  "primaryCta": {
-    "label": "Κλείσε τραπέζι",
-    "href": "tel:+302745022190",
-    "kind": "phone"
-  },
-  "socialProof": {
-    "dishMentions": [
-      "Κόκορας με χυλοπίτες",
-      "Αγριογούρουνο με σύκα",
-      "Αρνάκι στη γάστρα με σαφράν"
-    ],
-    "quotes": [
-      {
-        "text": "We opted for wild boar and rooster, both dishes were excellent. The decor is surprising, with a great many antique objects.",
-        "attribution": "Επισκέπτης Google",
-        "source": "Google",
-        "date": "2026-11"
-      },
-      {
-        "text": "A place full of character, warmth and unique aesthetics. The flavors are truly unique, meticulously prepared down to the last detail.",
-        "attribution": "Επισκέπτης Google",
-        "source": "Google",
-        "date": "2026-10"
-      },
-      {
-        "text": "Elevated Greek food. I had the lamb liver and would come back here again just for that.",
-        "attribution": "Επισκέπτης Google",
-        "source": "Google",
-        "date": "2026-09"
-      }
-    ]
-  },
-  "_go": {
-    "confirmed": true,
-    "confirmedAt": "2026-12-01T21:49:37.634Z",
-    "fingerprint": "85ae8fe5c43fea79"
-  },
-  "prefecture": "arkadia",
-  "prefectureLabel": "Αρκαδία",
-  "destination": "vytina",
-  "destinationLabel": "Βυτίνα",
-  "category": "food",
-  "verified": false,
-  "reviews": {
-    "aggregate": {
-      "rating": 4.2,
-      "total": 1273,
-      "source": "Google",
-      "source_url": "https://www.google.com/maps/place/?q=place_id:ChIJz9K0zqqkoRQRyp_C5pgB4-A",
-      "fetched_at": "2026-12-01",
-      "write_review_url": "https://g.page/r/ChIJz9K0zqqkoRQRyp_C5pgB4-A/review"
-    },
-    "quotes": []
-  },
-  "refresh_policy": {
-    "policy": "manual",
-    "last_scraped_at": "2026-12-01",
-    "next_refresh_at": null,
-    "max_age_days": 180
-  },
-  "directory": {
-    "claim_url": "mailto:hello@example.com?subject=Claim%20Palia%20Vitina",
-    "next_place": {
-      "slug": "paradosiaki-taverna-pantelis",
-      "name": "Παραδοσιακή Ταβέρνα ”Παντελής”"
-    }
-  },
-  "heroDishes": [
+  {
+   "section": "Κυρίως",
+   "sectionEn": "Mains",
+   "dishes": [
     "Αγριογούρουνο με σύκα",
     "Κόκορας με χυλοπίτες",
-    "Αρνάκι στη γάστρα με σαφράν"
+    "Συκώτι αρνιού λεμονάτο",
+    "Μοσχαρίσια μάγουλα με ζυμαρικό",
+    "Αρνάκι στη γάστρα με σαφράν",
+    "Μοσχαράκι ραγού",
+    "Κότσι",
+    "Χοιρινό σκαλοπίνι",
+    "Ριζότο μανιταριών",
+    "Όσπρια"
+   ]
+  },
+  {
+   "section": "Γλυκά",
+   "sectionEn": "Desserts",
+   "dishes": [
+    "Cheesecake με πετροκέρασο",
+    "Μπανοφί",
+    "Τάρτα Μαινάλου"
+   ]
+  },
+  {
+   "section": "Κρασί",
+   "sectionEn": "Wine",
+   "dishes": [
+    "Ρακόμελο"
+   ]
+  }
+ ],
+ "seasonality": {
+  "enabled": true,
+  "peak": "Καλοκαίρι: βουνό, πεζοπορία, δροσιά",
+  "offSeason": "Χειμώνας: τζάκι, χιονοδρομία Μαινάλου, γιορτές",
+  "winterMonths": [
+   11,
+   12,
+   1,
+   2,
+   3
   ]
+ },
+ "photos": {
+  "hero": "/img/hero.jpg",
+  "story": "/img/story.jpg",
+  "dishes": [
+   "/img/dish1.jpg",
+   "/img/dish2.jpg",
+   "/img/dish3.jpg"
+  ],
+  "quality": "owner"
+ },
+ "logo": "logo.jpg",
+ "quote": {
+  "text": "Ένα μεζεδοπωλείο που σε πάει σε άλλη εποχή — και η κουζίνα δεν μένει πίσω.",
+  "attribution": "Οι επισκέπτες"
+ },
+ "primaryCta": {
+  "label": "Κλείσε τραπέζι",
+  "href": "tel:+302745022190",
+  "kind": "phone"
+ },
+ "socialProof": {
+  "dishMentions": [
+   "Κόκορας με χυλοπίτες",
+   "Αγριογούρουνο με σύκα",
+   "Αρνάκι στη γάστρα με σαφράν"
+  ],
+  "quotes": [
+   {
+    "text": "We opted for wild boar and rooster, both dishes were excellent. The decor is surprising, with a great many antique objects.",
+    "attribution": "Επισκέπτης Google",
+    "source": "Google",
+    "date": "2026-11"
+   },
+   {
+    "text": "A place full of character, warmth and unique aesthetics. The flavors are truly unique, meticulously prepared down to the last detail.",
+    "attribution": "Επισκέπτης Google",
+    "source": "Google",
+    "date": "2026-10"
+   },
+   {
+    "text": "Elevated Greek food. I had the lamb liver and would come back here again just for that.",
+    "attribution": "Επισκέπτης Google",
+    "source": "Google",
+    "date": "2026-09"
+   }
+  ]
+ },
+ "_go": {
+  "confirmed": true,
+  "confirmedAt": "2026-12-01T21:49:37.634Z",
+  "fingerprint": "85ae8fe5c43fea79"
+ },
+ "prefecture": "arkadia",
+ "prefectureLabel": "Αρκαδία",
+ "destination": "vytina",
+ "destinationLabel": "Βυτίνα",
+ "category": "food",
+ "verified": false,
+ "reviews": {
+  "aggregate": {
+   "rating": 4.2,
+   "total": 1273,
+   "source": "Google",
+   "source_url": "https://www.google.com/maps/place/?q=place_id:ChIJz9K0zqqkoRQRyp_C5pgB4-A",
+   "fetched_at": "2026-12-01",
+   "write_review_url": "https://g.page/r/ChIJz9K0zqqkoRQRyp_C5pgB4-A/review"
+  },
+  "quotes": []
+ },
+ "refresh_policy": {
+  "policy": "manual",
+  "last_scraped_at": "2026-12-01",
+  "next_refresh_at": null,
+  "max_age_days": 180
+ },
+ "directory": {
+  "claim_url": "mailto:hello@example.com?subject=Claim%20Palia%20Vitina",
+  "next_place": {
+   "slug": "paradosiaki-taverna-pantelis",
+   "name": "Παραδοσιακή Ταβέρνα ”Παντελής”"
+  }
+ },
+ "heroDishes": [
+  "Αγριογούρουνο με σύκα",
+  "Κόκορας με χυλοπίτες",
+  "Αρνάκι στη γάστρα με σαφράν"
+ ],
+ "heroImage": "hero.jpg",
+ "signature": {
+  "dish": "Κόκκορας με χυλοπίτες",
+  "dishEn": "Rooster with hilopites"
+ },
+ "identity": {
+  "differentiator": "Οι αντίκες και η αίσθηση άλλης εποχής",
+  "differentiatorEn": "The antiques and the sense of another era"
+ },
+ "heroAlt": "Η σάλα της Παλιάς Βυτίνας — ξύλο, αντίκες και ζεστό φως"
 }

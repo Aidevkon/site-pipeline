@@ -7,7 +7,7 @@
  * (site), public/robots.txt, data/taxonomy.json (menu), i18n (venue strings).
  * Nothing else is touched, so the layout stays identical between runs.
  */
-import { readFileSync, writeFileSync, mkdirSync, cpSync, existsSync, rmSync, copyFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, cpSync, existsSync, rmSync, copyFileSync, unlinkSync } from 'node:fs';
 import { join, dirname, resolve, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { slugify } from './lib/slug.mjs';
@@ -167,6 +167,7 @@ export const venue = {
   rating: ${q(venue.source?.rating ?? null)},
   reviewCount: ${q(venue.source?.reviewCount ?? null)},
   domain: ${q(venue.domain ?? '')},
+  heroAlt: ${q(venue.heroAlt ?? null)},
 } as const;
 
 export const directory = {
@@ -426,21 +427,38 @@ for (const loc of ['el', 'en']) {
 }
 
 /* ---------- photos ---------- */
+// R-022: when a venue provides photoSourceDir, its own photos MUST replace the
+// template's placeholder jpgs. Without this, an output dir that inherited the
+// template's default images (Vytina-era) keeps serving another venue's food.
 const imgDir = join(out, 'public/img');
 const assetDir = join(out, 'src/assets');
 mkdirSync(imgDir, { recursive: true });
 const srcPhotos = venue.photoSourceDir;
+const PHOTO_SLOTS = ['hero.jpg', 'story.jpg', 'dish1.jpg', 'dish2.jpg', 'dish3.jpg', 'logo.jpg'];
 if (srcPhotos && existsSync(srcPhotos)) {
   const srcReal = resolve(srcPhotos);
   const dstReal = resolve(imgDir);
-  for (const name of ['hero.jpg', 'story.jpg', 'private.jpg', 'dish1.jpg', 'dish2.jpg', 'dish3.jpg']) {
+  // R-022: delete any template placeholder that the venue does not supply.
+  // A missing slot then renders as absent (no image) instead of leaking
+  // another venue's photograph.
+  const provided = new Set(
+    PHOTO_SLOTS.filter((n) => existsSync(join(srcReal, n))),
+  );
+  for (const name of PHOTO_SLOTS) {
+    const to = join(dstReal, name);
+    if (existsSync(to) && !provided.has(name)) {
+      unlinkSync(to);
+      console.log(`  R-022: removed placeholder ${name} (not provided by venue)`);
+    }
+  }
+  for (const name of provided) {
     const from = join(srcReal, name);
     const to = join(dstReal, name);
     // R-021: never copy a file onto itself. A venue may legitimately point
     // photoSourceDir at its own build output to preserve curated photos across
     // re-scaffolds; that must be a no-op, not an ERR_FS_CP_EINVAL crash.
     if (resolve(from) === resolve(to)) continue;
-    if (existsSync(from)) cpSync(from, to);
+    cpSync(from, to);
   }
 }
 // guarantee: every jpg in public/img/ is also available for <Image /> imports
