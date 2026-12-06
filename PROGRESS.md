@@ -117,6 +117,14 @@ The Frame + Skin split is live (ADR-001). The shell package exists, both venues 
 | Browser extractor escapes `+` and `-` in content | false-positive bugs (R-018) | Verify against `dist/*.html` bytes, not browser output | accepted |
 | `data-brand` has no observable effect today | silent unskinned pages if `:root` defaults change | Forward-compat aliasing or audit `data-brand` presence | open |
 
+### 2026-12-06 — Hero IG photo, B&W scroll-reveal, Spotted badge
+
+- Replaced Pantelis hero with a 16:9 crop of the venue's own IG post `DgH0_vNk84J` (horta in the kitchen, tongs + steam). Gemini Vision rated the crop 4/5 as hero. Source and license recorded in `photos/LICENSING.md`.
+- Fixed a real rendering bug: `.hero img` used `z-index: -2` without an isolated stacking context on `.hero`, so the photo painted behind the body background and was invisible. Fix: `isolation: isolate` on `.hero`. Verified live with computed `backgroundImage` on `::after` and a fresh screenshot.
+- **Photography Colour Mode** adopted (new rule in `hospitality-site-design` SKILL.md): hero B&W via progressive enhancement (`@supports (animation-timeline: view())` + `prefers-reduced-motion: reduce` bailout), gallery food stays full colour, default state full colour for Safari/Firefox. Animation range: `cover 50% cover 100%` so the hero is fully grayscale at scrollY=0 and full colour once it leaves the viewport.
+- **SPOTTED BY NASTAZ GUIDE** badge added: centred, terracotta `#B23117`, sits below the visit block and above the next-stop link. It is the first visual marker of the Nastaz Guide network inside a venue microsite.
+- Verified live: `getComputedStyle(heroImg).filter === 'grayscale(1)'` at top, badge text present in DOM, dish gallery full colour.
+
 ### 2026-12-06 — Dish grid: 1 column mobile / 3 desktop, never 2+1
 
 - Browser annotation on Pantelis: the three dish cards wrapped 2+1 at mid widths because `.cards{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}` resolves to 2 columns between ~520px and ~820px.
