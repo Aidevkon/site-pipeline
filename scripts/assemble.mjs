@@ -59,6 +59,12 @@ if (existsSync(dirOut)) {
     cpSync(rootIndex, join(distAll, 'index.html'));
     console.log(`  assembled directory homepage -> dist-all/index.html`);
   }
+  // Copy top-level static assets (favicon.svg, favicon.ico, icon-*, manifest.webmanifest, etc.)
+  for (const entry of readdirSync(dirOut, { withFileTypes: true })) {
+    if (entry.isDirectory()) continue;
+    if (entry.name === 'index.html') continue; // handled above
+    cpSync(join(dirOut, entry.name), join(distAll, entry.name));
+  }
   // Copy prefecture/destination subdirectories
   for (const entry of readdirSync(dirOut, { withFileTypes: true })) {
     if (!entry.isDirectory()) continue;

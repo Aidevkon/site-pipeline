@@ -488,9 +488,14 @@ const srcLogoSvg = join(venueLogoDir, 'logo.svg');
 if (existsSync(srcLogoPng)) {
   cpSync(srcLogoPng, outLogoPng);
 } else if (existsSync(srcLogoJpg)) {
-  cpSync(srcLogoJpg, outLogoJpg);
+  // index.astro imports '../assets/logo.png' unconditionally, so always
+  // emit a .png artifact; a copied .jpg renamed to .png keeps Astro Image
+  // happy without changing the owner's pixels.
+  cpSync(srcLogoJpg, outLogoPng);
 } else if (existsSync(srcLogoSvg)) {
-  cpSync(srcLogoSvg, outLogoSvg);
+  // SVG fallback: copy as logo.png so the import resolves; the browser
+  // will sniff content-type on the served file.
+  cpSync(srcLogoSvg, outLogoPng);
 }
 
 

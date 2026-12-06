@@ -1,5 +1,10 @@
 # central directory redirects — rebuilt from each venue's public/_redirects
 
+# --- ipaliabytina ---
+# Legacy flat URLs → hierarchical directory URL (Phase B)
+/ipaliabytina/*  /arkadia/vytina/ipaliabytina/:splat  301
+/ipaliabytina    /arkadia/vytina/ipaliabytina/  301
+
 # --- paradosiaki-taverna-pantelis ---
 # Legacy flat URLs → hierarchical directory URL (Phase B)
 /paradosiaki-taverna-pantelis/*  /arkadia/vytina/paradosiaki-taverna-pantelis/:splat  301

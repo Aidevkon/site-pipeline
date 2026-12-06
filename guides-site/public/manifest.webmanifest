@@ -1,0 +1,15 @@
+{
+  "name": "Nastaz Guide",
+  "short_name": "Nastaz",
+  "description": "Ένα περιοδικό αφιερωμάτων σε τόπους που αξίζουν.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#EAE4D7",
+  "theme_color": "#EAE4D7",
+  "lang": "el",
+  "icons": [
+    {"src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"},
+    {"src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
