@@ -58,6 +58,7 @@ const hasDrawer = mentionDishes.length > 0 || mentionQuotes.length > 0;
     <div class="overlay container">
       <h1>{venue.name}</h1>
       <p class="sub">{t(locale, 'hero.sub')}</p>
+      <p class="meta">{t(locale, 'hero.meta_hours')}</p>
     </div>
     {/* CTA lives in the thumb zone: absolute bottom-right of the hero, not
         buried in the vertical overlay stack. On a phone the natural thumb
@@ -66,7 +67,6 @@ const hasDrawer = mentionDishes.length > 0 || mentionQuotes.length > 0;
         clears WCAG 2.5.5. */}
     <div class="hero-cta">
       <a class="btn btn-primary" href={ctaHref}>{ctaLabel}</a>
-      <p class="meta">{t(locale, 'hero.meta_hours')}</p>
     </div>
   </section>
 
@@ -189,11 +189,10 @@ const hasDrawer = mentionDishes.length > 0 || mentionQuotes.length > 0;
 /* Hero CTA — thumb zone. Absolute bottom-right of the hero image, outside the
    overlay text column, so on a phone the booking button sits where the thumb
    naturally lands. Min 48px tall to clear WCAG 2.5.5 target size. */
-.hero-cta{position:absolute; inset-block-end:calc(clamp(1.75rem,5vw,3rem) + env(safe-area-inset-bottom,0px)); inset-inline-end:calc(clamp(1.75rem,5vw,3rem) + env(safe-area-inset-right,0px)); z-index:2; display:flex; flex-direction:column; align-items:flex-end; gap:var(--sp-2); text-align:right}
+.hero-cta{position:absolute; inset-block-end:calc(clamp(1.75rem,5vw,3rem) + env(safe-area-inset-bottom,0px)); inset-inline-end:calc(clamp(1.75rem,5vw,3rem) + env(safe-area-inset-right,0px)); z-index:2}
 .hero-cta .btn{min-block-size:48px; display:inline-flex; align-items:center; justify-content:center; padding-block:var(--sp-3); padding-inline:var(--sp-5)}
-@media (max-width:640px){.overlay{padding-block-end:var(--sp-7)}}
+@media (max-width:640px){.overlay{padding-block-end:calc(var(--sp-9) + 56px)}}
 .meta{font-size:var(--fs-200); color:var(--c-sand); margin:0}
-.hero-cta .meta{color:var(--c-cream); text-shadow:0 1px 3px rgba(0,0,0,.55)}
 /* Dish cards: always a single row of 3 on desktop, one column on mobile.
    Never 2+1 — the group must read as a set, not as a ragged wrap. */
 .cards{list-style:none; margin:var(--sp-6) 0; padding:0; display:grid; grid-template-columns:1fr; gap:var(--sp-5)}
