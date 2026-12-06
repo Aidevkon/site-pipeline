@@ -2,9 +2,9 @@
 /**
  * ShellTopBar — thin, always-visible editorial top bar.
  *
- * Renders `NASTAZ GUIDE` on the left (always links to `/`) and a
- * menu group on the right (Οδηγοί, Νομοί). This is the *only* header on a
- * venue page; the venue's own branding lives inside <VenueFrame>.
+ * Renders `NASTAZ GUIDE` on the left (always links to `/`) and an
+ * optional right-side group (no default directory nav). This is the *only*
+ * header on a venue page; the venue's own branding lives inside <VenueFrame>.
  *
  * The breadcrumb is exposed as a slot so callers can place it either inside
  * the top bar or just above the venue frame (see shell.css for both
@@ -13,7 +13,7 @@
 interface Props {
   /** Language-aware link to the guide home (`/` or `/en/`). */
   homeHref?: string;
-  /** Optional right-side menu links; default = guides + prefectures. */
+  /** Optional right-side menu links; default = empty (no directory nav). */
   menu?: Array<{ href: string; label: string }>;
   /** Language switch target, optional. */
   langHref?: string;
@@ -21,10 +21,7 @@ interface Props {
 }
 const {
   homeHref = '/',
-  menu = [
-    { href: '/guides/', label: 'Οδηγοί' },
-    { href: '/prefectures/', label: 'Νομοί' },
-  ],
+  menu = [] as Array<{ href: string; label: string }>,
   langHref = null,
   langLabel = null,
 } = Astro.props;

@@ -6,16 +6,31 @@ Source of truth for where the pipeline work stands. Update at every milestone, i
 
 ## Current phase
 
-**Phase F — Editorial pivot (ADR-002)**
+**Phase G — Two-product architecture locked (2026-12-06)**
 
-Pivot from directory-first to issue-first. Issue = dedication to a region. Venue = footnote.
+The system is **two products**, not three:
 
-Docs updated:
-- NEW: `ADR-002-issue-model.md` — issue model decision
-- UPDATED: `STRATEGY.md` §1, §4, §8, §10, +new §11
-- UPDATED: this file (`PROGRESS.md`)
-- UPDATED: `AGENTS.md` (namespace for magazine project planned)
+**Product 1 — `nastaz-guide-magazine`** (editorial entry point, ADR-002):
+- Home = issue cover → Issue = guide contents → Guide = editorial + inline spots
+- Every spot links out to a venue microsite. No venue list, no venue cards.
 
+**Product 2 — Venue microsites** (under `site-pipeline`):
+- `https://site-pipeline.akntinidis.workers.dev/<prefecture>/<destination>/<slug>/`
+- 5-block landing page (hero, dishes, social proof, story, visit info)
+- Shell top bar is brand-only (no directory links)
+
+**Changes shipped**
+- `run.mjs`: `directory` step **disabled** per ADR-002
+- `assemble.mjs`: no longer copies directory pages, no root `index.html`; adds `/ → 302 magazine`
+- `ShellTopBar.astro`: default menu empty (was `Οδηγοί` + `Νομοί`)
+- Removed `/guides/` + `/prefectures/` routes from `directory-site/` (misfire)
+
+**Live verification (version `c7d5e7a0`)**
+- `GET /` → `302` to magazine ✓
+- venue pages `200` ✓
+- `GET /guides/` + `GET /arkadia/` → `404` ✓
+
+**Phase F — Editorial pivot (ADR-002)** — completed (`64e8260`): pivot from directory-first to issue-first.
 
 **Phase E — shell data wiring + verified-state exercise.**
 

@@ -16,8 +16,8 @@
 - `intake.json` owns the owner questionnaire (core + optional questions, EL/EN, `onMissing`, `impact`).
 - `proposals.json` owns owner-facing options surfaced in the report card.
 - `scripts/lib/` owns shared helpers: `slug`, `answers`, `artifacts`, `leak-guard`, `palette-derive`.
-- `scripts/assemble.mjs` merges per-venue builds, the directory build, and the guides build into `dist-all/` and rebuilds `_redirects` from scratch. **Idempotent**: running twice produces the same file (`1f7c324`).
-- `scripts/build-directory.mjs` builds `directory-site/` from `directory-site/src/data/directory.json`. Never edits `dist-all/` directly.
+- `scripts/assemble.mjs` merges per-venue builds and the guides build into `dist-all/` and rebuilds `_redirects` from scratch, including the root `GET / → 302 magazine` redirect (ADR-002). **Idempotent**: running twice produces the same file (`1f7c324`, `c7d5e7a0`).
+- `scripts/build-directory.mjs` builds `directory-site/` from `directory-site/src/data/directory.json`. **DISABLED in `run.mjs` per ADR-002** — there is no directory homepage. The script remains for reference/utility (e.g. authoring `directory.json`), but `run.mjs` no longer calls it and `assemble.mjs` no longer copies its output.
 - `scripts/build-guides.mjs` builds `guides-site/` from `guides/<slug>.json`.
 - `venues/` is data-only: `<slug>.json`, `<slug>.answers.json`, `<slug>/photos/`, `<slug>/microcopy.md`, `<slug>/taxonomy.skos.json`, `<slug>/design-tokens.md`, `<slug>/brand-direction.md`.
 - `nastaz-shell/` is the **Frame package** (ADR-001). It owns `tokens.css` (`--tk-*` + `@layer`), `shell.css` (`.tk-topbar`, `.tk-breadcrumb`, `.tk-footer`, `.tk-venue`), `ShellTopBar.astro`, `ShellFooter.astro`, `VenueFrame.astro`, `VenueAnchorNav.astro`. It is **copied** (not imported) into `template/src/nastaz/` by `scaffold.mjs` and into `directory-site/src/nastaz/` by `build-directory.mjs`. When the copy contract changes, both copies must change in the same commit.

@@ -151,9 +151,9 @@ if (status !== 0) fail('audit', status, 'the site built but does not meet the qu
 status = step('guides', process.execPath, ['scripts/build-guides.mjs']);
 if (status !== 0) fail('guides', status, 'a guide failed to build — check guides-site/ output');
 
-/* ---- 5a2. directory: build index pages from active venues (zero empty states) ---- */
-status = step('directory', process.execPath, ['scripts/build-directory.mjs']);
-if (status !== 0) fail('directory', status, 'directory build failed — check directory-site/ output');
+/* ---- 5a2. directory: DISABLED per ADR-002 (issue-first). ----
+ * The root is a 302 to the magazine; there is no directory homepage.
+ * Static assets (favicon, manifest) come from the venue templates themselves. */
 
 /* ---- 5b. assemble: place build output in the shared directory tree ---- */
 status = step('assemble', process.execPath, ['scripts/assemble.mjs', venuePath]);

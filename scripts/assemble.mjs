@@ -49,41 +49,11 @@ mkdirSync(target, { recursive: true });
 cpSync(distSrc, target, { recursive: true });
 console.log(`  assembled ${slug} -> dist-all/${prefecture}/${destination}/${slug}/`);
 
-// Phase 2c: directory pages (/ , /<prefecture>/ , /<prefecture>/<destination>/).
-// out/__directory__/dist/  ->  dist-all/  (index.html, arkadia/, _astro/)
-const dirOut = join(PIPE, 'out', '__directory__', 'dist');
-if (existsSync(dirOut)) {
-  // Merge the top-level index.html (root)
-  const rootIndex = join(dirOut, 'index.html');
-  if (existsSync(rootIndex)) {
-    cpSync(rootIndex, join(distAll, 'index.html'));
-    console.log(`  assembled directory homepage -> dist-all/index.html`);
-  }
-  // Copy top-level static assets (favicon.svg, favicon.ico, icon-*, manifest.webmanifest, etc.)
-  for (const entry of readdirSync(dirOut, { withFileTypes: true })) {
-    if (entry.isDirectory()) continue;
-    if (entry.name === 'index.html') continue; // handled above
-    cpSync(join(dirOut, entry.name), join(distAll, entry.name));
-  }
-  // Copy prefecture/destination subdirectories
-  for (const entry of readdirSync(dirOut, { withFileTypes: true })) {
-    if (!entry.isDirectory()) continue;
-    if (entry.name === '_astro') continue; // handled below
-    const src = join(dirOut, entry.name);
-    const dst = join(distAll, entry.name);
-    if (!existsSync(dst)) mkdirSync(dst, { recursive: true });
-    cpSync(src, dst, { recursive: true });
-    console.log(`  assembled directory /${entry.name}/`);
-  }
-  // Merge directory _astro assets (namespaced to avoid clobbering venue CSS)
-  const dirAstro = join(dirOut, '_astro');
-  if (existsSync(dirAstro)) {
-    const dst = join(distAll, '_astro');
-    mkdirSync(dst, { recursive: true });
-    cpSync(dirAstro, dst, { recursive: true });
-    console.log(`  merged directory _astro assets`);
-  }
-}
+// Phase 2c (directory pages): REMOVED per ADR-002 (issue-first).
+// The root is a / -> magazine 302 redirect (below); there is no directory
+// homepage, no /<prefecture>/ index, no /<prefecture>/<destination>/ index.
+// Static assets (favicon, manifest, icons) come from each venue's template
+// public/ directory and are assembled into the venue's own subfolder.
 
 // Phase 2b: editorial guides live under <prefecture>/guides/<slug>/.
 // out/__guides__/dist/guides/<slug>/  ->  dist-all/<prefecture>/guides/<slug>/*
@@ -130,7 +100,12 @@ for (const entry of readdirSync(outDir, { withFileTypes: true })) {
   blocks.push(`\n# --- ${entry.name} ---\n${body}\n`);
   contributed++;
 }
+// Per ADR-002 (issue-first), the root has no directory homepage. The root is a
+// 302 to the editorial magazine. Exact-match `/` so venue paths are untouched.
+const magazineUrl = process.env.NASTAZ_MAGAZINE_URL || 'https://nastaz-guide-magazine.akntinidis.workers.dev/';
+blocks.push(`\n# --- root -> magazine (ADR-002) ---\n/  ${magazineUrl}  302\n`);
 writeFileSync(join(distAll, '_redirects'), blocks.join(''));
 console.log(`  _redirects rebuilt (${contributed} venue${contributed === 1 ? '' : 's'})`);
+console.log(`  root / -> ${magazineUrl} (302)`);
 
 console.log('assemble: OK');

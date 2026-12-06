@@ -9,3 +9,6 @@
 # Legacy flat URLs → hierarchical directory URL (Phase B)
 /paradosiaki-taverna-pantelis/*  /arkadia/vytina/paradosiaki-taverna-pantelis/:splat  301
 /paradosiaki-taverna-pantelis    /arkadia/vytina/paradosiaki-taverna-pantelis/  301
+
+# --- root -> magazine (ADR-002) ---
+/  https://nastaz-guide-magazine.akntinidis.workers.dev/  302
