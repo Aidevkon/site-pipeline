@@ -15,6 +15,7 @@
  * Usage:
  *   node scripts/run.mjs venues/<slug>.json
  *   node scripts/run.mjs venues/<slug>.json --preview
+ *   node scripts/run.mjs venues/<slug>.json --deploy
  *   node scripts/run.mjs venues/<slug>.json --force --allow-unstyled
  *
  * Never pipe this into tail/head when the exit code matters: the pipeline's
@@ -35,6 +36,7 @@ if (!venueArg) {
   process.exit(2);
 }
 const wantPreview = argv.includes('--preview');
+const wantDeploy = argv.includes('--deploy');
 const force = argv.includes('--force');
 const allowUnstyled = argv.includes('--allow-unstyled');
 
@@ -166,7 +168,20 @@ if (wantPreview) {
   if (existsSync(urlFile)) previewUrl = readFileSync(urlFile, 'utf8').trim();
 }
 
+/* ---- 6a. deploy (optional) ---- */
+let deployUrl = null;
+if (wantDeploy) {
+  status = step('deploy', 'bash', ['scripts/deploy.sh']);
+  if (status !== 0) fail('deploy', status, 'wrangler deploy failed — check the Cloudflare token at /a0/usr/plugin_data/cloudflare/api_token.txt');
+  deployUrl = 'https://site-pipeline.akntinidis.workers.dev';
+}
+
 summarize();
+if (deployUrl) {
+  line('═');
+  console.log(`DEPLOY   ${deployUrl}`);
+  line('═');
+}
 if (previewUrl) {
   line('═');
   console.log(`PREVIEW  ${previewUrl}`);
