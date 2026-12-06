@@ -58,10 +58,15 @@ const hasDrawer = mentionDishes.length > 0 || mentionQuotes.length > 0;
     <div class="overlay container">
       <h1>{venue.name}</h1>
       <p class="sub">{t(locale, 'hero.sub')}</p>
-      <div class="cta">
-        <a class="btn btn-primary" href={ctaHref}>{ctaLabel}</a>
-      </div>
       <p class="meta">{t(locale, 'hero.meta_hours')}</p>
+    </div>
+    {/* CTA lives in the thumb zone: absolute bottom-right of the hero, not
+        buried in the vertical overlay stack. On a phone the natural thumb
+        arc reaches the bottom-right corner first; keeping the only filled
+        CTA there makes booking one-handed. The min tap height is 48px so it
+        clears WCAG 2.5.5. */}
+    <div class="hero-cta">
+      <a class="btn btn-primary" href={ctaHref}>{ctaLabel}</a>
     </div>
   </section>
 
@@ -181,7 +186,12 @@ const hasDrawer = mentionDishes.length > 0 || mentionQuotes.length > 0;
 .hero-logo{position:absolute; inset-block-start:clamp(1.5rem, 4vw, 3rem); inset-inline:0; z-index:1; text-align:center; pointer-events:none; line-height:0}
 .hero-logo .logo{display:inline-block; inline-size:clamp(80px, 8vw, 112px); block-size:auto; object-fit:contain; margin-inline:auto; vertical-align:middle; filter:drop-shadow(0 4px 12px rgba(0,0,0,.25))}
 .overlay .logo{position:relative; z-index:1; inline-size:96px; block-size:96px; object-fit:contain; margin-block-end:var(--sp-4); mix-blend-mode:normal}
-.cta{display:flex; gap:var(--sp-3); flex-wrap:wrap; margin-block:var(--sp-5)}
+/* Hero CTA — thumb zone. Absolute bottom-right of the hero image, outside the
+   overlay text column, so on a phone the booking button sits where the thumb
+   naturally lands. Min 48px tall to clear WCAG 2.5.5 target size. */
+.hero-cta{position:absolute; inset-block-end:clamp(1.25rem,4vw,2.5rem); inset-inline-end:clamp(1.25rem,4vw,2.5rem); z-index:2}
+.hero-cta .btn{min-block-size:48px; display:inline-flex; align-items:center; justify-content:center; padding-block:var(--sp-3); padding-inline:var(--sp-5)}
+@media (max-width:640px){.overlay{padding-block-end:calc(var(--sp-9) + 56px)}}
 .meta{font-size:var(--fs-200); color:var(--c-sand); margin:0}
 /* Dish cards: always a single row of 3 on desktop, one column on mobile.
    Never 2+1 — the group must read as a set, not as a ragged wrap. */
