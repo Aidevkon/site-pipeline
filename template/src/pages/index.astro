@@ -190,7 +190,7 @@ const hasDrawer = mentionDishes.length > 0 || mentionQuotes.length > 0;
    naturally lands. Min 48px tall to clear WCAG 2.5.5 target size. */
 .hero-cta{display:flex; justify-content:center; margin-block:var(--sp-5) var(--sp-3)}
 .hero-cta .btn{min-block-size:48px; display:inline-flex; align-items:center; justify-content:center; padding-block:var(--sp-3); padding-inline:var(--sp-5)}
-@media (max-width:640px){.overlay{padding-block-end:var(--sp-8)} .overlay h1,.overlay .sub,.overlay .meta{text-align:center; margin-inline:auto}}
+@media (max-width:640px){.overlay{padding-block-end:var(--sp-8)} .overlay h1,.overlay .sub,.overlay .meta{text-align:center; margin-inline:auto} .hero-logo{inset-block-start:60px}}
 .meta{font-size:var(--fs-200); color:var(--c-cream); margin:0; text-shadow:0 1px 3px rgba(0,0,0,.55)}
 /* Dish cards: always a single row of 3 on desktop, one column on mobile.
    Never 2+1 — the group must read as a set, not as a ragged wrap. */
