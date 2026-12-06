@@ -14,6 +14,13 @@ const DIST = join(ROOT, 'dist');
 const report = [];
 const add = (id, status, detail) => report.push({ id, status, detail });
 
+/* ---------- WCAG contrast helpers (used by brand + era checks) ---------- */
+function lum(hex) {
+  const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((x) => (x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+}
+const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+
 if (!existsSync(DIST)) {
   console.error('dist/ not found — run `npm run build` first');
   process.exit(2);
@@ -231,6 +238,50 @@ if (meta) {
   }
 }
 
+/* ---------- 4e. brand surface & CTA contract (Nastaz Guide network) ---------- */
+// The venue microsite is one node in the Nastaz Guide network, so the page
+// SURFACE belongs to the parent: Warm Parchment #E5DFD1. The venue's own
+// palette is expressed in accent roles only (brand, focus, signature rule,
+// hero overlay). Two classes of bug this catches:
+//   - scaffold regenerating tokens.css without the parent brand tokens, so
+//     the body falls back to the shell off-white and the CTA goes transparent;
+//   - a hand edit that replaces the parchment surface with the venue palette.
+const tokensCss = readFileSync(join(ROOT, 'src/styles/tokens.css'), 'utf8');
+const hasParchment = /--c-parchment\s*:\s*#e5dfd1/i.test(tokensCss);
+const hasTerracotta = /--c-terracotta\s*:\s*#b23117/i.test(tokensCss);
+add('brand.parchment-surface', hasParchment && hasTerracotta ? 'PASS' : 'FAIL',
+  hasParchment && hasTerracotta ? 'parent brand tokens present (--c-parchment #E5DFD1, --c-terracotta #B23117)'
+    : `parent brand tokens missing (parchment=${hasParchment}, terracotta=${hasTerracotta}) — scaffold must emit them`);
+
+// CTA contrast: the primary button must be terracotta fill on parchment text,
+// >= 4.5:1. A dark-on-dark button (accent-strong on ink) fails at ~1.8:1 and
+// was shipped once; keep it a hard FAIL.
+const globalCss = readFileSync(join(ROOT, 'src/styles/global.css'), 'utf8');
+const btnRule = globalCss.match(/\.btn-primary\s*\{([^}]*)\}/)?.[1] ?? '';
+const btnBg = btnRule.match(/background\s*:\s*var\(--c-terracotta[^)]*\)/i)?.[0] ?? null;
+const btnColor = btnRule.match(/color\s*:\s*var\(--c-parchment[^)]*\)/i)?.[0] ?? null;
+if (btnBg && btnColor) {
+  const r = ratio('#b23117', '#e5dfd1');
+  add('brand.cta-contrast', r >= 4.5 ? 'PASS' : 'FAIL', `${r.toFixed(2)}:1 terracotta on parchment (min 4.5)`);
+} else {
+  add('brand.cta-contrast', 'FAIL', `.btn-primary must use background:var(--c-terracotta) and color:var(--c-parchment) — found bg=${btnBg ?? 'none'}, color=${btnColor ?? 'none'}`);
+}
+
+// Greek typography: a venue NAME is not a word in prose. It must use the Greek
+// guillemets «», never typewriter "" quotes, in every locale. The quote is a
+// typographic mark, so it appears in title, h1, breadcrumb and quote at once —
+// one typewriter quote in the source leaks four times on the page.
+let guillemetIssues = [];
+for (const p of pages) {
+  const title = p.html.match(/<title>([^<]*)<\/title>/)?.[1] ?? '';
+  const h1 = p.html.match(/<h1[^>]*>([^<]*)<\/h1>/)?.[1] ?? '';
+  for (const [field, val] of [['title', title], ['h1', h1]]) {
+    if (/["“”]/.test(val)) guillemetIssues.push(`${p.rel} ${field}: straight/smart quotes in «${val.slice(0, 60)}»`);
+  }
+}
+add('content.greek-guillemets', guillemetIssues.length ? 'FAIL' : 'PASS',
+  guillemetIssues.length ? guillemetIssues.slice(0, 3).join(' | ') : 'venue names use Greek guillemets «» only');
+
 /* ---------- 5. JS payload ---------- */
 let js = 0;
 for (const e of readdirSync(join(DIST, '_astro')) ) {
@@ -268,12 +319,6 @@ function hexOf(value, scope, depth = 0) {
   if (/^#[0-9a-f]{3}$/i.test(v)) return ('#' + v.slice(1).split('').map((c) => c + c).join('')).toLowerCase();
   return null;
 }
-function lum(hex) {
-  const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((x) => (x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4));
-  return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
-}
-const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
-
 const css = readFileSync(join(ROOT, 'src/styles/tokens.css'), 'utf8');
 const eras = parseTokens(css);
 const pairs = [
