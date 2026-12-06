@@ -6,22 +6,35 @@ import Layout from '../layouts/Layout.astro';
 import { t } from '../i18n/config';
 import { label, concepts } from '../data/taxonomy';
 import { venue, quote, primaryCta, socialProof, directory } from '../data/socials';
+import DishTrack from '../components/DishTrack.astro';
 
 const dishModules = import.meta.glob('../assets/dish*.jpg', { eager: true, import: 'default' }) as Record<string, ImageMetadata>;
 const dishPhotos = Object.keys(dishModules).sort().map((k) => dishModules[k]);
 const locale = 'el' as const;
 
-// 3 signature dishes: venue.heroDishes first, taxonomy order otherwise, capped at 3.
+// 3 signature dishes: venue.heroDishes is the authoritative source (order +
+// name). Each entry may be a string or an object {name, photo, ...}; only the
+// name is read here, because the photos come from src/assets/dish*.jpg.
+// Taxonomy is a fallback for venues that do not declare heroDishes.
 const allDishes = Object.keys(concepts).filter((id) => id.startsWith('dish.'));
-const nameToId = new Map(
-  Object.entries(concepts).map(([id, c]) => [c.prefLabel?.el, id]),
-);
-const heroNames = Array.isArray((venue as any).heroDishes) ? (venue as any).heroDishes : [];
-const heroIds = heroNames.map((n: string) => nameToId.get(n)).filter(Boolean) as string[];
-const dishes = [
-  ...heroIds.filter((id: string) => concepts[id]),
-  ...allDishes.filter((id) => !heroIds.includes(id as any)),
-].slice(0, 3);
+const rawHero = Array.isArray((venue as any).heroDishes) ? (venue as any).heroDishes : [];
+const heroDishNames: string[] = rawHero
+  .map((d: any) => (typeof d === 'string' ? d : d?.name))
+  .filter((n: any): n is string => typeof n === 'string' && n.length > 0)
+  .slice(0, 3);
+
+// If the venue does not declare 3 hero dishes, top up from taxonomy order so
+// the section is never empty.
+const fallbackNames = allDishes
+  .map((id) => label(id as string, locale))
+  .filter((name) => !heroDishNames.includes(name));
+const signatureNames = [...heroDishNames, ...fallbackNames].slice(0, 3);
+
+// Compose the DishTrack props: label + ordered photo (dish1.jpg, dish2.jpg, …).
+const dishesForTrack = signatureNames.map((name, i) => ({
+  label: name,
+  photo: dishPhotos[i],
+}));
 
 // Primary CTA — the single filled button on the page
 const phoneHref = venue.phoneHref;
@@ -61,25 +74,20 @@ const hasDrawer = mentionDishes.length > 0 || mentionQuotes.length > 0;
     </section>
   )}
 
-  <section class="section container scroll-reveal">
-    <p class="eyebrow">{t(locale, 'menu.eyebrow')}</p>
-    <h2>{t(locale, 'home.dishes_h2')}</h2>
-    <ul class="cards">
-      {dishes.map((d: string, i: number) => (
-        <li class="card float-block">
-          {dishPhotos[i] && (
-            <Image src={dishPhotos[i]} alt="" widths={[400,600]} sizes="(min-width: 800px) 30vw, 100vw" loading="lazy" />
-          )}
-          <h3>{label(d, locale)}</h3>
-        </li>
-      ))}
-    </ul>
+  <div class="scroll-reveal">
+    <DishTrack
+      eyebrow={t(locale, 'menu.eyebrow')}
+      title={t(locale, 'home.dishes_h2')}
+      dishes={dishesForTrack}
+    />
     {hasDrawer && (
-      <button class="btn btn-ghost more-dishes-trigger" type="button" data-open-drawer>
-        {t(locale, 'home.dish_mentions_cta')} →
-      </button>
+      <div class="container">
+        <button class="btn btn-ghost more-dishes-trigger" type="button" data-open-drawer>
+          {t(locale, 'home.dish_mentions_cta')} →
+        </button>
+      </div>
     )}
-  </section>
+  </div>
 
   {hasDrawer && (
     <dialog id="more-dishes" class="more-dishes">

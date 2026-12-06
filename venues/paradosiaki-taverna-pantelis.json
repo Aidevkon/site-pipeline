@@ -1,8 +1,8 @@
 {
   "slug": "paradosiaki-taverna-pantelis",
   "domain": "www.paradosiaki-taverna-pantelis.gr",
-  "name": "Παραδοσιακή Ταβέρνα ”Παντελής”",
-  "nameEn": "Παραδοσιακή Ταβέρνα ”Παντελής”",
+  "name": "Παραδοσιακή Ταβέρνα «Παντελής»",
+  "nameEn": "Παραδοσιακή Ταβέρνα «Παντελής»",
   "locale": "el",
   "secondLocale": "en",
   "cuisine": "Ελληνικό εστιατόριο",
@@ -234,9 +234,9 @@
       "note": "IG named dish"
     },
     {
-      "name": "Χειροποίητα μπιφτέκια",
+      "name": "Μπριζόλα σχάρας",
       "evidence": 1,
-      "photo": "ig_08",
+      "photo": "pantelis_steak",
       "note": "IG post: “Κρέας της ώρας”"
     }
   ],

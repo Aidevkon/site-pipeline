@@ -18,7 +18,7 @@
     },
     {
       "slug": "paradosiaki-taverna-pantelis",
-      "name": "Παραδοσιακή Ταβέρνα ”Παντελής”",
+      "name": "Παραδοσιακή Ταβέρνα «Παντελής»",
       "destination": "vytina",
       "destinationLabel": "Βυτίνα",
       "prefecture": "arkadia",
@@ -79,7 +79,7 @@
         },
         {
           "slug": "paradosiaki-taverna-pantelis",
-          "name": "Παραδοσιακή Ταβέρνα ”Παντελής”",
+          "name": "Παραδοσιακή Ταβέρνα «Παντελής»",
           "destination": "vytina",
           "destinationLabel": "Βυτίνα",
           "prefecture": "arkadia",
@@ -103,7 +103,7 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-06T02:20:41.659Z",
+  "generatedAt": "2026-12-06T03:03:13.849Z",
   "totalVenues": 2,
   "totalGuides": 1
 }

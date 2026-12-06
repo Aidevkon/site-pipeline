@@ -166,6 +166,8 @@ export function renderTokenBlocks(p, venueName) {
       `  --c-ink:${p.ink}; --c-wood:${p.wood}; --c-oxblood:${p.oxblood}; --c-amber:${p.amber};`,
       `  --c-brass-light:${p.brassLight}; --c-stone:${p.stone}; --c-stone-dark:${p.stoneDark};`,
       `  --c-graphite:${p.graphite}; --c-sand:${p.sand}; --c-cream:${p.cream};`,
+      `  /* parent brand — Nastaz Guide network surface & CTA (non-negotiable) */`,
+      `  --c-parchment:#E5DFD1; --c-terracotta:#B23117;`,
       `  /* signature */`,
       `  --c-sign:${p.sign}; --c-sign-deep:${p.signDeep}; --c-sign-soft:${p.signSoft};`,
     ].join('\n  '),
