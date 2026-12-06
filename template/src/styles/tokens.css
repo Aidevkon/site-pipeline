@@ -4,6 +4,8 @@
   --c-ink:#1D110E; --c-wood:#492313; --c-oxblood:#724120; --c-amber:#A06C32;
   --c-brass-light:#C89D5A; --c-stone:#8E8371; --c-stone-dark:#6C5E4D;
   --c-graphite:#3F3935; --c-sand:#BBAE97; --c-cream:#DFD6C2;
+  /* parent brand surfaces (Nastaz Guide) */
+  --c-parchment:#E5DFD1; --c-terracotta:#B23117;
   /* signature (sign & business card) */
   --c-sign:#612F1E; --c-sign-deep:#482217; --c-sign-soft:#704734;
   /* type */
@@ -30,18 +32,21 @@
   --ease-out:cubic-bezier(.22,.61,.36,1); --ease-in-out:cubic-bezier(.4,0,.2,1);
 }
 
-/* ERA: winter (default) — dark, warm, fire glow */
+/* ERA: winter (default) — Nastaz Guide parchment surface, fire-warm accents.
+   The ven ue keeps its identity in BRAND/ACCENT roles only; the page surface is the
+   parent brand's Warm Parchment (#E5DFD1) so the microsite reads as part of the
+   magazine. The dark, warm hero overlay lives in index.astro, not here. */
 [data-era="winter"]{
-  --bg-page:var(--c-ink); --bg-surface:#241711; --bg-sand:var(--c-wood);
-  --c-surface-2:#2A1B14; --c-surface-3:#3F2A20;
-  --text-primary:var(--c-cream); --text-muted:var(--c-stone);
-  --brand:var(--c-oxblood); --accent:var(--c-amber); --accent-strong:var(--c-brass-light);
-  --border:var(--c-graphite); --focus-ring:var(--c-brass-light);
-  --rule:rgba(223,214,194,.18); --glow:var(--shadow-fire);
+  --bg-page:var(--c-parchment); --bg-surface:#DCD5C4; --bg-sand:#CFC4AC;
+  --c-surface-2:#D3C7AE; --c-surface-3:#C5B998;
+  --text-primary:var(--c-ink); --text-muted:#4C3F31;
+  --brand:var(--c-sign); --accent:var(--c-oxblood); --accent-strong:var(--c-amber);
+  --border:var(--c-stone); --focus-ring:var(--c-amber);
+  --rule:rgba(29,17,14,.14); --glow:none;
 }
-/* ERA: summer — cream, stone, oxblood accents */
+/* ERA: summer — same parchment surface, cooler accents */
 [data-era="summer"]{
-  --bg-page:var(--c-cream); --bg-surface:var(--c-sand); --bg-sand:#CFC4AC;
+  --bg-page:var(--c-parchment); --bg-surface:#DCD5C4; --bg-sand:#CFC4AC;
   --c-surface-2:#D3C7AE; --c-surface-3:#AFA186;
   --text-primary:var(--c-ink);
   /* derived from --c-stone-dark (#6C5E4D): darkened to reach 4.5:1 on --bg-sand.

@@ -13,8 +13,11 @@
    overrides so that the cascade resolves predictably.
 
    Venue overrides define [data-brand="<slug>"] blocks that REPLACE these
-   values with the venue's own palette, typography and era. Shell components
-   must ask for semantic tokens (--tk-*), never --c-* or --bg-page.
+   values with the venue's own palette, typography and era. The venue page
+   SURFACE is the parent brand's Warm Parchment -- the venue's palette is
+   expressed in BRAND/ACCENT roles and in the hero overlay, never as the
+   page background. Shell components must ask for semantic tokens (--tk-*),
+   never --c-* or --bg-page.
    ============================================================================ */
 
 @layer tokens, base, shell, venue;
