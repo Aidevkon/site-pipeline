@@ -46,7 +46,7 @@ High-contrast, light, crisp. The signature colour is **editorial red** — reser
 
 ## 3. Typography — Greek-verified stack
 
-**Locked stack:** three fonts, all verified via Google Fonts metadata API for Greek coverage.
+**Current stack (not locked — visual brand is open, pending a new brand ADR, 2026-12-07):** three fonts, all verified via Google Fonts metadata API for Greek coverage. Any replacement must pass the same Greek-coverage check.
 
 | Role | Family | Weights | Greek | Rationale |
 |---|---|---|---|---|

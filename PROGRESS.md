@@ -65,6 +65,7 @@ The Frame + Skin split is live (ADR-001). The shell package exists, both venues 
 | E | **Rename «Tinekanes» → «Nastaz Guide»** — `tinekanes-shell/` → `nastaz-shell/`, brand doc → `nastaz-guide-brand.md`, `template/src/tinekanes/` → `template/src/nastaz/`, `directory-site/src/tinekanes/` → `directory-site/src/nastaz/`. Imports in `Layout.astro` + `ShellLayout.astro` + page components updated. Copy contract and docs (`AGENTS.md`, `STRATEGY.md`, `ADR-001`, `ADR-002`, `promptinclude`) synced. Verified: `build-directory.mjs` 4 pages, `directory-site` build 4 pages. | `b6a25fa` |
 | D | **Strategy & ADR alignment** — `STRATEGY.md` (product thesis, positioning, 7 principles, business model, metrics, open questions) + `ADR-001-frame-skin.md` (context, decision, consequences, alternatives, verification checklist). | pending |
 | F | **R-022 photo-leak fix + heroAlt** — Pantelis was serving Vytina's photos (byte-identical to template placeholders). Root cause: `scaffold.mjs` copied from `photoSourceDir`, but when a venue had no `photos/` dir, template placeholders survived. Fix: `check-artifacts.mjs` now runs an md5 comparison of `venues/<slug>/photos/{hero,story,dish1-3}.jpg` vs `template/public/img/` and fails with `exit 5` on identical files. Curated 6 IG photos for Pantelis into `venues/paradosiaki-taverna-pantelis/photos/` + `LICENSING.md`. Added `heroAlt` to `venue.schema.json` / `scaffold.mjs` / `template/src/pages/index.astro` (hero alt was falling back to `venue.name`, duplicating the H1 → `a11y.dup-alt` fail). Removed legacy `/private` route from template. Fixed `CENTRAL_HOST` default in audit (was `nastaz-guide.pages.dev`, now `site-pipeline.akntinidis.workers.dev`). Fixed `NextPlaceCta` regex (`/class="next-place"/` → `/tk-venue__next-place/` — the rule was looking for a class the component never emitted). Audit: Pantelis 42/0/1, Vytina 42/0/1. Deployed v `983d0b37`; remote hero md5 `dd0c8e0e` matches local Pantelis, differs from Vytina. | (this commit) |
+| H | **ADR-003 Brand Outlook — Gallery Canvas + Aubergine Ink** — new brand ADR (owner-approved 2026-12-07/08): palette `#F7F5F0` / `#EFECE6` / `#363531` / `#181818` + brand ink `#3B0A45` (14.65:1 AAA), Literata (Greek-verified; Lora/Newsreader have **no Greek**) + Inter for UI, sentence-case article titles (cover caps kept), 36rem column, desktop margin time markers, dual-asset «n» favicon + `LogoIcon`. Kinfolk patterns K1–K6 recorded (K1–K4 shipped). **ADR-002 amendment:** home may carry one guides-only rail «Μέσα στο Τεύχος 01» (4:5 cards, never venues). `nastaz-guide-brand.md` stack marked *not locked*. Applied in `nastaz-guide-magazine` `a53bd8d`, production version `46bf5d3e`. Microsites (Parchment + terracotta badge) **not yet synced** — later phase. | (this commit) |
 
 ## Next (in order)
 
@@ -85,6 +86,13 @@ The Frame + Skin split is live (ADR-001). The shell package exists, both venues 
 - **`nastaz-shell` becoming an npm package:** deferred to ADR-002. Today it is copied files; the copy is the contract.
 
 ## Last session
+
+### 2026-12-08 — ADR-003 Brand Outlook committed
+
+- **What:** `ADR-003-brand-outlook.md` added (palette, typography, rhythm, logo, Kinfolk K1–K6, ADR-002 rail amendment, microsite sync note). `nastaz-guide-brand.md`: «Locked stack» → «Current stack (not locked)».
+- **Already live:** magazine `a53bd8d` / version `46bf5d3e` (home, Vytina, Dimitsana, colophon → HTTP 200).
+- **Open:** `geuseis_mainalou.jpg` has no verified author (replace before guide 06); `editorial@nastaz-guide.gr` not wired (domain not set up, owner deferred); microsite brand sync; K5/K6.
+- **Friction:** Kinfolk K1–K6 were lost to history compaction because they lived only in chat → rule: every benchmark is written to a repo file in the same step. Wrangler promote exited without a success line → always verify with `deployments status` + live `curl`.
 
 ### 2026-12-05 — R-022 photo-leak fix (Pantelis served Vytina's photos)
 
