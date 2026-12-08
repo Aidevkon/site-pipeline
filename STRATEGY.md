@@ -162,6 +162,23 @@ These are not bugs; they are decisions we haven't needed to make yet. They will 
 3. **Who owns a guide page — the editor or the community?** Currently editor-only. Open to guest editors at scale, never to automatic generation.
 4. **How do we handle a venue that refuses to claim?** Keep it listed, mark it unverified forever, or remove it after N months of silence? Current stance: keep it, it is still useful to the guest.
 5. **What happens when a venue closes?** Remove the page, redirect the slug to the destination page, keep the data in `_archive/` for research. Not decided operationally.
+6. **Who actually pays?** (added 2026-12-08, owner-approved). The microsite model in §6 came from instinct, not evidence, and a countryside taverna without a website is often the customer least willing to pay. The real asset may be the **factory** (research → KB → Writer → checks → site in hours), not the microsites. Candidate payers, all **unverified hypotheses**:
+
+   | # | Payer | What they buy | Anti-goal check (§6) |
+   |---|---|---|---|
+   | A | **Guesthouses / Airbnb hosts** in the region | A co-branded «guide for my guests» (QR in room, check-in message link) | OK, no ranking sold. **Strongest candidate:** the host already has the «where do we eat?» problem |
+   | B | **Municipalities, Region, tourism bodies** | Destination content; an issue as a dedication | Risk to independence; requires explicit «in partnership with» label. Slow decisions |
+   | C | **Readers** | Print/PDF issue, subscription, newsletter | Clean. Greek market small → likely complementary |
+   | D | **Affiliate** (stays, activities, PDO products) | Commission per booking/sale | Not an OTA, but must be disclosed and **never** influence selection |
+   | E | **Brands** (Mantinia wineries, honey, producers, car rental) | Sponsored section or issue | Only with a visible «sponsor» label |
+   | F | **Venues** (current §6 model) | Microsite, domain, upkeep | OK. Treat as **upsell**, not core revenue |
+   | G | **Other publishers / bodies** (B2B) | The factory itself, white-label | Long-term; needs proven quality first |
+
+   Out of scope: travel packages (stay + food bookings) require a Greek travel-agency licence.
+
+   Structural options, all compatible with ADR-002 (Issue > Guide > Spot): (1) magazine + microsites (today); (2) magazine + **«Guest edition» skin for accommodations** (same guide, host logo + QR, no new content code) — test first; (3) magazine as showcase for selling the factory to municipalities and brands. Microsites survive in every option as an extra product.
+
+   > **⚠️ Research required before any decision (no code for any model until done).** None of A–G is backed by data yet: no prices, market sizes, or funding programmes were researched. Next step: (a) desk research — a `researcher` sub-agent gathers pricing of guest-guide products for hosts, open LEADER/ESPA destination-promotion programmes for Arkadia/Gortynia, and affiliate terms for stays/activities/PDO products, with cited sources; (b) ~2 weeks of conversations — 3 hosts in Vytina/Dimitsana («would you give this guide to your guests? pay €X/year for your name on it?»), the 2 pilot tavernas («is it correct? would you pay to keep it current?»), 1 municipality («is there a destination-promotion budget, and how is it awarded?»), plus reader signals (analytics, saves, prints). The most frequent «yes» picks the model; then §6 is rewritten by the owner.
 
 ---
 

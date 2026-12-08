@@ -89,6 +89,12 @@ _Closed 2026-12-08 (verified):_ STRATEGY/ADR-001/ADR-002 pushed (`b6a25fa`); roo
 
 ## Last session
 
+### 2026-12-08 — STRATEGY §9 Q6 «Who actually pays?» (owner-approved)
+
+- **What:** `STRATEGY.md` §9 gains open question 6: payer hypotheses A–G (hosts/Airbnb, municipalities, readers, affiliate, brands, venues as upsell, B2B factory), each checked against §6 anti-goals, plus 3 structural options (microsites / «Guest edition» skin for hosts / factory showcase).
+- **Status:** all **unverified hypotheses**. §6 Business model unchanged (owner rewrites it after evidence).
+- **Next:** research before any code — `researcher` sub-agent desk research (host guest-guide pricing, LEADER/ESPA programmes for Arkadia/Gortynia, affiliate terms, cited) + ~2 weeks of conversations (3 hosts, 2 pilot tavernas, 1 municipality, reader signals).
+
 ### 2026-12-08 — ADR-003 Brand Outlook committed
 
 - **What:** `ADR-003-brand-outlook.md` added (palette, typography, rhythm, logo, Kinfolk K1–K6, ADR-002 rail amendment, microsite sync note). `nastaz-guide-brand.md`: «Locked stack» → «Current stack (not locked)».
