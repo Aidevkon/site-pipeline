@@ -69,11 +69,13 @@ The Frame + Skin split is live (ADR-001). The shell package exists, both venues 
 
 ## Next (in order)
 
-1. **Push `STRATEGY.md` + `ADR-001` + this file** to `origin/master`. Cloudflare Workers auto-redeploy will fire on push; verify all key pages 200 after 1–2 min.
-2. **`data-brand` forward-compat aliasing** — decide whether to add `[data-brand]` token overrides now or defer (ADR-001 §2 open). Low risk, ~5 min.
-3. **Exercise `verified: true`** — flip one venue temporarily, verify anchor nav renders and next-place CTA disappears, then revert. The anchor-nav branch has never run in production.
-4. **404 root `/` on the deployed Workers URL** — Phase D added `/` to `dist-all/`, but the deployed URL still served 404 as of the last check. Confirm whether the push above resolves it; if not, investigate the Workers `not_found_handling`.
-5. **Vytina wireframe approval** — venue has a wireframe but no `wireframe-approved.json`. Needs `--approve-wireframe` before its next build.
+1. **Magazine faux-bold fix** — Literata loads only at 400/500 (italic 400), but markup uses `font-bold`/`font-extrabold` (cover, issue page, guide, Footer, ChapterCard, saved) → browser-synthesised bold. Either load the needed weights or drop the classes to 500. Verify in DOM + screenshot.
+2. **Retire the `terracotta` alias** in `nastaz-guide-magazine` — today `terracotta` = `#3B0A45` (legacy alias, ADR-003). Rename usages to `brand-ink` so class names say what they paint.
+3. **Microsite brand sync (ADR-003 phase 2)** — microsites still on Parchment `#E5DFD1` + terracotta badge.
+4. **`data-brand` forward-compat aliasing** — decide whether to add `[data-brand]` token overrides now or defer (ADR-001 §2 open). Low risk, ~5 min.
+5. **Exercise `verified: true`** — both venues are still `false`; flip one temporarily, verify anchor nav renders and next-place CTA disappears, then revert. The anchor-nav branch has never run in production.
+
+_Closed 2026-12-08 (verified):_ STRATEGY/ADR-001/ADR-002 pushed (`b6a25fa`); root `/` → `302` to magazine by design (ADR-002); Vytina `wireframe-approved.json` exists.
 
 ## Open questions
 
