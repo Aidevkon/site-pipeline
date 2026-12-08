@@ -51,11 +51,6 @@ const hasDrawer = mentionDishes.length > 0 || mentionQuotes.length > 0;
 
   <section class="hero">
     <Image src={heroPhoto} alt={venue.heroAlt ?? venue.name} widths={[800,1200,1600]} sizes="100vw" loading="eager" fetchpriority="high" />
-    {logoPhoto && (
-      <div class="hero-logo">
-        <Image class="logo" src={logoPhoto} alt="" widths={[96,192]} sizes="96px" loading="eager" />
-      </div>
-    )}
     <div class="overlay container">
       <h1 class="hero-title">{venue.name}<VerifiedBadge locale={locale} /></h1>
       <p class="sub">{t(locale, 'hero.sub')}</p>
@@ -76,6 +71,15 @@ const hasDrawer = mentionDishes.length > 0 || mentionQuotes.length > 0;
         «{quote.text}»
       </blockquote>
     </section>
+  )}
+
+  {/* Venue seal — the owner's logo inside a circular frame. Sits between the
+      pull quote and the signature dishes so the brand closes the quote and
+      opens the menu. The frame is a ring, not a card: no surface, no shadow. */}
+  {logoPhoto && (
+    <div class="venue-seal">
+      <Image class="logo" src={logoPhoto} alt="" widths={[96,192]} sizes="132px" loading="lazy" />
+    </div>
   )}
 
   <div class="scroll-reveal">
@@ -182,15 +186,17 @@ const hasDrawer = mentionDishes.length > 0 || mentionQuotes.length > 0;
 .overlay{padding-block:var(--sp-9) var(--sp-8); color:var(--c-cream)}
 .overlay h1{font-size:clamp(2.5rem, 6vw, 5rem); max-inline-size:22ch; margin-block:var(--sp-3) var(--sp-4); display:flex; flex-wrap:wrap; align-items:center; gap:.35em}
 .overlay .sub{font-size:var(--fs-400); color:var(--c-cream); opacity:.9; max-inline-size:52ch}
-.hero-logo{position:absolute; inset-block-start:clamp(2.5rem, 6vw, 4rem); inset-inline:0; z-index:1; text-align:center; pointer-events:none; line-height:0}
-.hero-logo .logo{display:inline-block; inline-size:clamp(80px, 8vw, 112px); block-size:auto; object-fit:contain; margin-inline:auto; vertical-align:middle; filter:drop-shadow(0 4px 12px rgba(0,0,0,.25))}
-.overlay .logo{position:relative; z-index:1; inline-size:96px; block-size:96px; object-fit:contain; margin-block-end:var(--sp-4); mix-blend-mode:normal}
+/* Venue seal — the owner's logo held in a circular ring between the pull quote
+   and the signature dishes. The ring is brand-ink and carries no surface or
+   shadow, so the seal reads as a stamp page, not as a card. */
+.venue-seal{display:flex; justify-content:center; padding-block:var(--sp-8) var(--sp-2)}
+.venue-seal .logo{inline-size:clamp(96px, 10vw, 132px); block-size:clamp(96px, 10vw, 132px); object-fit:cover; border-radius:50%; border:2px solid var(--c-brand-ink); padding:0; background:var(--c-alabaster); display:block}
 /* Hero CTA — thumb zone. Absolute bottom-right of the hero image, outside the
    overlay text column, so on a phone the booking button sits where the thumb
    naturally lands. Min 48px tall to clear WCAG 2.5.5 target size. */
 .hero-cta{display:flex; justify-content:center; margin-block:var(--sp-5) var(--sp-3)}
 .hero-cta .btn{min-block-size:48px; display:inline-flex; align-items:center; justify-content:center; padding-block:var(--sp-3); padding-inline:var(--sp-5)}
-@media (max-width:640px){.overlay{padding-block-end:var(--sp-8)} .overlay h1,.overlay .sub,.overlay .meta{text-align:center; margin-inline:auto} .hero-logo{inset-block-start:60px}}
+@media (max-width:640px){.overlay{padding-block-end:var(--sp-8)} .overlay h1,.overlay .sub,.overlay .meta{text-align:center; margin-inline:auto}}
 .meta{font-size:var(--fs-200); color:var(--c-cream); margin:0; text-shadow:0 1px 3px rgba(0,0,0,.55)}
 /* Dish cards: always a single row of 3 on desktop, one column on mobile.
    Never 2+1 — the group must read as a set, not as a ragged wrap. */
