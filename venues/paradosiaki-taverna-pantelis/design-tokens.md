@@ -73,7 +73,7 @@
 
 | Ρόλος | Οικογένεια | Έλεγχος ελληνικών |
 |---|---|---|
-| **Display** | **GFS Didot** | ✅ native greek — φτιαγμένο για ελληνικά, όχι fallback |
+| **Display** | **Literata** | ✅ native Greek, ADR-003 — φτιαγμένο για ελληνικά, όχι fallback |
 | **Body** | **Inter** | ✅ πλήρες greek subset |
 | Fallback | Georgia, 'Times New Roman', serif | |
 
@@ -175,6 +175,6 @@ src/layouts/Layout.astro
 | `#B4926A` (warm-1) | 9,6% — εμφανίζεται σε τραπέζια | ✅ |
 | `#DDC7A9` (warm-2) | 6,0% — τοίχοι | ✅ |
 | 54,7% θερμές | k-means, saturation>20 | ✅ |
-| GFS Didot | Google Fonts greek subset | ✅ |
+| Literata | Google Fonts greek subset | ✅ |
 
 **Ανοιχτό:** το signature accent δεν έχει επιβεβαιωθεί από κοντινή φωτογραφία της πινακίδας. Αν βρεθεί, αλλάζει το `--c-sign`.

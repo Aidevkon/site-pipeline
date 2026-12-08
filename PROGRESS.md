@@ -74,13 +74,9 @@ The Frame + Skin split is live (ADR-001). The shell package exists, both venues 
 
 ## Next (in order)
 
-1. **Verified badge never renders** — found by the `verified: true` exercise (anchor nav ✓, next-place CTA hidden ✓): the badge lives only in `Header.astro`, which no page uses. Owner to confirm placement (proposal: next to the venue name in `VenueFrame`). Same pass: fix gate `dir.state-a-nav`, which always passes because it looks for a non-existent `site-header` (should check `tk-venue__nav`).
-2. **Microsite titles** — keep venue GFS Didot or move to Literata? Owner decision.
-3. **Copy contract gap** — `scaffold.mjs` does not copy `nastaz-shell/src` (AGENTS.md says it does; copies were synced by hand). `directory-site/src/nastaz/` lags source on `ShellFooter.astro`, `ShellTopBar.astro`, `tokens.css`. Add a real copy step + a `cmp` gate.
-4. **Guide 06 photo** — replace `geuseis_mainalou.jpg`; 4 Wikimedia candidates in `HANDOFF-2026-12-08.md` §7 (proposal: «Τυροπιτάρι 0898», CC BY-SA 4.0).
-5. **Small owner questions** — top bar still Linen (page is Alabaster); footer text still says «Warm Parchment»; `hospitality-site-design` skill parchment rule to update per ADR-003.
+1. **Guide 06 photo** — replace `geuseis_mainalou.jpg`; 4 Wikimedia candidates in `HANDOFF-2026-12-08.md` §7 (proposal: «Τυροπιτάρι 0898», CC BY-SA 4.0).
 
-_Closed 2026-12-08 (verified):_ STRATEGY/ADR-001/ADR-002 pushed (`b6a25fa`); root `/` → `302` to magazine by design (ADR-002); Vytina `wireframe-approved.json` exists; microsite brand sync (ADR-003 phase 2); `data-brand` aliasing; `verified: true` exercised (flipped on `ipaliabytina`, built, reverted, no residue).
+_Closed 2026-12-08 (verified):_ STRATEGY/ADR-001/ADR-002 pushed (`b6a25fa`); root `/` → `302` to magazine by design (ADR-002); Vytina `wireframe-approved.json` exists; microsite brand sync (ADR-003 phase 2); `data-brand` aliasing; `verified: true` exercised (flipped on `ipaliabytina`, built, reverted, no residue). **Microsite titles → Literata** (owner: uniform ADR-003); **VerifiedBadge now renders in hero h1** (`index.astro`) and gate `dir.state-a-nav` checks `tk-venue__nav`; **copy contract fixed** — `scaffold.mjs` + `build-directory.mjs` copy `nastaz-shell/src` and all copies verify `cmp`-identical; ShellFooter credit + `hospitality-site-design` skill on ADR-003 phase 2.
 
 ## Open questions
 

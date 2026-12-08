@@ -7,7 +7,7 @@
  * (site), public/robots.txt, data/taxonomy.json (menu), i18n (venue strings).
  * Nothing else is touched, so the layout stays identical between runs.
  */
-import { readFileSync, writeFileSync, mkdirSync, cpSync, existsSync, rmSync, copyFileSync, unlinkSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, cpSync, existsSync, rmSync, copyFileSync, unlinkSync, readdirSync } from 'node:fs';
 import { join, dirname, resolve, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { slugify } from './lib/slug.mjs';
@@ -46,6 +46,15 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const PIPE = resolve(HERE, '..');
 const TEMPLATE = join(PIPE, 'template');
 const OUT_ROOT = join(PIPE, 'out');
+const SHELL_SRC = join(PIPE, 'nastaz-shell', 'src');
+
+function syncShellCopy(target) {
+  mkdirSync(target, { recursive: true });
+  for (const f of readdirSync(SHELL_SRC)) {
+    cpSync(join(SHELL_SRC, f), join(target, f));
+  }
+}
+
 
 const [venuePath, ...flags] = process.argv.slice(2);
 if (!venuePath) {
@@ -126,6 +135,8 @@ if (existsSync(out)) {
 // Ensure the template's dependency tree exists before copying it; without
 // node_modules a later `npx astro build` would fetch the latest astro (which
 // may require a newer Node than the container has) and fail unpredictably.
+// Frame source is nastaz-shell/src — keep the template snapshot fresh.
+syncShellCopy(join(TEMPLATE, 'src', 'nastaz'));
 const templateNM = join(TEMPLATE, 'node_modules');
 if (!existsSync(templateNM)) {
   console.log('  template/node_modules missing — running npm install (one-time)…');

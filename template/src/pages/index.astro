@@ -4,6 +4,7 @@ import heroPhoto from '../assets/hero.jpg';
 import logoPhoto from '../assets/logo.png';
 import Layout from '../layouts/Layout.astro';
 import { t } from '../i18n/config';
+import VerifiedBadge from '../components/VerifiedBadge.astro';
 import { label, concepts } from '../data/taxonomy';
 import { venue, quote, primaryCta, socialProof, directory } from '../data/socials';
 import DishTrack from '../components/DishTrack.astro';
@@ -56,7 +57,7 @@ const hasDrawer = mentionDishes.length > 0 || mentionQuotes.length > 0;
       </div>
     )}
     <div class="overlay container">
-      <h1>{venue.name}</h1>
+      <h1 class="hero-title">{venue.name}<VerifiedBadge locale={locale} /></h1>
       <p class="sub">{t(locale, 'hero.sub')}</p>
       {/* Reading order is stacked: title -> promise -> act -> hours. The CTA
           sits between the copy and the hours line so the eye reaches the
@@ -179,7 +180,7 @@ const hasDrawer = mentionDishes.length > 0 || mentionQuotes.length > 0;
 .hero::after{content:''; position:absolute; inset:0; z-index:-1;
   background:linear-gradient(180deg, color-mix(in srgb, var(--c-ink) 20%, transparent) 0%, color-mix(in srgb, var(--c-ink) 88%, transparent) 78%)}
 .overlay{padding-block:var(--sp-9) var(--sp-8); color:var(--c-cream)}
-.overlay h1{font-size:clamp(2.5rem, 6vw, 5rem); max-inline-size:22ch; margin-block:var(--sp-3) var(--sp-4)}
+.overlay h1{font-size:clamp(2.5rem, 6vw, 5rem); max-inline-size:22ch; margin-block:var(--sp-3) var(--sp-4); display:flex; flex-wrap:wrap; align-items:center; gap:.35em}
 .overlay .sub{font-size:var(--fs-400); color:var(--c-cream); opacity:.9; max-inline-size:52ch}
 .hero-logo{position:absolute; inset-block-start:clamp(2.5rem, 6vw, 4rem); inset-inline:0; z-index:1; text-align:center; pointer-events:none; line-height:0}
 .hero-logo .logo{display:inline-block; inline-size:clamp(80px, 8vw, 112px); block-size:auto; object-fit:contain; margin-inline:auto; vertical-align:middle; filter:drop-shadow(0 4px 12px rgba(0,0,0,.25))}

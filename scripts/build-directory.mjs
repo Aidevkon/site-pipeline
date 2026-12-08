@@ -14,6 +14,13 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const VENUES_DIR = join(ROOT, 'venues');
 const GUIDES_DIR = join(ROOT, 'guides');
 const DIR_SITE = join(ROOT, 'directory-site');
+const SHELL_SRC = join(ROOT, 'nastaz-shell', 'src');
+
+function syncShellCopy(target) {
+  mkdirSync(target, { recursive: true });
+  for (const f of readdirSync(SHELL_SRC)) cpSync(join(SHELL_SRC, f), join(target, f));
+}
+
 const OUT_DIR = join(ROOT, 'out', '__directory__');
 const DATA_FILE = join(DIR_SITE, 'src', 'data', 'directory.json');
 
@@ -180,6 +187,8 @@ async function main() {
     cpSync(src, dest);
     console.log(`  hero ${v.slug} -> img/venues/${v.slug}-hero.jpg (from ${src.replace(ROOT + '/', '')})`);
   }
+
+  syncShellCopy(join(DIR_SITE, 'src', 'nastaz'));
 
   console.log('▸ build-directory: astro build');
   try {

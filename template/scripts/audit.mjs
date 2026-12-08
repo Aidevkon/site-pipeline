@@ -180,9 +180,10 @@ if (meta) {
   }
 
   // W-003 (now hard): state A must hide the internal nav. State B may show it.
-  const hasInternalNav = pages.some((p) =>
-    /class="site-header"[\s\S]*?<nav\b/.test(p.html)
-  );
+  // The internal nav is the venue in-page anchor nav (VenueAnchorNav,
+  // class tk-venue__nav); the shell top bar nav (tk-topbar__menu) is the
+  // editorial shell and stays in both states.
+  const hasInternalNav = pages.some((p) => /class="tk-venue__nav"/.test(p.html));
   if (meta.verified === false && hasInternalNav) {
     add('dir.state-a-nav', 'FAIL', 'unverified listing exposes internal nav — Header must hide <nav> when directory.verified is false (AGENTS.md §Verified badge)');
   } else {

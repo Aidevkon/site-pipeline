@@ -9,7 +9,7 @@
   /* signature (sign & business card) */
   --c-sign:#612F1E; --c-sign-deep:#482217; --c-sign-soft:#704734;
   /* type */
-  --font-display:"GFS Didot","EB Garamond",Literata,Georgia,serif;
+  --font-display:"Literata",Georgia,serif;
   --font-body:Inter,"Noto Sans",system-ui,-apple-system,sans-serif;
   --font-mono:ui-monospace,SFMono-Regular,Menlo,monospace;
   --fs-100:.75rem; --fs-200:.875rem; --fs-300:1rem; --fs-400:1.125rem;

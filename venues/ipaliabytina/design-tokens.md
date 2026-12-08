@@ -95,7 +95,7 @@ Greek support is mandatory — **every font must carry the Greek subset**.
 
 | Token | Family | Fallback | Use |
 |---|---|---|---|
-| `--font-display` | **GFS Didot** (Greek ✅ Greek-first Didone) | `EB Garamond` (Greek ✅) → `Literata` (Greek ✅) → `Georgia, serif` | H1–H2, quotes, menu titles |
+| `--font-display` | **Literata** (Greek ✅, ADR-003) | `Georgia, serif` | H1–H2, quotes, menu titles |
 | `--font-body` | **Inter** (Greek ✅) | `Noto Sans` (Greek ✅) → `system-ui` | body, UI, forms |
 | `--font-accent` | `--font-display` italic | — | eyebrow lines, dish names |
 | `--font-mono` | `ui-monospace` | — | admin only (prices, ids) |
@@ -104,7 +104,7 @@ Greek support is mandatory — **every font must carry the Greek subset**.
 
 | Family | Greek | Verdict |
 |---|---|---|
-| GFS Didot | ✅ | Greek-first classical Didone — **primary display** |
+| Literata | ✅ | ADR-003 display — **primary display** |
 | EB Garamond | ✅ | warm old-style serif — fallback |
 | Literata | ✅ | reading serif — fallback |
 | Inter | ✅ | UI/body |

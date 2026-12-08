@@ -1,6 +1,6 @@
 # Nastaz Guide — Brand Contract v1
 
-> **⚠️ Superseded for the magazine (2026-12-08).** The visual brand is now **`ADR-003-brand-outlook.md`** (owner-approved, live): Alabaster `#F7F5F0`, Literata (400/500) + Inter, brand-ink `#3B0A45`, no terracotta, no Sofia Sans, no faux bold. Where this file disagrees with ADR-003, **ADR-003 wins**. The Sofia Sans / Parchment / terracotta values below are **historical**, and still describe the venue microsites only, until ADR-003 phase 2 syncs them.
+> **⚠️ Superseded (2026-12-08, ADR-003 phase 2 complete).** The visual brand everywhere — magazine **and** venue microsites — is **`ADR-003-brand-outlook.md`**: Alabaster `#F7F5F0`, Linen `#EFECE6`, Literata (400/500) + Inter, brand-ink `#3B0A45`, no terracotta, no GFS Didot, no Sofia Sans, no faux bold. Where this file disagrees with ADR-003, **ADR-003 wins**. All values below are **historical**.
 
 **Scope.** This file governs the **directory shell**: the homepage `/`, the prefecture/destination indexes, and the editorial guides. It does **not** replace a venue's own tokens. Each venue keeps its own measured palette and voice; the shell supplies the frame around it.
 
@@ -299,7 +299,7 @@ PY
 | | Today | After this file |
 |---|---|---|
 | Shell tokens | Vytina's palette (measured for the venue) | Warm Parchment (this file) |
-| Shell fonts | GFS Didot + Inter | Literata + Source Sans 3 |
+| Shell fonts | Literata + Inter (ADR-003) | Literata + Source Sans 3 |
 | Venue tokens | Vytina's palette by inherit | **Unchanged** — each venue keeps its own `design-tokens.md` |
 | Footer on venue pages | Venue brand only | Venue brand + breadcrumb + `Nastaz Guide` line |
 | Homepage | 404 | 4-level mobile navigator (§5) |
