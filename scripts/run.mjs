@@ -119,6 +119,17 @@ if (status !== 0)
     'a venue without its four brand files would inherit the previous venue\'s voice — see the four required files above'
   );
 
+/* ---- 2b. template identity (R-025): the template must know no venue by name. ----
+ * Runs BEFORE scaffold. A template that names venue #1 ships venue #1's name
+ * inside venue #2, and no later gate can tell that name is wrong. */
+status = step('template identity', process.execPath, ['scripts/check-template-identity.mjs']);
+if (status !== 0)
+  fail(
+    'template identity',
+    status,
+    'the template or shell names a real venue — replace it with a placeholder before scaffolding another one'
+  );
+
 /* ---- 3. scaffold ---- */
 const scaffoldArgs = ['scripts/scaffold.mjs', venuePath];
 if (force) scaffoldArgs.push('--force');
@@ -150,6 +161,13 @@ if (status !== 0) fail('audit', status, 'the site built but does not meet the qu
 /* ---- 5a. guides: build editorial guides once (idempotent, skipped if none) ---- */
 status = step('guides', process.execPath, ['scripts/build-guides.mjs']);
 if (status !== 0) fail('guides', status, 'a guide failed to build — check guides-site/ output');
+
+/* ---- 5a1. guides audit (R-026): the guide pages had NO gate before this. ----
+ * `template/scripts/audit.mjs` audits venue builds and never sees a guide,
+ * so six smart quotes around «Παντελής» reached production unchallenged. */
+status = step('guides audit', process.execPath, ['scripts/audit-guides.mjs']);
+if (status !== 0)
+  fail('guides audit', status, 'a guide page violates the Greek typography or rendering rules — see the failed checks');
 
 /* ---- 5a2. directory: DISABLED per ADR-002 (issue-first). ----
  * The root is a 302 to the magazine; there is no directory homepage.

@@ -290,7 +290,9 @@ ADRs are append-only. A decision that needs to change becomes `ADR-002-<short>.m
 ### Changing the template
 
 - Read `template/scripts/audit.mjs` first; every new page rule must be auditable or it will regress silently.
-- Runbook rules live in `/a0/usr/skills/scaffold-venue-site/references/runbook.md` (R-001…R-020). New failure modes get a new numbered rule, not a comment.
+- **New page type ⇒ new audit.** Before a surface is wired into `run.mjs`, ask which gate reads it. If the answer is "none", the gate is written first (R-026).
+- Runbook rules live in `/a0/usr/skills/scaffold-venue-site/references/runbook.md` (R-001…R-027). New failure modes get a new numbered rule, not a comment.
+- The template must know **no venue by name**. `scripts/check-template-identity.mjs` (R-025) fails the run with exit 6 if any identity string from `venues/*.json` appears under `template/src`, `nastaz-shell/src`, `template/astro.config.mjs` or `template/package.json`. Placeholders (`<slug>`, `<venue name>`, `{venue}`) are legal; a real name is not — comments included.
 - Rebuild at least one passing venue after any template change and compare the HTML surface, not just the exit code.
 
 ### Changing the schema
@@ -311,6 +313,8 @@ Additional checks:
 
 - `node template/scripts/check-i18n.mjs` — no missing keys.
 - `node template/scripts/audit.mjs` — 0 fail; the 1 known warn must be named, not silenced.
+- `node scripts/audit-guides.mjs` — 0 fail across every built guide page (R-026).
+- `node scripts/check-template-identity.mjs` — exit 0; the template names no venue (R-025).
 - Identity leak: `node scripts/lib/leak-guard.mjs <slug>` — no other venue's phone/name appears in the built HTML.
 - Byte-level verification when a mismatch is suspected between rendered text and source: inspect the built HTML bytes, not the browser extractor (see runbook R-018).
 - Never claim success from a timeout, a partial log, or a still-running command.

@@ -7,8 +7,8 @@
 
    Consumers:
      <body>
-       <ShellTopBar breadcrumb="Αρκαδία / Βυτίνα / Η Παλιά Βυτίνα" />
-       <VenueFrame brand="ipaliabytina" verified={false} next={next_place}>
+       <ShellTopBar breadcrumb="<prefecture> / <destination> / <venue name>" />
+       <VenueFrame brand="<slug>" verified={false} next={next_place}>
          ...venue page content...
        </VenueFrame>
        <ShellFooter />

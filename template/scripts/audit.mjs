@@ -284,6 +284,13 @@ if (isBordered && inkRing && inkLabel && hasRadius && heroCream && rInk >= 4.5) 
 // guillemets «», never typewriter "" quotes, in every locale. The quote is a
 // typographic mark, so it appears in title, h1, breadcrumb and quote at once —
 // one typewriter quote in the source leaks four times on the page.
+// R-026: a typewriter or smart double quote next to Greek letters is a leak
+// in EVERY visible string, not only in <title> and <h1>. A venue name may sit
+// inside a CTA, a next-stop link or a quote — the previous scope missed all
+// three, and a real «Παντελής» pair shipped as ”Παντελής” inside a CTA.
+// Scope is now: extract visible text, then flag any " “ ” whose ±60-char window
+// contains Greek. English copy keeps its straight quotes; Greek prose does not.
+const GREEK = /[\u0370-\u03ff\u1f00-\u1fff]/;
 let guillemetIssues = [];
 for (const p of pages) {
   const title = p.html.match(/<title>([^<]*)<\/title>/)?.[1] ?? '';
@@ -291,9 +298,21 @@ for (const p of pages) {
   for (const [field, val] of [['title', title], ['h1', h1]]) {
     if (/["“”]/.test(val)) guillemetIssues.push(`${p.rel} ${field}: straight/smart quotes in «${val.slice(0, 60)}»`);
   }
+  // visible text: strip scripts, styles and tags, collapse whitespace
+  const vis = p.html
+    .replace(/<(script|style)[\s\S]*?<\/\1>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&[a-z#0-9]+;/gi, ' ')
+    .replace(/\s+/g, ' ');
+  for (const m of vis.matchAll(/["“”]/g)) {
+    const win = vis.slice(Math.max(0, m.index - 60), m.index + 60);
+    if (!GREEK.test(win)) continue;
+    const ctx = win.trim().slice(0, 80);
+    guillemetIssues.push(`${p.rel}: ${m[0]} in Greek text → …${ctx}…`);
+  }
 }
 add('content.greek-guillemets', guillemetIssues.length ? 'FAIL' : 'PASS',
-  guillemetIssues.length ? guillemetIssues.slice(0, 3).join(' | ') : 'venue names use Greek guillemets «» only');
+  guillemetIssues.length ? guillemetIssues.slice(0, 3).join(' | ') : 'Greek text uses «» only (title, h1, and all visible prose)');
 
 /* ---------- 5. JS payload ---------- */
 let js = 0;

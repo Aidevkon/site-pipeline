@@ -1,7 +1,7 @@
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  site: 'https://www.ipaliabytina.gr',
+  site: 'https://site-pipeline.akntinidis.workers.dev', // overwritten per venue by scaffold.mjs
   i18n: {
     defaultLocale: 'el',
     locales: ['el', 'en'],

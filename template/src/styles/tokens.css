@@ -1,4 +1,4 @@
-/* Η Παλιά Βυτίνα — design tokens (measured). Generated from design-tokens.md */
+/* Design tokens (measured). Generated per venue from venues/<slug>/design-tokens.md by scaffold.mjs */
 :root{
   /* palette (measured: 457k px, k=10) */
   --c-ink:#1D110E; --c-wood:#492313; --c-oxblood:#724120; --c-amber:#A06C32;

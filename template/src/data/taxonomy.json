@@ -40,8 +40,8 @@
     "@id": "vytina:scheme",
     "@type": "skos:ConceptScheme",
     "prefLabel": {
-      "el": "Θησαυρός Η Παλιά Βυτίνα",
-      "en": "Η Παλιά Βυτίνα vocabulary"
+      "el": "Λεξιλόγιο καταστήματος",
+      "en": "Venue vocabulary"
     },
     "definition": {
       "el": "Ελεγχόμενο λεξιλόγιο για μενού, προέλευση, εποχές και κοινό του εστιατορίου. Πηγή αλήθειας για i18n και SEO.",

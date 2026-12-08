@@ -77,6 +77,8 @@ The Frame + Skin split is live (ADR-001). The shell package exists, both venues 
 
 | H | **Brand mark in the badge + info icons** (owner annotations on Palia Vytina): the 6px dot in `SPOTTED BY NASTAZ GUIDE` is replaced by a 16px inline rendering of the «n» brand mark (`currentColor` ring, Alabaster letter, so it follows the badge colour). The three `<h2>`-labelled info columns («Πού» / «Πότε» / «Τηλέφωνο») now lead with 22px brand-ink stroke icons — map pin, clock, phone — and the headings are `.visually-hidden`: still in the DOM for screen readers and the heading-order gate, no longer visible. Same icons applied to `contact.astro`. Two real leaks fixed in the same pass: `contact.astro` had **hardcoded «Η Παλιά Βυτίνα»** in its Google Maps URL (R-022 class — the Pantelis contact page pointed at the wrong place); it now builds from `venue.name + venue.locality`. And `ipaliabytina.json` carried `”Παντελής”` typewriter quotes, which leaked into the «Επόμενη στάση» CTA; now `«Παντελής»`. Verified live on both venues; deploy version `7cd9e0a6`. | (this commit) |
 
+| 5 | **Friction → gate** — the friction log now produces gates, not prose. New: `check-template-identity.mjs` (R-025, exit 6) fails the run when any identity string from `venues/*.json` appears in `template/src`, `nastaz-shell/src` or `template/astro.config.mjs`; `audit-guides.mjs` (R-026, exit 1) audits the built guide pages, which had **no gate at all**. `content.greek-guillemets` widened from `<title>`/`<h1>` to all visible prose. Both wired into `run.mjs` as steps 2b and 5a1. 5 template leaks and 6 smart quotes in the guide fixed. Both venues 9/9 exit 0. | `c8e005e` |
+
 ## Next (in order)
 
 1. Nothing blocking. Candidates: K5 (producer Q&A), K6 rail «Αξίζει να ξαναδιαβάσεις» (needs Issue 02), commissioned photography to replace Wikimedia.
@@ -94,6 +96,22 @@ _Closed 2026-12-08 (verified):_ STRATEGY/ADR-001/ADR-002 pushed (`b6a25fa`); roo
 - **`nastaz-shell` becoming an npm package:** deferred to ADR-002. Today it is copied files; the copy is the contract.
 
 ## Last session
+
+### 2026-12-08 — Friction log turned into gates (R-025/R-026/R-027)
+
+**Owner instruction:** *«διόρθωσε ότι χρειάζεται για το self-improvement, αυτό το σκοπό έχει το friction log»*.
+
+Three frictions from the last two sessions were still prose only. Each now has a gate.
+
+- **Template identity leak (R-025).** `template/src/pages/contact.astro` hardcoded `maps.google.com/?q=Η+Παλιά+Βυτίνα+Βυτίνα`, so the Pantelis contact page pointed at Palia Vytina's map. `template/astro.config.mjs`, `template/src/pages/sitemap.xml.ts`, `template/src/styles/tokens.css` and both `shell.css` comment blocks carried `www.ipaliabytina.gr` / «Η Παλιά Βυτίνα». `leak-guard.mjs` cannot catch this class: it compares a venue against *another* venue's facts, but a template naming venue #1 leaks no *foreign* fact while scaffolding venue #2. New `scripts/check-template-identity.mjs` is data-driven — it reads every identity string from `venues/*.json` and fails with **exit 6**. Wired as `run.mjs` step **2b**, before scaffold.
+- **Guide pages had no audit (R-026).** The only quote check lived in `template/scripts/audit.mjs`, which never sees a guide page. Six smart quotes around «Παντελής» and ««άλλης εποχής»» reached production. New `scripts/audit-guides.mjs` audits `guides-site/dist` for smart quotes in Greek text, unrendered markdown markers and raw i18n keys. Wired as step **5a1**, after `build-guides.mjs` and before `assemble.mjs`. **Proven to fail:** it reported all 6 quotes (exit 1) before the fix and 3/3 pass after.
+- **Guillemets scope too narrow.** `content.greek-guillemets` inspected only `<title>` and `<h1>`, so a venue name inside a CTA or next-stop link was never checked — exactly where the `”Παντελής”` leak sat. Now every visible string whose ±60-char window contains Greek is checked. English copy keeps straight quotes.
+
+**R-027 written:** the friction log exists to become a gate. Every entry resolves as *gate* (machine-detectable → a script in `run.mjs` with its own exit code), *rule* (needs judgment → a numbered `R-0xx`), or *accept* (cost exceeds fix). An unresolved entry stays open in Next. A gate that cannot fail is not a gate.
+
+**R-024 corrected.** It still instructed Parchment `#E5DFD1` + terracotta `#B23117` — the retired ADR-003 palette. Left alone it would have steered the next agent straight back into the old brand. It now states the ADR-003 tokens and keeps the historical values only as history.
+
+**Verification:** `node scripts/audit-guides.mjs` → 3 pass / 0 fail. Full pipeline on both venues → **9/9 steps exit 0** (readiness, artifacts, template identity, scaffold, build, audit, guides, guides audit, assemble), 106.1s and 110.4s.
 
 ### 2026-12-08 — Brand mark in the badge, info icons, two leaks closed
 
@@ -189,6 +207,11 @@ _Closed 2026-12-08 (verified):_ STRATEGY/ADR-001/ADR-002 pushed (`b6a25fa`); roo
 | Beatanalytics Apify actor ignores `photoCategories` | cannot isolate menu photos | Accept — menu photo does not exist (verified 744 + 21 photos + OCR) | accepted |
 | Browser extractor escapes `+` and `-` in content | false-positive bugs (R-018) | Verify against `dist/*.html` bytes, not browser output | accepted |
 | `data-brand` has no observable effect today | silent unskinned pages if `:root` defaults change | Forward-compat aliasing or audit `data-brand` presence | open |
+| A template that names venue #1 ships that name inside venue #2 | Two real leaks reached production (Pantelis contact → Palia Vytina map; `ipaliabytina.gr` fallbacks). `leak-guard.mjs` blind to it by design | **`check-template-identity.mjs`** — exit 6, `run.mjs` step 2b | gate 2026-12-08 |
+| `guides-site` had no audit; 6 smart quotes shipped | A typographic error passed every gate in the pipeline | **`audit-guides.mjs`** — exit 1, `run.mjs` step 5a1 | gate 2026-12-08 |
+| `content.greek-guillemets` read only `<title>`/`<h1>` | A venue name in a CTA was never checked | Widened to all visible prose (±60 chars containing Greek) | gate 2026-12-08 |
+| R-024 still prescribed the retired Parchment/terracotta palette | Would steer the next agent back into the pre-ADR-003 brand | R-024 rewritten to ADR-003 tokens | fixed 2026-12-08 |
+| Friction logged as prose only, then repeated | Same class of bug twice in one session | **R-027** — every entry resolves as gate, rule, or accept | rule 2026-12-08 |
 
 ### 2026-12-06 — Hero IG photo, B&W scroll-reveal, Spotted badge
 
