@@ -6,7 +6,11 @@ Source of truth for where the pipeline work stands. Update at every milestone, i
 
 ## Current phase
 
-**Phase G — Two-product architecture locked (2026-12-06)**
+**Phase H — ADR-003 Brand Outlook live on the magazine (2026-12-08)**
+
+Canonical visual brand: `ADR-003-brand-outlook.md` (Gallery Canvas + Aubergine Ink, Literata 400/500 + Inter). Applied in `nastaz-guide-magazine` `a53bd8d` and follow-up `3b15645` (no faux bold, `terracotta` alias retired, print page on ADR-003); magazine production version `27c9967e`. **Not yet applied to microsites** (Parchment `#E5DFD1` + terracotta badge): ADR-003 phase 2, Next #1.
+
+**Previous — Phase G — Two-product architecture locked (2026-12-06)**
 
 The system is **two products**, not three:
 
@@ -69,11 +73,9 @@ The Frame + Skin split is live (ADR-001). The shell package exists, both venues 
 
 ## Next (in order)
 
-1. **Magazine faux-bold fix** — Literata loads only at 400/500 (italic 400), but markup uses `font-bold`/`font-extrabold` (cover, issue page, guide, Footer, ChapterCard, saved) → browser-synthesised bold. Either load the needed weights or drop the classes to 500. Verify in DOM + screenshot.
-2. **Retire the `terracotta` alias** in `nastaz-guide-magazine` — today `terracotta` = `#3B0A45` (legacy alias, ADR-003). Rename usages to `brand-ink` so class names say what they paint.
-3. **Microsite brand sync (ADR-003 phase 2)** — microsites still on Parchment `#E5DFD1` + terracotta badge.
-4. **`data-brand` forward-compat aliasing** — decide whether to add `[data-brand]` token overrides now or defer (ADR-001 §2 open). Low risk, ~5 min.
-5. **Exercise `verified: true`** — both venues are still `false`; flip one temporarily, verify anchor nav renders and next-place CTA disappears, then revert. The anchor-nav branch has never run in production.
+1. **Microsite brand sync (ADR-003 phase 2)** — microsites still on Parchment `#E5DFD1` + terracotta badge.
+2. **`data-brand` forward-compat aliasing** — decide whether to add `[data-brand]` token overrides now or defer (ADR-001 §2 open). Low risk, ~5 min.
+3. **Exercise `verified: true`** — both venues are still `false`; flip one temporarily, verify anchor nav renders and next-place CTA disappears, then revert. The anchor-nav branch has never run in production.
 
 _Closed 2026-12-08 (verified):_ STRATEGY/ADR-001/ADR-002 pushed (`b6a25fa`); root `/` → `302` to magazine by design (ADR-002); Vytina `wireframe-approved.json` exists.
 
@@ -88,6 +90,13 @@ _Closed 2026-12-08 (verified):_ STRATEGY/ADR-001/ADR-002 pushed (`b6a25fa`); roo
 - **`nastaz-shell` becoming an npm package:** deferred to ADR-002. Today it is copied files; the copy is the contract.
 
 ## Last session
+
+### 2026-12-08 — Phase H heading + magazine faux bold / brand-ink closed
+
+- **What:** «Current phase» now reads **Phase H** (was still Phase G after the ADR-003 commit; R1 drift). Next #1 (faux bold) and #2 (`terracotta` alias) closed: shipped in magazine `3b15645`, production version `27c9967e` (owner-approved preview, verified with `deployments status` + live `curl`: 4 pages 200, `h1,strong,b{font-weight:500}` live, print page loads Literata).
+- **Decision (owner):** Literata stays 400/500; no 700 loaded. All Literata bold → 500.
+- **Found beyond the brief:** magazine modals used undefined `--color-*` vars (fallback red `#b23117`); print page had no webfont and the Parchment palette. Both fixed.
+- **Friction:** vision model called full before/after screenshots «identical» and returned empty on 6 images; proof came from Playwright computed weight + PIL pixel diff + a zoomed crop. ImageMagick missing (used PIL). ESM ignores `NODE_PATH` for global Playwright (import by absolute path). OpenRouter 402 again mid-task.
 
 ### 2026-12-08 — STRATEGY §9 Q6 «Who actually pays?» (owner-approved)
 
