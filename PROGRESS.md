@@ -73,6 +73,8 @@ The Frame + Skin split is live (ADR-001). The shell package exists, both venues 
 | H | **ADR-003 phase 2 — microsites + guides-site on the new brand** — `palette-derive.mjs` + template tokens: page `--bg-page` Alabaster `#F7F5F0`, all surfaces (`--bg-surface`, `--bg-sand`, `--c-surface-2`) Linen `#EFECE6`, `--c-surface-3`/border `#CDC7B8` (were venue-derived beige `#CCC2B0`/`#CCB79B`; `--c-surface-2/3` were undefined in generated venues). CTA, «SPOTTED BY» badge, blockquote → brand-ink `#3B0A45` (14.65:1). Shell: ADR-003 tokens, Inter top bar (Manrope was never loaded), `[data-brand]` aliasing in `nastaz-shell/src/tokens.css`, «n» favicons/manifests synced. `guides-site/` had its own stale token copy (winter era = dark `#1D110E`) → both eras on ADR-003; `GuideLayout.astro` used undefined `--c-surface`/`--c-ink-2` → fixed. `assemble.mjs` clears stale hashed CSS (venue + `arkadia/_astro`). Audit gates renamed (`brand.alabaster-surface`, `brand.cta-contrast`). Breadcrumb keeps `--tk-surface` (ADR-001); it now equals the page colour, so no visible strip (owner request) — `transparent` tried and reverted. `nastaz-guide-brand.md` superseded note kept. Both venues 45 ✅ / 0 ❌ / 1 ⚠ (EN coverage), contrast 9.09–15.64:1 on Linen. | (this commit) |
 | H | **Venue seal — logo between the pull quote and the dishes** (owner annotation): the logo moved out of the hero and into a circular ring `2px solid brand-ink` placed **after the quote band and before the dishes**, in `template/src/pages/index.astro`. `.hero-logo` removed (absolute overlay, mobile `inset-block-start:60px` rule dropped); new `.venue-seal` is a flex-centred block, `padding-block: var(--sp-8) var(--sp-2)`, image `clamp(96px,10vw,132px)` with `border-radius:50%`, `object-fit:cover`, Alabaster backing. Verified live on both venues (order quote→seal→dishes in HTML), circle + brand-ink ring computed, mobile 390px: 96px, **zero overflow**. | (this commit) |
 
+| H | **Bordered CTA + rounded corners** (owner annotation): «Κλείσε τραπέζι» is no longer a filled block. `.btn-primary` is `background:transparent` with a brand-ink ring and brand-ink label, `border-radius:var(--radius-btn)` = 10px (new token). Inside the hero the photo overlay is dark, so `.hero-cta .btn-primary` flips to **cream** ring/label plus a `0 1px 3px rgba(0,0,0,.45)` shadow to separate it from bright patches of the photograph (dropped under `prefers-reduced-motion`). Gate `brand.cta-contrast` rewritten: it now asserts transparent fill + brand-ink ring/label + `--radius-btn` + the cream hero override, instead of the retired filled-fill contract. Verified live on both venues at 390px and 1440px: transparent fill, 10px radius, hero cream `rgb(223,214,194)`, info brand-ink `rgb(59,10,69)`, zero horizontal overflow; deploy version `6d511453`. | (this commit) |
+
 ## Next (in order)
 
 1. Nothing blocking. Candidates: K5 (producer Q&A), K6 rail «Αξίζει να ξαναδιαβάσεις» (needs Issue 02), commissioned photography to replace Wikimedia.
@@ -90,6 +92,16 @@ _Closed 2026-12-08 (verified):_ STRATEGY/ADR-001/ADR-002 pushed (`b6a25fa`); roo
 - **`nastaz-shell` becoming an npm package:** deferred to ADR-002. Today it is copied files; the copy is the contract.
 
 ## Last session
+
+### 2026-12-08 — Bordered CTA, rounded corners, cream hero override
+
+- **What:** owner annotation on Pantelis asked for the «Κλείσε τραπέζι» button to be **bordered, not filled**, with rounded corners, and asked whether a 1px shadow was needed for contrast. Both `btn-primary` instances (hero + visit block) changed.
+- **Decision:** one bordered contract, two colourings. On the alabaster page the ring and label are brand-ink (14.65:1). In the hero the overlay darkens the photo, so brand-ink would vanish — ring and label flip to cream and a `0 1px 3px` shadow is added **only** there. Shadow is dropped under `prefers-reduced-motion`.
+- **Token:** new `--radius-btn:10px`; `.btn` now uses it instead of `--radius-md` (4px, too subtle to read as rounded).
+- **Gate:** `brand.cta-contrast` previously demanded a brand-ink **fill** and would have failed the new design. It now asserts: `.btn-primary` transparent fill + brand-ink ring/label, `.btn` rounded via `--radius-btn`, and `.hero-cta .btn-primary` on cream. A future filled button fails again.
+- **Verified live** (both venues, 390px + 1440px): `backgroundColor` `rgba(0,0,0,0)`, `borderRadius` `10px`, hero colour `rgb(223,214,194)` / info `rgb(59,10,69)`, zero `scrollWidth` overflow, 48px min height kept. Vision confirmed the outlined look against the dark photo.
+- **Friction:** the first live measurement showed the **old filled button** because the browser served cached CSS; a `?v=` cache-buster resolved it. Separately, `grep -o` on minified Astro CSS printed `.btn-primary[cid]` without the `.hero-cta[cid]` ancestor and looked like a bug — it was a grep artifact, not leaked CSS. Check the full selector before declaring a bug.
+- **Deploy:** the GitHub auto-deploy again did not fire on push; manual `wrangler deploy` → version `6d511453`.
 
 ### 2026-12-08 — ADR-003 phase 2: microsites + guides-site on the new brand
 

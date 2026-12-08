@@ -20,10 +20,14 @@ h1{font-size:var(--fs-800)} h2{font-size:var(--fs-700)} h3{font-size:var(--fs-50
 .container{inline-size:min(100% - 2*var(--sp-5), var(--container)); margin-inline:auto}
 .narrow{max-inline-size:var(--container-narrow)}
 .eyebrow{font-size:var(--fs-100); letter-spacing:var(--ls-eyebrow); text-transform:uppercase; color:var(--accent-strong); margin-block-end:var(--sp-3)}
-.btn{display:inline-block; padding:var(--sp-3) var(--sp-5); border-radius:var(--radius-md);
+.btn{display:inline-block; padding:var(--sp-3) var(--sp-5); border-radius:var(--radius-btn);
   text-decoration:none; font-weight:500; border:1px solid transparent; transition:background var(--dur-base) var(--ease-out),color var(--dur-base) var(--ease-out)}
-.btn-primary{background:var(--c-brand-ink); color:var(--c-alabaster); border-color:var(--c-brand-ink)}
-.btn-primary:hover{background:var(--c-sign-deep); color:#FFFFFF; border-color:var(--c-sign-deep)}
+/* Owner decision 2026-12-08: the primary CTA is BORDERED, not filled —
+   transparent fill, brand-ink ring and brand-ink label on the alabaster page.
+   The hero override (index.astro) swaps the ring to cream, because the hero
+   overlay darkens the photo and brand-ink would disappear there. */
+.btn-primary{background:transparent; color:var(--c-brand-ink); border-color:var(--c-brand-ink)}
+.btn-primary:hover{background:var(--c-brand-ink); color:var(--c-alabaster); border-color:var(--c-brand-ink)}
 .btn-ghost{border-color:var(--border); color:var(--text-primary)}
 .btn-ghost:hover{background:color-mix(in srgb, var(--bg-surface) 70%, transparent)}
 .signature-rule{block-size:3px; background:var(--c-sign); inline-size:64px; border-radius:2px}

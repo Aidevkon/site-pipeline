@@ -196,6 +196,13 @@ const hasDrawer = mentionDishes.length > 0 || mentionQuotes.length > 0;
    naturally lands. Min 48px tall to clear WCAG 2.5.5 target size. */
 .hero-cta{display:flex; justify-content:center; margin-block:var(--sp-5) var(--sp-3)}
 .hero-cta .btn{min-block-size:48px; display:inline-flex; align-items:center; justify-content:center; padding-block:var(--sp-3); padding-inline:var(--sp-5)}
+/* Hero CTA override — the global primary is a brand-ink bordered button on an
+   alabaster page. Inside the hero the photo + ink overlay is dark, so the ring
+   and label flip to cream and a 1px-ish soft shadow separates the button from
+   bright patches of the photograph. Never brand-ink here: it disappears. */
+.hero-cta .btn-primary{background:transparent; color:var(--c-cream); border-color:var(--c-cream); box-shadow:0 1px 3px rgba(0,0,0,.45)}
+.hero-cta .btn-primary:hover{background:var(--c-cream); color:var(--c-ink); border-color:var(--c-cream)}
+@media (prefers-reduced-motion: reduce){.hero-cta .btn-primary{box-shadow:none}}
 @media (max-width:640px){.overlay{padding-block-end:var(--sp-8)} .overlay h1,.overlay .sub,.overlay .meta{text-align:center; margin-inline:auto}}
 .meta{font-size:var(--fs-200); color:var(--c-cream); margin:0; text-shadow:0 1px 3px rgba(0,0,0,.55)}
 /* Dish cards: always a single row of 3 on desktop, one column on mobile.

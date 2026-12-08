@@ -254,18 +254,30 @@ add('brand.alabaster-surface', hasAlabaster && hasBrandInk ? 'PASS' : 'FAIL',
   hasAlabaster && hasBrandInk ? 'parent brand tokens present (--c-alabaster #F7F5F0, --c-brand-ink #3B0A45)'
     : `parent brand tokens missing (alabaster=${hasAlabaster}, brand-ink=${hasBrandInk}) — scaffold must emit them`);
 
-// CTA contrast: the primary button must be brand-ink fill on alabaster text,
-// >= 4.5:1. A dark-on-dark button (accent-strong on ink) fails at ~1.8:1 and
-// was shipped once; keep it a hard FAIL.
+// CTA contrast (owner decision 2026-12-08): the primary CTA is BORDERED, not
+// filled. On the alabaster page it is transparent with a brand-ink ring and a
+// brand-ink label; inside the hero the ring and label flip to cream because the
+// photo overlay is dark and brand-ink would vanish there. Two contracts, both
+// checked, plus the failure modes seen before (a stray fill, or ink-on-ink).
 const globalCss = readFileSync(join(ROOT, 'src/styles/global.css'), 'utf8');
 const btnRule = globalCss.match(/\.btn-primary\s*\{([^}]*)\}/)?.[1] ?? '';
-const btnBg = btnRule.match(/background\s*:\s*var\(--c-brand-ink[^)]*\)/i)?.[0] ?? null;
-const btnColor = btnRule.match(/color\s*:\s*var\(--c-alabaster[^)]*\)/i)?.[0] ?? null;
-if (btnBg && btnColor) {
-  const r = ratio('#3b0a45', '#f7f5f0');
-  add('brand.cta-contrast', r >= 4.5 ? 'PASS' : 'FAIL', `${r.toFixed(2)}:1 brand-ink on alabaster (min 4.5)`);
+const isBordered = /background\s*:\s*transparent/i.test(btnRule);
+const inkRing = /border-color\s*:\s*var\(--c-brand-ink\)/i.test(btnRule);
+const inkLabel = /color\s*:\s*var\(--c-brand-ink\)/i.test(btnRule);
+const rInk = ratio('#3b0a45', '#f7f5f0');
+const rounded = /\.btn\s*\{([^}]*)\}/.exec(globalCss)?.[1] ?? '';
+const hasRadius = /border-radius\s*:\s*var\(--radius-btn\)/i.test(rounded);
+
+const heroCss = readFileSync(join(ROOT, 'src/pages/index.astro'), 'utf8');
+const heroBtn = heroCss.match(/\.hero-cta \.btn-primary\{([^}]*)\}/)?.[1] ?? '';
+const heroCream = /color\s*:\s*var\(--c-cream\)/i.test(heroBtn) && /border-color\s*:\s*var\(--c-cream\)/i.test(heroBtn);
+
+if (isBordered && inkRing && inkLabel && hasRadius && heroCream && rInk >= 4.5) {
+  add('brand.cta-contrast', 'PASS',
+    `${rInk.toFixed(2)}:1 brand-ink label on alabaster · bordered (transparent fill) · rounded · hero flips to cream on the dark overlay`);
 } else {
-  add('brand.cta-contrast', 'FAIL', `.btn-primary must use background:var(--c-brand-ink) and color:var(--c-alabaster) — found bg=${btnBg ?? 'none'}, color=${btnColor ?? 'none'}`);
+  add('brand.cta-contrast', 'FAIL',
+    `.btn-primary must be bordered: background:transparent + border-color/color:var(--c-brand-ink) (found fill=${!isBordered}, ring=${inkRing}, label=${inkLabel}), .btn needs border-radius:var(--radius-btn) (found ${hasRadius}), and .hero-cta .btn-primary must use var(--c-cream) (found ${heroCream})`);
 }
 
 // Greek typography: a venue NAME is not a word in prose. It must use the Greek
