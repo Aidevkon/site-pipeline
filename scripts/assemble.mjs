@@ -15,7 +15,7 @@
  * Usage:
  *   node scripts/assemble.mjs venues/<slug>.json
  */
-import { readFileSync, existsSync, mkdirSync, cpSync, writeFileSync, readdirSync } from 'node:fs';
+import { readFileSync, existsSync, mkdirSync, cpSync, writeFileSync, readdirSync, rmSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -43,6 +43,9 @@ if (!existsSync(distSrc)) {
 
 const distAll = join(PIPE, 'dist-all');
 const target = join(distAll, prefecture, destination, slug);
+// Clear this venue slot first: cpSync never deletes, so old hashed assets
+// (e.g. pre-ADR-003 CSS) would otherwise linger as unreferenced files.
+rmSync(target, { recursive: true, force: true });
 mkdirSync(target, { recursive: true });
 
 // Copy the venue's built files into its hierarchical slot.
@@ -78,6 +81,8 @@ if (existsSync(guideIndex) && existsSync(guidesData)) {
   if (existsSync(guideAssets)) {
     // Merge into a per-prefecture _astro dir to avoid collision with venue assets
     const guideAstroDest = join(distAll, 'arkadia', '_astro');
+    // arkadia/_astro holds guide assets only: clear it so stale hashed CSS never lingers
+    rmSync(guideAstroDest, { recursive: true, force: true });
     mkdirSync(guideAstroDest, { recursive: true });
     cpSync(guideAssets, guideAstroDest, { recursive: true });
     console.log(`  copied guide _astro assets`);

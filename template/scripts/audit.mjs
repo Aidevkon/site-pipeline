@@ -240,31 +240,31 @@ if (meta) {
 
 /* ---------- 4e. brand surface & CTA contract (Nastaz Guide network) ---------- */
 // The venue microsite is one node in the Nastaz Guide network, so the page
-// SURFACE belongs to the parent: Warm Parchment #E5DFD1. The venue's own
+// SURFACE belongs to the parent: Alabaster #F7F5F0 (ADR-003). The venue's own
 // palette is expressed in accent roles only (brand, focus, signature rule,
 // hero overlay). Two classes of bug this catches:
 //   - scaffold regenerating tokens.css without the parent brand tokens, so
 //     the body falls back to the shell off-white and the CTA goes transparent;
-//   - a hand edit that replaces the parchment surface with the venue palette.
+//   - a hand edit that replaces the alabaster surface with the venue palette.
 const tokensCss = readFileSync(join(ROOT, 'src/styles/tokens.css'), 'utf8');
-const hasParchment = /--c-parchment\s*:\s*#e5dfd1/i.test(tokensCss);
-const hasTerracotta = /--c-terracotta\s*:\s*#b23117/i.test(tokensCss);
-add('brand.parchment-surface', hasParchment && hasTerracotta ? 'PASS' : 'FAIL',
-  hasParchment && hasTerracotta ? 'parent brand tokens present (--c-parchment #E5DFD1, --c-terracotta #B23117)'
-    : `parent brand tokens missing (parchment=${hasParchment}, terracotta=${hasTerracotta}) — scaffold must emit them`);
+const hasAlabaster = /--c-alabaster\s*:\s*#f7f5f0/i.test(tokensCss);
+const hasBrandInk = /--c-brand-ink\s*:\s*#3b0a45/i.test(tokensCss);
+add('brand.alabaster-surface', hasAlabaster && hasBrandInk ? 'PASS' : 'FAIL',
+  hasAlabaster && hasBrandInk ? 'parent brand tokens present (--c-alabaster #F7F5F0, --c-brand-ink #3B0A45)'
+    : `parent brand tokens missing (alabaster=${hasAlabaster}, brand-ink=${hasBrandInk}) — scaffold must emit them`);
 
-// CTA contrast: the primary button must be terracotta fill on parchment text,
+// CTA contrast: the primary button must be brand-ink fill on alabaster text,
 // >= 4.5:1. A dark-on-dark button (accent-strong on ink) fails at ~1.8:1 and
 // was shipped once; keep it a hard FAIL.
 const globalCss = readFileSync(join(ROOT, 'src/styles/global.css'), 'utf8');
 const btnRule = globalCss.match(/\.btn-primary\s*\{([^}]*)\}/)?.[1] ?? '';
-const btnBg = btnRule.match(/background\s*:\s*var\(--c-terracotta[^)]*\)/i)?.[0] ?? null;
-const btnColor = btnRule.match(/color\s*:\s*var\(--c-parchment[^)]*\)/i)?.[0] ?? null;
+const btnBg = btnRule.match(/background\s*:\s*var\(--c-brand-ink[^)]*\)/i)?.[0] ?? null;
+const btnColor = btnRule.match(/color\s*:\s*var\(--c-alabaster[^)]*\)/i)?.[0] ?? null;
 if (btnBg && btnColor) {
-  const r = ratio('#b23117', '#e5dfd1');
-  add('brand.cta-contrast', r >= 4.5 ? 'PASS' : 'FAIL', `${r.toFixed(2)}:1 terracotta on parchment (min 4.5)`);
+  const r = ratio('#3b0a45', '#f7f5f0');
+  add('brand.cta-contrast', r >= 4.5 ? 'PASS' : 'FAIL', `${r.toFixed(2)}:1 brand-ink on alabaster (min 4.5)`);
 } else {
-  add('brand.cta-contrast', 'FAIL', `.btn-primary must use background:var(--c-terracotta) and color:var(--c-parchment) — found bg=${btnBg ?? 'none'}, color=${btnColor ?? 'none'}`);
+  add('brand.cta-contrast', 'FAIL', `.btn-primary must use background:var(--c-brand-ink) and color:var(--c-alabaster) — found bg=${btnBg ?? 'none'}, color=${btnColor ?? 'none'}`);
 }
 
 // Greek typography: a venue NAME is not a word in prose. It must use the Greek

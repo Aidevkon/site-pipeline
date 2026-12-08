@@ -14,7 +14,7 @@
 
    Venue overrides define [data-brand="<slug>"] blocks that REPLACE these
    values with the venue's own palette, typography and era. The venue page
-   SURFACE is the parent brand's Warm Parchment -- the venue's palette is
+   SURFACE is the parent brand's Alabaster #F7F5F0 (ADR-003) -- the venue's palette is
    expressed in BRAND/ACCENT roles and in the hero overlay, never as the
    page background. Shell components must ask for semantic tokens (--tk-*),
    never --c-* or --bg-page.
@@ -25,17 +25,17 @@
 @layer tokens {
   :root {
     /* ---- surfaces & ink (shell default = Swiss Editorial) ---- */
-    --tk-surface:   #F8F8F6;
-    --tk-surface-2: #FFFFFF;
-    --tk-border:    #E4E4E0;
-    --tk-ink:       #121212;
-    --tk-muted:     #666660;
-    --tk-sign:      #D92B2B;
+    --tk-surface:   #F7F5F0;   /* ADR-003 alabaster */
+    --tk-surface-2: #EFECE6;   /* ADR-003 linen */
+    --tk-border:    #CDC7B8;
+    --tk-ink:       #181818;
+    --tk-muted:     #6B5854;
+    --tk-sign:      #3B0A45;   /* ADR-003 brand-ink */
     --tk-sign-ink:  #FFFFFF;
 
-    /* ---- type families (Greel-verified) ---- */
-    --tk-font-display: "Sofia Sans Extra Condensed", "Arial Narrow", Impact, sans-serif;
-    --tk-font-body:    "Manrope", "Noto Sans", system-ui, -apple-system, sans-serif;
+    /* ---- type families (Greek-verified, ADR-003) ---- */
+    --tk-font-display: "Literata", Georgia, serif;
+    --tk-font-body:    "Inter", "Noto Sans", system-ui, -apple-system, sans-serif;
     --tk-font-mono:    "JetBrains Mono", "SFMono-Regular", Menlo, monospace;
 
     /* ---- type scale (fluid, 8 steps, base 16px) ---- */
@@ -80,5 +80,18 @@
 
     /* ---- aliases for shell width tuning ---- */
     --tk-shell-topbar-h: 44px;
+  }
+
+  /* data-brand forward-compat aliasing (ADR-001 §2, AGENTS.md §data-brand).
+     Inside a venue frame, shell tokens resolve to the venue skin, so a shell
+     component placed in .tk-venue inherits the venue palette. Fallbacks keep
+     the shell default when a venue does not define the semantic token. */
+  [data-brand] {
+    --tk-surface:   var(--bg-page, #F7F5F0);
+    --tk-surface-2: var(--bg-surface, #EFECE6);
+    --tk-border:    var(--border, #CDC7B8);
+    --tk-ink:       var(--text-primary, #181818);
+    --tk-muted:     var(--text-muted, #6B5854);
+    --tk-sign:      var(--brand, #3B0A45);
   }
 }

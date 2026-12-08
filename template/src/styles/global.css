@@ -3,12 +3,12 @@
 html{scroll-behavior:smooth}
 body{
   margin:0;
-  /* Nastaz Guide network rule: the page SURFACE is always Warm Parchment,
+  /* Nastaz Guide network rule: the page SURFACE is always Alabaster #F7F5F0 (ADR-003),
      never the venue's measured dark palette and never the shell's off-white.
-     --bg-page is set by the venue's era tokens (var(--c-parchment)); fall
-     back to the canonical parchment hex so the contract cannot break if the
+     --bg-page is set by the venue's era tokens (var(--c-alabaster)); fall
+     back to the canonical alabaster hex so the contract cannot break if the
      variable is missing. */
-  background:var(--bg-page, var(--c-parchment, #E5DFD1));
+  background:var(--bg-page, var(--c-alabaster, #F7F5F0));
   color:var(--text-primary, var(--tk-ink));
   font-family:var(--font-body); font-size:var(--fs-300); line-height:var(--lh-body);
   -webkit-font-smoothing:antialiased;
@@ -22,7 +22,7 @@ h1{font-size:var(--fs-800)} h2{font-size:var(--fs-700)} h3{font-size:var(--fs-50
 .eyebrow{font-size:var(--fs-100); letter-spacing:var(--ls-eyebrow); text-transform:uppercase; color:var(--accent-strong); margin-block-end:var(--sp-3)}
 .btn{display:inline-block; padding:var(--sp-3) var(--sp-5); border-radius:var(--radius-md);
   text-decoration:none; font-weight:500; border:1px solid transparent; transition:background var(--dur-base) var(--ease-out),color var(--dur-base) var(--ease-out)}
-.btn-primary{background:var(--c-terracotta); color:var(--c-parchment); border-color:var(--c-terracotta)}
+.btn-primary{background:var(--c-brand-ink); color:var(--c-alabaster); border-color:var(--c-brand-ink)}
 .btn-primary:hover{background:var(--c-sign-deep); color:#FFFFFF; border-color:var(--c-sign-deep)}
 .btn-ghost{border-color:var(--border); color:var(--text-primary)}
 .btn-ghost:hover{background:color-mix(in srgb, var(--bg-surface) 70%, transparent)}

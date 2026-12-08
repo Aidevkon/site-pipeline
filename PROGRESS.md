@@ -8,7 +8,7 @@ Source of truth for where the pipeline work stands. Update at every milestone, i
 
 **Phase H — ADR-003 Brand Outlook live on the magazine (2026-12-08)**
 
-Canonical visual brand: `ADR-003-brand-outlook.md` (Gallery Canvas + Aubergine Ink, Literata 400/500 + Inter). Applied in `nastaz-guide-magazine` `a53bd8d` and follow-up `3b15645` (no faux bold, `terracotta` alias retired, print page on ADR-003); magazine production version `27c9967e`. **Not yet applied to microsites** (Parchment `#E5DFD1` + terracotta badge): ADR-003 phase 2, Next #1.
+Canonical visual brand: `ADR-003-brand-outlook.md` (Gallery Canvas + Aubergine Ink, Literata 400/500 + Inter). Applied in `nastaz-guide-magazine` `a53bd8d` and follow-up `3b15645` (no faux bold, `terracotta` alias retired, print page on ADR-003); magazine production version `27c9967e`. **ADR-003 phase 2 (microsites + guides-site) shipped 2026-12-08** from branch `adr003-microsites` (owner-approved preview `904ecd48`): Alabaster page, Linen surfaces, brand-ink CTA/badge, Inter top bar, ADR-003 favicons, `[data-brand]` aliasing.
 
 **Previous — Phase G — Two-product architecture locked (2026-12-06)**
 
@@ -70,14 +70,17 @@ The Frame + Skin split is live (ADR-001). The shell package exists, both venues 
 | D | **Strategy & ADR alignment** — `STRATEGY.md` (product thesis, positioning, 7 principles, business model, metrics, open questions) + `ADR-001-frame-skin.md` (context, decision, consequences, alternatives, verification checklist). | pending |
 | F | **R-022 photo-leak fix + heroAlt** — Pantelis was serving Vytina's photos (byte-identical to template placeholders). Root cause: `scaffold.mjs` copied from `photoSourceDir`, but when a venue had no `photos/` dir, template placeholders survived. Fix: `check-artifacts.mjs` now runs an md5 comparison of `venues/<slug>/photos/{hero,story,dish1-3}.jpg` vs `template/public/img/` and fails with `exit 5` on identical files. Curated 6 IG photos for Pantelis into `venues/paradosiaki-taverna-pantelis/photos/` + `LICENSING.md`. Added `heroAlt` to `venue.schema.json` / `scaffold.mjs` / `template/src/pages/index.astro` (hero alt was falling back to `venue.name`, duplicating the H1 → `a11y.dup-alt` fail). Removed legacy `/private` route from template. Fixed `CENTRAL_HOST` default in audit (was `nastaz-guide.pages.dev`, now `site-pipeline.akntinidis.workers.dev`). Fixed `NextPlaceCta` regex (`/class="next-place"/` → `/tk-venue__next-place/` — the rule was looking for a class the component never emitted). Audit: Pantelis 42/0/1, Vytina 42/0/1. Deployed v `983d0b37`; remote hero md5 `dd0c8e0e` matches local Pantelis, differs from Vytina. | (this commit) |
 | H | **ADR-003 Brand Outlook — Gallery Canvas + Aubergine Ink** — new brand ADR (owner-approved 2026-12-07/08): palette `#F7F5F0` / `#EFECE6` / `#363531` / `#181818` + brand ink `#3B0A45` (14.65:1 AAA), Literata (Greek-verified; Lora/Newsreader have **no Greek**) + Inter for UI, sentence-case article titles (cover caps kept), 36rem column, desktop margin time markers, dual-asset «n» favicon + `LogoIcon`. Kinfolk patterns K1–K6 recorded (K1–K4 shipped). **ADR-002 amendment:** home may carry one guides-only rail «Μέσα στο Τεύχος 01» (4:5 cards, never venues). `nastaz-guide-brand.md` stack marked *not locked*. Applied in `nastaz-guide-magazine` `a53bd8d`, production version `46bf5d3e`. Microsites (Parchment + terracotta badge) **not yet synced** — later phase. | (this commit) |
+| H | **ADR-003 phase 2 — microsites + guides-site on the new brand** — `palette-derive.mjs` + template tokens: page `--bg-page` Alabaster `#F7F5F0`, all surfaces (`--bg-surface`, `--bg-sand`, `--c-surface-2`) Linen `#EFECE6`, `--c-surface-3`/border `#CDC7B8` (were venue-derived beige `#CCC2B0`/`#CCB79B`; `--c-surface-2/3` were undefined in generated venues). CTA, «SPOTTED BY» badge, blockquote → brand-ink `#3B0A45` (14.65:1). Shell: ADR-003 tokens, Inter top bar (Manrope was never loaded), `[data-brand]` aliasing in `nastaz-shell/src/tokens.css`, «n» favicons/manifests synced. `guides-site/` had its own stale token copy (winter era = dark `#1D110E`) → both eras on ADR-003; `GuideLayout.astro` used undefined `--c-surface`/`--c-ink-2` → fixed. `assemble.mjs` clears stale hashed CSS (venue + `arkadia/_astro`). Audit gates renamed (`brand.alabaster-surface`, `brand.cta-contrast`). Breadcrumb keeps `--tk-surface` (ADR-001); it now equals the page colour, so no visible strip (owner request) — `transparent` tried and reverted. `nastaz-guide-brand.md` superseded note kept. Both venues 45 ✅ / 0 ❌ / 1 ⚠ (EN coverage), contrast 9.09–15.64:1 on Linen. | (this commit) |
 
 ## Next (in order)
 
-1. **Microsite brand sync (ADR-003 phase 2)** — microsites still on Parchment `#E5DFD1` + terracotta badge.
-2. **`data-brand` forward-compat aliasing** — decide whether to add `[data-brand]` token overrides now or defer (ADR-001 §2 open). Low risk, ~5 min.
-3. **Exercise `verified: true`** — both venues are still `false`; flip one temporarily, verify anchor nav renders and next-place CTA disappears, then revert. The anchor-nav branch has never run in production.
+1. **Verified badge never renders** — found by the `verified: true` exercise (anchor nav ✓, next-place CTA hidden ✓): the badge lives only in `Header.astro`, which no page uses. Owner to confirm placement (proposal: next to the venue name in `VenueFrame`). Same pass: fix gate `dir.state-a-nav`, which always passes because it looks for a non-existent `site-header` (should check `tk-venue__nav`).
+2. **Microsite titles** — keep venue GFS Didot or move to Literata? Owner decision.
+3. **Copy contract gap** — `scaffold.mjs` does not copy `nastaz-shell/src` (AGENTS.md says it does; copies were synced by hand). `directory-site/src/nastaz/` lags source on `ShellFooter.astro`, `ShellTopBar.astro`, `tokens.css`. Add a real copy step + a `cmp` gate.
+4. **Guide 06 photo** — replace `geuseis_mainalou.jpg`; 4 Wikimedia candidates in `HANDOFF-2026-12-08.md` §7 (proposal: «Τυροπιτάρι 0898», CC BY-SA 4.0).
+5. **Small owner questions** — top bar still Linen (page is Alabaster); footer text still says «Warm Parchment»; `hospitality-site-design` skill parchment rule to update per ADR-003.
 
-_Closed 2026-12-08 (verified):_ STRATEGY/ADR-001/ADR-002 pushed (`b6a25fa`); root `/` → `302` to magazine by design (ADR-002); Vytina `wireframe-approved.json` exists.
+_Closed 2026-12-08 (verified):_ STRATEGY/ADR-001/ADR-002 pushed (`b6a25fa`); root `/` → `302` to magazine by design (ADR-002); Vytina `wireframe-approved.json` exists; microsite brand sync (ADR-003 phase 2); `data-brand` aliasing; `verified: true` exercised (flipped on `ipaliabytina`, built, reverted, no residue).
 
 ## Open questions
 
@@ -90,6 +93,14 @@ _Closed 2026-12-08 (verified):_ STRATEGY/ADR-001/ADR-002 pushed (`b6a25fa`); roo
 - **`nastaz-shell` becoming an npm package:** deferred to ADR-002. Today it is copied files; the copy is the contract.
 
 ## Last session
+
+### 2026-12-08 — ADR-003 phase 2: microsites + guides-site on the new brand
+
+- **What:** microsites and the Vytina guide moved from Parchment/terracotta (and a dark winter era on the guide) to Alabaster + Linen + brand-ink. Owner requests in-session: backgrounds = new brand colours; no separate box for the «Αρκαδία / Βυτίνα / …» strip.
+- **Verified:** both venues 45 ✅ / 0 ❌; `dist-all` free of old hexes; preview `904ecd48` CSS byte-identical to local build; Playwright computed backgrounds: body, breadcrumb, `.tk-venue`, footer = `#F7F5F0`, top bar `#EFECE6`.
+- **Decision kept:** breadcrumb stays on `--tk-surface` (ADR-001 forbids `transparent`, cf. `2ddadaf`); visual merge comes from equal colours.
+- **Docs:** `nastaz-guide-brand.md` superseded note (written in a parallel docs chat) kept and committed here.
+- **Friction:** `guides-site` keeps its own token copy outside generator and shell; perl `#` delimiter clashed with hex; preview `a28bc403` (rejected `transparent` variant, do not use) returned 500 for ~30 s after upload; `scaffold.mjs` copy step for the shell does not exist. Proposed gate: audit guide CSS for non-ADR-003 colours.
 
 ### 2026-12-08 — Phase H heading + magazine faux bold / brand-ink closed
 

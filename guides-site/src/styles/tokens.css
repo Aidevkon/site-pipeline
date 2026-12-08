@@ -30,24 +30,24 @@
   --ease-out:cubic-bezier(.22,.61,.36,1); --ease-in-out:cubic-bezier(.4,0,.2,1);
 }
 
-/* ERA: winter (default) — dark, warm, fire glow */
+/* parent brand (ADR-003 Brand Outlook) */
+:root{ --c-alabaster:#F7F5F0; --c-linen:#EFECE6; --c-brand-ink:#3B0A45; }
+
+/* ERA: winter (default) — ADR-003 canvas: alabaster page, linen surfaces, aubergine accents (rare) */
 [data-era="winter"]{
-  --bg-page:var(--c-ink); --bg-surface:#241711; --bg-sand:var(--c-wood);
-  --c-surface-2:#2A1B14; --c-surface-3:#3F2A20;
-  --text-primary:var(--c-cream); --text-muted:var(--c-stone);
-  --brand:var(--c-oxblood); --accent:var(--c-amber); --accent-strong:var(--c-brass-light);
-  --border:var(--c-graphite); --focus-ring:var(--c-brass-light);
-  --rule:rgba(223,214,194,.18); --glow:var(--shadow-fire);
+  --bg-page:var(--c-alabaster); --bg-surface:var(--c-linen); --bg-sand:var(--c-linen);
+  --c-surface-2:var(--c-linen); --c-surface-3:#CDC7B8;
+  --text-primary:#363531; --text-muted:#6B5854;
+  --brand:var(--c-brand-ink); --accent:var(--c-brand-ink); --accent-strong:var(--c-brand-ink);
+  --border:#CDC7B8; --focus-ring:var(--c-brand-ink);
+  --rule:rgba(24,24,24,.14); --glow:none;
 }
-/* ERA: summer — cream, stone, oxblood accents */
+/* ERA: summer — same ADR-003 canvas */
 [data-era="summer"]{
-  --bg-page:var(--c-cream); --bg-surface:var(--c-sand); --bg-sand:#CFC4AC;
-  --c-surface-2:#D3C7AE; --c-surface-3:#AFA186;
-  --text-primary:var(--c-ink);
-  /* derived from --c-stone-dark (#6C5E4D): darkened to reach 4.5:1 on --bg-sand.
-     measured 4.66 on #BBAE97 · 5.89 on #CFC4AC · 7.05 on cream. audit.mjs enforces. */
-  --text-muted:#4C3F31;
-  --brand:var(--c-oxblood); --accent:var(--c-oxblood); --accent-strong:var(--c-amber);
-  --border:var(--c-stone); --focus-ring:var(--c-amber);
-  --rule:rgba(29,17,14,.14); --glow:none;
+  --bg-page:var(--c-alabaster); --bg-surface:var(--c-linen); --bg-sand:var(--c-linen);
+  --c-surface-2:var(--c-linen); --c-surface-3:#CDC7B8;
+  --text-primary:#363531; --text-muted:#6B5854;
+  --brand:var(--c-brand-ink); --accent:var(--c-brand-ink); --accent-strong:var(--c-brand-ink);
+  --border:#CDC7B8; --focus-ring:var(--c-brand-ink);
+  --rule:rgba(24,24,24,.14); --glow:none;
 }

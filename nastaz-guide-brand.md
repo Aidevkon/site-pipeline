@@ -1,5 +1,7 @@
 # Nastaz Guide — Brand Contract v1
 
+> **⚠️ Superseded for the magazine (2026-12-08).** The visual brand is now **`ADR-003-brand-outlook.md`** (owner-approved, live): Alabaster `#F7F5F0`, Literata (400/500) + Inter, brand-ink `#3B0A45`, no terracotta, no Sofia Sans, no faux bold. Where this file disagrees with ADR-003, **ADR-003 wins**. The Sofia Sans / Parchment / terracotta values below are **historical**, and still describe the venue microsites only, until ADR-003 phase 2 syncs them.
+
 **Scope.** This file governs the **directory shell**: the homepage `/`, the prefecture/destination indexes, and the editorial guides. It does **not** replace a venue's own tokens. Each venue keeps its own measured palette and voice; the shell supplies the frame around it.
 
 **Source of truth.** Tokens defined here are the only tokens the shell may use. A change here requires a contrast re-check and a re-read of the Override Rules section.

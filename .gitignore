@@ -56,3 +56,4 @@ _archive/
 
 # Phase B: assembled directory deploy output
 # dist-all/ is committed for Cloudflare Workers deploy
+_screenshots/

@@ -4,8 +4,8 @@
   "description": "Ένα περιοδικό αφιερωμάτων σε τόπους που αξίζουν.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#EAE4D7",
-  "theme_color": "#EAE4D7",
+  "background_color": "#F7F5F0",
+  "theme_color": "#F7F5F0",
   "lang": "el",
   "icons": [
     {"src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"},
