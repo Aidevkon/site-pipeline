@@ -133,23 +133,29 @@ const hasDrawer = mentionDishes.length > 0 || mentionQuotes.length > 0;
 
   <section class="section container info">
     <div>
-      <h2>{t(locale, 'contact.where')}</h2>
+      <svg class="info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      <h2 class="visually-hidden">{t(locale, 'contact.where')}</h2>
       <p>{venue.street ? `${venue.street}, ` : ''}{venue.locality}</p>
       <a href={`https://maps.google.com/?q=${encodeURIComponent(venue.name + ' ' + venue.locality)}`} rel="noopener" target="_blank">{t(locale, 'contact.directions')} →</a>
     </div>
     <div>
-      <h2>{t(locale, 'contact.when')}</h2>
+      <svg class="info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      <h2 class="visually-hidden">{t(locale, 'contact.when')}</h2>
       <p>{t(locale, 'hero.meta_hours')}</p>
     </div>
     <div>
-      <h2>{t(locale, 'contact.phone')}</h2>
+      <svg class="info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.5 2.1L8.1 9.6a16 16 0 0 0 6 6l1.1-1.1a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.7.6A2 2 0 0 1 22 16.9z"/></svg>
+      <h2 class="visually-hidden">{t(locale, 'contact.phone')}</h2>
       <p><a href={phoneHref}>{venue.phone}</a></p>
       <a class="btn btn-primary" href={phoneHref}>{ctaLabel}</a>
     </div>
   </section>
 
   <div class="spotted-badge">
-    <span class="dot" aria-hidden="true"></span>SPOTTED BY NASTAZ GUIDE
+    <svg class="mark" viewBox="0 0 100 100" width="16" height="16" aria-hidden="true" focusable="false">
+      <circle cx="50" cy="50" r="48" fill="currentColor"/>
+      <path fill="#F7F5F0" d="M27 31h12v6.5c3.2-4.5 8.2-7.5 14.5-7.5 10.5 0 16.5 6.8 16.5 17.8v23.2c0 5.5 2.5 8.5 2.5 12 0 3.3-2.5 5.5-5.5 5.5s-5.5-2.2-5.5-5.5c0-3.5 2.5-6.5 2.5-12V50c0-6.2-3.6-10-9.5-10-6 0-10.5 4.2-10.5 11v17h4v5H27v-5h4V36h-4v-5z"/>
+    </svg>SPOTTED BY NASTAZ GUIDE
   </div>
 
 </Layout>
@@ -214,6 +220,7 @@ const hasDrawer = mentionDishes.length > 0 || mentionQuotes.length > 0;
 .quote-band{padding-block:var(--sp-8); background:transparent}
 blockquote{font-family:var(--font-display); font-style:italic; font-size:var(--fs-600); border-inline-start:3px solid var(--c-brand-ink); padding-inline-start:var(--sp-6); margin:0; color:var(--text-primary); line-height:1.4}
 .info{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:var(--sp-6)}
+.info-icon{inline-size:22px; block-size:22px; color:var(--c-brand-ink); margin-block-end:var(--sp-2)}
 .info a{color:var(--accent-strong)}
 .more-dishes{margin:auto; border:none; padding:0; background:var(--bg-surface); color:var(--text-primary); max-inline-size:min(640px, 92vw); border-radius:var(--radius-md); box-shadow:var(--shadow-lift)}
 .more-dishes::backdrop{background:color-mix(in srgb, var(--c-ink) 60%, transparent)}
@@ -241,8 +248,7 @@ blockquote{font-family:var(--font-display); font-style:italic; font-size:var(--f
   letter-spacing:.16em; text-transform:uppercase;
   color:var(--c-brand-ink);
 }
-.spotted-badge .dot{
-  display:inline-block; inline-size:6px; block-size:6px; border-radius:50%;
-  background:var(--c-brand-ink);
+.spotted-badge .mark{
+  inline-size:16px; block-size:16px; flex:none; color:var(--c-brand-ink);
 }
 </style>

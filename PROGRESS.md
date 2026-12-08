@@ -75,6 +75,8 @@ The Frame + Skin split is live (ADR-001). The shell package exists, both venues 
 
 | H | **Bordered CTA + rounded corners** (owner annotation): «Κλείσε τραπέζι» is no longer a filled block. `.btn-primary` is `background:transparent` with a brand-ink ring and brand-ink label, `border-radius:var(--radius-btn)` = 10px (new token). Inside the hero the photo overlay is dark, so `.hero-cta .btn-primary` flips to **cream** ring/label plus a `0 1px 3px rgba(0,0,0,.45)` shadow to separate it from bright patches of the photograph (dropped under `prefers-reduced-motion`). Gate `brand.cta-contrast` rewritten: it now asserts transparent fill + brand-ink ring/label + `--radius-btn` + the cream hero override, instead of the retired filled-fill contract. Verified live on both venues at 390px and 1440px: transparent fill, 10px radius, hero cream `rgb(223,214,194)`, info brand-ink `rgb(59,10,69)`, zero horizontal overflow; deploy version `6d511453`. | (this commit) |
 
+| H | **Brand mark in the badge + info icons** (owner annotations on Palia Vytina): the 6px dot in `SPOTTED BY NASTAZ GUIDE` is replaced by a 16px inline rendering of the «n» brand mark (`currentColor` ring, Alabaster letter, so it follows the badge colour). The three `<h2>`-labelled info columns («Πού» / «Πότε» / «Τηλέφωνο») now lead with 22px brand-ink stroke icons — map pin, clock, phone — and the headings are `.visually-hidden`: still in the DOM for screen readers and the heading-order gate, no longer visible. Same icons applied to `contact.astro`. Two real leaks fixed in the same pass: `contact.astro` had **hardcoded «Η Παλιά Βυτίνα»** in its Google Maps URL (R-022 class — the Pantelis contact page pointed at the wrong place); it now builds from `venue.name + venue.locality`. And `ipaliabytina.json` carried `”Παντελής”` typewriter quotes, which leaked into the «Επόμενη στάση» CTA; now `«Παντελής»`. Verified live on both venues; deploy version `7cd9e0a6`. | (this commit) |
+
 ## Next (in order)
 
 1. Nothing blocking. Candidates: K5 (producer Q&A), K6 rail «Αξίζει να ξαναδιαβάσεις» (needs Issue 02), commissioned photography to replace Wikimedia.
@@ -92,6 +94,17 @@ _Closed 2026-12-08 (verified):_ STRATEGY/ADR-001/ADR-002 pushed (`b6a25fa`); roo
 - **`nastaz-shell` becoming an npm package:** deferred to ADR-002. Today it is copied files; the copy is the contract.
 
 ## Last session
+
+### 2026-12-08 — Brand mark in the badge, info icons, two leaks closed
+
+- **What:** two owner annotations on the Palia Vytina microsite. (1) The `SPOTTED BY NASTAZ GUIDE` badge should carry the brand mark instead of the 6px dot. (2) The «Πού / Πότε / Τηλέφωνο» block should read as icons, not headings.
+- **Badge:** the dot became a 16px inline SVG of the «n» mark. The ring uses `currentColor` and the letter `#F7F5F0`, so the mark inherits the badge's brand-ink and stays correct if the badge colour ever changes. `.dot` CSS deleted.
+- **Info block:** 22px stroke icons (map pin / clock / phone) in brand-ink, `margin-block-end: var(--sp-2)`. The `<h2>`s became `.visually-hidden` — **kept in the DOM on purpose**: removing them would strip the section names from screen readers and drop the page's heading sequence below the `headings` gate. Applied to `index.astro` and `contact.astro`; `.visually-hidden` moved to `global.css` (it already existed inside `Reviews.astro`).
+- **Leak 1 (real bug):** `template/src/pages/contact.astro` had a **hardcoded** `https://maps.google.com/?q=Η+Παλιά+Βυτίνα+Βυτίνα`. The Pantelis contact page was therefore pointing visitors at Palia Vytina's map — the same class of bug as R-022. Now `${venue.name} ${venue.locality}` with `encodeURIComponent`.
+- **Leak 2:** `venues/ipaliabytina.json` → `nextPlace.name` was `Παραδοσιακή Ταβέρνα ”Παντελής”` with typewriter quotes. The gate `content.greek-guillemets` only checks `<title>` and `<h1>`, so a venue name inside a CTA slipped past it. Fixed at the data layer to `«Παντελής»`.
+- **Verified live** (both venues, version `7cd9e0a6`): badge shows the circular mark with the white «n» (vision-confirmed, not only DOM); 3 icons at 22px, `rgb(59,10,69)`; `.info h2` all `offsetWidth/Height <= 1`; Pantelis maps URL decodes to `Παραδοσιακή Ταβέρνα «Παντελής» Βυτίνα`; Palia Vytina «Επόμενη στάση» renders `«Παντελής»`. Both venues 45 ✅ / 0 ❌ / 1 ⚠.
+- **Friction:** `grep -o 'visually-hidden">[^<]*'` on the built HTML returned nothing and briefly looked like the class never emitted — Astro injects `data-astro-cid-*` **after** the class name, so the pattern needed to stop at `
+`. Second time this session that a `grep -o` pattern produced a false bug report; the rule is to print the raw region before believing the pattern. Auto-deploy again did not fire; manual `wrangler deploy`.
 
 ### 2026-12-08 — Bordered CTA, rounded corners, cream hero override
 
