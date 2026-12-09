@@ -158,16 +158,13 @@ if (status !== 0)
 status = step('audit', 'npm', ['run', 'audit'], { cwd: siteDir });
 if (status !== 0) fail('audit', status, 'the site built but does not meet the quality rules — see the failed checks');
 
-/* ---- 5a. guides: build editorial guides once (idempotent, skipped if none) ---- */
-status = step('guides', process.execPath, ['scripts/build-guides.mjs']);
-if (status !== 0) fail('guides', status, 'a guide failed to build — check guides-site/ output');
-
-/* ---- 5a1. guides audit (R-026): the guide pages had NO gate before this. ----
- * `template/scripts/audit.mjs` audits venue builds and never sees a guide,
- * so six smart quotes around «Παντελής» reached production unchallenged. */
-status = step('guides audit', process.execPath, ['scripts/audit-guides.mjs']);
-if (status !== 0)
-  fail('guides audit', status, 'a guide page violates the Greek typography or rendering rules — see the failed checks');
+/* ---- 5a. editorial guides: RETIRED (R-028). ----
+ * `guides/` + `guides-site/` published a second Vytina guide on the venue
+ * domain — the content ADR-002 moved into the magazine. The pages are deleted
+ * and `/arkadia/guides/vytina-where-to-stay-and-eat` now 301s to the magazine
+ * (see assemble.mjs). The typography gate that lived here (R-026) was not
+ * dropped: it moved to `nastaz-guide-magazine/scripts/audit-guides.mjs`, which
+ * audits the guides a reader actually loads. */
 
 /* ---- 5a2. directory: DISABLED per ADR-002 (issue-first). ----
  * The root is a 302 to the magazine; there is no directory homepage.

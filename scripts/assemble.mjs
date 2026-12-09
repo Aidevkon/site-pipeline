@@ -109,6 +109,19 @@ for (const entry of readdirSync(outDir, { withFileTypes: true })) {
 // 302 to the editorial magazine. Exact-match `/` so venue paths are untouched.
 const magazineUrl = process.env.NASTAZ_MAGAZINE_URL || 'https://nastaz-guide-magazine.akntinidis.workers.dev/';
 blocks.push(`\n# --- root -> magazine (ADR-002) ---\n/  ${magazineUrl}  302\n`);
+
+// Retired pre-ADR-002 editorial guide (R-028). This surface is being deleted:
+// the reader-facing guide lives in the magazine repo. A 301 keeps every link
+// anyone already saved working, instead of turning it into a 404.
+const retiredGuide = '/arkadia/guides/vytina-where-to-stay-and-eat';
+const guideTarget = `${magazineUrl}guides/03-vytina/`;
+blocks.push(
+  `\n# --- retired guide -> magazine (R-028) ---\n` +
+  `${retiredGuide}/*  ${guideTarget}  301\n` +
+  `${retiredGuide}  ${guideTarget}  301\n`
+);
+console.log(`  ${retiredGuide} -> ${guideTarget} (301)`);
+
 writeFileSync(join(distAll, '_redirects'), blocks.join(''));
 console.log(`  _redirects rebuilt (${contributed} venue${contributed === 1 ? '' : 's'})`);
 console.log(`  root / -> ${magazineUrl} (302)`);

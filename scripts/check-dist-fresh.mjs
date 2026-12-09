@@ -32,15 +32,14 @@ const SOURCE_PATHS = [
   'nastaz-shell/src',
   'directory-site/src',
   'directory-site/public',
-  'guides-site/src',
-  'guides-site/public',
-  'guides',
   'venues',
   'scripts/scaffold.mjs',
   'scripts/assemble.mjs',
   'scripts/build-directory.mjs',
-  'scripts/build-guides.mjs',
   'scripts/lib',
+  // Retired (R-028): guides-site/, guides/ and build-guides.mjs no longer feed
+  // dist-all. The reader-facing guides live in nastaz-guide-magazine and the
+  // old URL 301s there from assemble.mjs.",
 ];
 
 // Newest mtime under dist-all/ (recursive, git-tracked only).
@@ -89,8 +88,6 @@ if (src.newest > dist.newest) {
     `  newest in dist: ${fmt(dist.newest)}  ${dist.newestFile}\n\n` +
     `  The Cloudflare Worker serves the committed dist-all/ byte-for-byte.\n` +
     `  Rebuild and commit dist-all/ in the SAME commit:\n\n` +
-    `    node scripts/build-directory.mjs\n` +
-    `    node scripts/build-guides.mjs\n` +
     `    for v in venues/*.json; do\n` +
     `      node scripts/scaffold.mjs "$v" --force\n` +
     `      ( cd out/$(basename "$v" .json) && npm run build )\n` +

@@ -12,3 +12,7 @@
 
 # --- root -> magazine (ADR-002) ---
 /  https://nastaz-guide-magazine.akntinidis.workers.dev/  302
+
+# --- retired guide -> magazine (R-028) ---
+/arkadia/guides/vytina-where-to-stay-and-eat/*  https://nastaz-guide-magazine.akntinidis.workers.dev/guides/03-vytina/  301
+/arkadia/guides/vytina-where-to-stay-and-eat  https://nastaz-guide-magazine.akntinidis.workers.dev/guides/03-vytina/  301
