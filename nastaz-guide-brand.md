@@ -173,7 +173,10 @@ High-contrast, light, crisp. The signature colour is **editorial red** — reser
 - Cover title: `clamp(4.5rem, 6vw, 8rem)`
 - Numbered list thumb: 96×96
 
-**Components (directory-site/src/components/):**
+**Components — historical only (R-029):**
+
+The directory site these belonged to was deleted under ADR-002; the root is now a `302` to the magazine. Kept as a record of the abandoned pattern, not as a build target.
+
 - `FilterTabs.astro` — dynamic tabs
 - `HeroFeatureCard.astro` — big lead card με `ΝΟ. 01` badge + 4:3 image
 - `NumberedList.astro` — `02, 03, ...` numbered items με thumbnail

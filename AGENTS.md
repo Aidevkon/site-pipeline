@@ -17,12 +17,12 @@
 - `proposals.json` owns owner-facing options surfaced in the report card.
 - `scripts/lib/` owns shared helpers: `slug`, `answers`, `artifacts`, `leak-guard`, `palette-derive`.
 - `scripts/assemble.mjs` merges per-venue builds and the guides build into `dist-all/` and rebuilds `_redirects` from scratch, including the root `GET / → 302 magazine` redirect (ADR-002). **Idempotent**: running twice produces the same file (`1f7c324`, `c7d5e7a0`).
-- `scripts/build-directory.mjs` builds `directory-site/` from `directory-site/src/data/directory.json`. **DISABLED in `run.mjs` per ADR-002** — there is no directory homepage. The script remains for reference/utility (e.g. authoring `directory.json`), but `run.mjs` no longer calls it and `assemble.mjs` no longer copies its output.
+- **`directory-site/`, `build-directory.mjs` and `audit-directory.mjs` are deleted (R-029).** ADR-002 replaced the directory homepage with a `GET / → 302` to the magazine, so there was no directory surface left to build, audit or keep fresh. The three orphan `dist-all/img/venues/*.jpg` copies went with them; each venue keeps its own `img/hero.jpg`. Never re-add a directory homepage here.
 - **`guides/` and `guides-site/` are retired (R-028).** They published a second Vytina guide on the venue domain — the exact duplicate ADR-002 moved into the magazine. `/arkadia/guides/vytina-where-to-stay-and-eat` now **301s** to `nastaz-guide-magazine…/guides/03-vytina/` via `assemble.mjs`. The guide typography gate did not disappear: it moved to `nastaz-guide-magazine/scripts/audit-guides.mjs`.
 - `venues/` is data-only: `<slug>.json`, `<slug>.answers.json`, `<slug>/photos/`, `<slug>/microcopy.md`, `<slug>/taxonomy.skos.json`, `<slug>/design-tokens.md`, `<slug>/brand-direction.md`.
-- `nastaz-shell/` is the **Frame package** (ADR-001). It owns `tokens.css` (`--tk-*` + `@layer`), `shell.css` (`.tk-topbar`, `.tk-breadcrumb`, `.tk-footer`, `.tk-venue`), `ShellTopBar.astro`, `ShellFooter.astro`, `VenueFrame.astro`, `VenueAnchorNav.astro`. It is **copied** (not imported) into `template/src/nastaz/` by `scaffold.mjs` and into `directory-site/src/nastaz/` by `build-directory.mjs`. When the copy contract changes, both copies must change in the same commit.
+- `nastaz-shell/` is the **Frame package** (ADR-001). It owns `tokens.css` (`--tk-*` + `@layer`), `shell.css` (`.tk-topbar`, `.tk-breadcrumb`, `.tk-footer`, `.tk-venue`), `ShellTopBar.astro`, `ShellFooter.astro`, `VenueFrame.astro`, `VenueAnchorNav.astro`. It is **copied** (not imported) into `template/src/nastaz/` by `scaffold.mjs`. When the copy contract changes, the copy in `template/src/nastaz/` must be regenerated in the same commit.
 - `template/` is the **venue Skin source**. It must never redefine Frame-owned selectors (`.tk-topbar`, `.tk-footer`, etc.). Venue work lives inside `template/src/components/`, `template/src/pages/`, `template/src/styles/tokens.css`.
-- `directory-site/` is the directory site (not per-venue). It imports `nastaz-shell` for its own Frame. It owns `directory.json`, `ShellLayout.astro`, and the directory pages.
+- **There is no directory site (R-029).** `directory-site/` used to hold `directory.json`, `ShellLayout.astro` and the directory pages. ADR-002 replaced it with a `GET / → 302` to the magazine, and the dead build/audit scripts plus the orphaned `dist-all/img/venues/` copies were removed with it. Do not recreate this surface: a new directory homepage needs a new ADR.
 - `STRATEGY.md` is the **product thesis**. It changes only with owner sign-off. Its §5 principles are enforced by `ADR-001` and `audit.mjs`.
 - `ADR-001-frame-skin.md` is the **architecture decision** for the Frame+Skin split. ADRs are append-only: a change is a new ADR, never an edit.
 - `ADR-002-issue-model.md` is the **architecture decision** for the Issue = region dedication model. It supersedes `STRATEGY.md` §1 (directory-first) and §8 ("not a magazine"). The Issue is the primary entity; the Venue is a footnote.
@@ -242,9 +242,8 @@ The swap is CSS-only and must be exercised by the audit. **No venue is currently
 The package is **copied**, not imported. Today:
 
 - `scaffold.mjs` copies `nastaz-shell/src/*` into `out/<slug>/src/nastaz/`
-- `build-directory.mjs` copies `nastaz-shell/src/*` into `directory-site/src/nastaz/`
 
-When the shell changes, both copies must be regenerated. **Do not hand-edit `template/src/nastaz/` or `directory-site/src/nastaz/`** — the next copy will overwrite them. Hand-edit the source in `nastaz-shell/src/` and re-run the copy.
+When the shell changes, that copy must be regenerated. **Do not hand-edit `template/src/nastaz/`** — the next copy will overwrite it. Hand-edit the source in `nastaz-shell/src/` and re-run the copy. (The second copy target, `directory-site/src/nastaz/`, was deleted with the directory site under R-029.)
 
 ### What the Frame does **not** own
 

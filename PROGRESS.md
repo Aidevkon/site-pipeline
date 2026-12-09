@@ -98,6 +98,21 @@ _Closed 2026-12-08 (verified):_ STRATEGY/ADR-001/ADR-002 pushed (`b6a25fa`); roo
 
 ## Last session
 
+### 2026-12-09 — Directory site removed (R-029), after R-028 orphaned its data
+
+**Owner instruction:** *«κανε οτι ελεγχο θεωρεις απαραιτητο και κανε τα βηματα με gates και με task decomposition»*.
+
+R-028 deleted `guides/` and `guides-site/`. That left `directory-site/` holding a `directory.json` that still pointed at the retired guide URL — a dead surface, 43 tracked files, that nothing called.
+
+- **Evidence before deletion.** `run.mjs` had the directory step `DISABLED` (5a2), `assemble.mjs` had it `REMOVED` (§2c), `wrangler.toml` serves only `dist-all/`, and `directory.json` contained **2 references** to the deleted `vytina-where-to-stay-and-eat`. No live HTML, sitemap, manifest or JSON-LD referenced `/img/venues/`.
+- **Deleted:** `directory-site/` (43 files), `scripts/build-directory.mjs`, `scripts/audit-directory.mjs`, and the three orphan `dist-all/img/venues/*.jpg` (each was a byte-identical copy of a venue's own `img/hero.jpg`, verified by md5 — the venue copies stayed).
+- **Gate first, deletion second (R-027).** `check-dist-fresh.mjs` `SOURCE_PATHS` dropped `directory-site/src`, `directory-site/public` and `scripts/build-directory.mjs` **before** the `git rm`, so the freshness gate never expected a path that was about to vanish.
+- **Docs swept:** `AGENTS.md` (3 places), `run.mjs` 5a2 comment, `wrangler.toml` header, `site-pipeline-brand.md` components section marked historical, `site-pipeline.promptinclude.md` Frame+Skin copy contract + new R-029.
+
+**Regression proof.** Full pipeline, `--force`, both venues: **7/7 steps exit 0** (ipaliabytina 84.4s, paradosiaki-taverna-pantelis 83.1s). `check-dist-fresh` exit 0. `dist-all/img` gone; `dist-all/arkadia/vytina/*/img/hero.jpg` intact.
+
+**Friction found and recorded:** `run.mjs` only passes `--force` to `scaffold.mjs` when the caller asks. A second run without it fails at `scaffold` with `out/<slug> exists — pass --force to overwrite`, which reads like a regression but is expected. The pipeline contract should say so explicitly.
+
 ### 2026-12-08 — Friction log turned into gates (R-025/R-026/R-027)
 
 **Owner instruction:** *«διόρθωσε ότι χρειάζεται για το self-improvement, αυτό το σκοπό έχει το friction log»*.

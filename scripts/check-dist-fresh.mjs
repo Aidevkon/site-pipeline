@@ -30,16 +30,16 @@ const SOURCE_PATHS = [
   'template/src',
   'template/public',
   'nastaz-shell/src',
-  'directory-site/src',
-  'directory-site/public',
   'venues',
   'scripts/scaffold.mjs',
   'scripts/assemble.mjs',
-  'scripts/build-directory.mjs',
   'scripts/lib',
   // Retired (R-028): guides-site/, guides/ and build-guides.mjs no longer feed
   // dist-all. The reader-facing guides live in nastaz-guide-magazine and the
-  // old URL 301s there from assemble.mjs.",
+  // old URL 301s there from assemble.mjs.
+  // Retired (R-029): directory-site/, build-directory.mjs and audit-directory.mjs
+  // are deleted. ADR-002 replaced the directory homepage with a 302 to the
+  // magazine; there is no directory surface left to keep fresh.",
 ];
 
 // Newest mtime under dist-all/ (recursive, git-tracked only).

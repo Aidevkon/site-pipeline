@@ -1,5 +1,6 @@
 # Cloudflare Workers with Static Assets
-# Serves site-pipeline/dist-all/ as the directory site.
+# Serves site-pipeline/dist-all/ — the assembled venue microsites.
+# The root is a 302 to the magazine (ADR-002); there is no directory site (R-029).
 # Deploy: npx wrangler deploy
 # Local:  npx wrangler dev
 

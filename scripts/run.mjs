@@ -166,8 +166,9 @@ if (status !== 0) fail('audit', status, 'the site built but does not meet the qu
  * dropped: it moved to `nastaz-guide-magazine/scripts/audit-guides.mjs`, which
  * audits the guides a reader actually loads. */
 
-/* ---- 5a2. directory: DISABLED per ADR-002 (issue-first). ----
+/* ---- 5a2. directory: RETIRED (R-029). ----
  * The root is a 302 to the magazine; there is no directory homepage.
+ * directory-site/, build-directory.mjs and audit-directory.mjs are deleted.
  * Static assets (favicon, manifest) come from the venue templates themselves. */
 
 /* ---- 5b. assemble: place build output in the shared directory tree ---- */
