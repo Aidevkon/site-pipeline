@@ -6,7 +6,13 @@ Source of truth for where the pipeline work stands. Update at every milestone, i
 
 ## Current phase
 
-**Phase H — ADR-003 Brand Outlook live on the magazine (2026-12-08)**
+**ADR-004 accepted — Home hero = Magazine Cover (2026-12-10, documentation only)**
+
+`ADR-004-hero-as-cover.md` is accepted. It amends ADR-002 §1 (home hero form) and ADR-003 (additive per-issue accent); it does **not** supersede the issue model or the ADR-003 palette/typography. **No layout code ships from this ADR yet** — implementation begins on the owner's explicit GO.
+
+It records the measured problem (portrait master 864×1152 cannot fill the 1088px full-bleed hero at 2× — 0.79× upscale) and the measured fix (portrait cover card at ~41% width → 0.97× at 2×), using the live `apartamentomagazine.com` DOM as reference for the **semantics** (issue number + contents + single gate), not for commerce (their `OUT NOW` → shop; ours `Άνοιξε το τεύχος` → `/issues/NN/`).
+
+**Previous — Phase H — ADR-003 Brand Outlook live on the magazine (2026-12-08)**
 
 Canonical visual brand: `ADR-003-brand-outlook.md` (Gallery Canvas + Aubergine Ink, Literata 400/500 + Inter). Applied in `nastaz-guide-magazine` `a53bd8d` and follow-up `3b15645` (no faux bold, `terracotta` alias retired, print page on ADR-003); magazine production version `27c9967e`. **ADR-003 phase 2 (microsites + guides-site) shipped 2026-12-08** from branch `adr003-microsites` (owner-approved preview `904ecd48`): Alabaster page, Linen surfaces, brand-ink CTA/badge, Inter top bar, ADR-003 favicons, `[data-brand]` aliasing.
 
