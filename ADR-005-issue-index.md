@@ -61,13 +61,36 @@ Those fields are the directory. They are also the fields that go stale silently,
 
 > **Test:** grep the index route for `rating`, `€`, `\d{1,2}:\d{2}`, `stars`, `reviews`. Any hit = ADR breached.
 
-### P4 — Order is editorial, never commercial
+### P4 — Order carries meaning, never commerce
 
-**Ordering is category → walking order. No paid placement, no «προτεινόμενο», no «sort by», no relevance weighting.**
+**Tier first: a place before a business. Then the editor. Then the file.**
 
-There are no tiers. A stop has a CTA because a destination **exists** (`Δες περισσότερα ↗` when a microsite is live, `Στον χάρτη ↗` when it has coordinates, nothing otherwise) — never because someone paid. Visual weight is identical for all entries.
+```
+1. TIER     Τόποι  →  Αξιοθέατο · Κληρονομιά · Ιστορία · Διαδρομή · Μοναστήρι · Φύση
+            Μαγαζιά →  Φαγητό · Καφές · Ποτό · Κρασί · Αγορά · Δραστηριότητα · Διαμονή
+2. `order`  optional number the editor writes, to lift an entry inside its tier
+3. ARRAY    position in villages/<slug>.json decides the rest
+```
 
-> **Test:** the row order must be reproducible from the category and walking sequence alone, with no reference to any commercial record. There are no commercial records.
+> **Revised 2026-12-13, third revision (owner directive):** *«το schema πρέπει να έχει ένα semantic νόημα — βάλε πάντα πρώτο αξιοθέατο, ιστορία, κληρονομιά, μετά μαγαζιά»*.
+>
+> The history of this rule is worth keeping, because each revision fixed a real failure:
+>
+> | Revision | Rule | Why it failed |
+> |---|---|---|
+> | 1st | category → walking order | Δημητσάνα's Water Power Museum fell to **7th** because `Φαγητό` sorted first |
+> | 2nd | array order only | Correct, but **meaningless**: the order depended on the accident of who typed which entry first |
+> | **3rd** | **tier → editor → file** | The reader is in a village **to see it**, and eats while there. That is not taste, it is the reason for the trip |
+
+A place's best reason to be visited cannot be buried under a shop, and cannot depend on the order someone happened to paste a row.
+
+The tier map lives in **one file**, `src/lib/index-order.mjs`, and both the page and the audit import it. There is no second copy: render and gate cannot drift.
+
+There are no tiers **of commercial standing**. All rows look identical — same type, same weight, same background. `Τόποι` before `Μαγαζιά` is a rule about **meaning**, not an upsell: a free hut and a paid taverna sit in whichever tier their category earns.
+
+A stop has a CTA because a destination **exists** (`Δες περισσότερα ↗` when a microsite is live, `Στον χάρτη ↗` when it has coordinates, nothing otherwise) — never because someone paid.
+
+> **Test (gate G9):** the rendered row order must equal `sortEntries(villages/<slug>.entries)`. No code path may sort by category name, entry name (that alphabetical tiebreak is how «Κληματαριά» once jumped ahead of «Λιαρόπουλος»), rating, price, or popularity.
 
 ---
 
